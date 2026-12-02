@@ -63,9 +63,19 @@
 }
 @media (max-width: 959px) { .hero-flow-free { min-height: 0; max-height: 300px; aspect-ratio: 16 / 10; margin-block: -8px; } }
 
-/* Ce qui nous distingue (4 piliers, 01/12/2026) : 1 colonne en mobile, 2 × 2 dès 640 px, 960 px max. */
-.pillars-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--s-3); max-width: 960px; padding: 0; margin: 0; }
+/* Ce qui nous distingue (4 piliers) — 1 colonne en mobile, 2 × 2 dès 640 px,
+   4 piliers sur une ligne dès 1 100 px (révision Lili validée le 02/12/2026). */
+.pillars-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--s-3); padding: 0; margin: 0; counter-reset: pilier; }
 @media (min-width: 640px) { .pillars-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.pillar-card { display: grid; align-content: start; gap: 10px; }
-.pillar-card .card-index { margin: 0; }
-.pillar-benefit { color: var(--c-text-strong); }
+.pillar-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; row-gap: 10px; align-content: start; counter-increment: pilier; }
+.pillar-card > * { grid-column: 1 / -1; margin: 0; }
+.pillar-card .card-icon { grid-column: 1; grid-row: 1; }
+/* Nom du pilier : numéroté, en bleu, à côté de l'icône (le numéro n'est pas lu : la liste ordonnée l'annonce déjà). */
+.pillar-card .card-index { grid-column: 2; grid-row: 1; align-self: center; color: var(--c-accent-text); font-weight: 600; text-wrap: balance; }
+.pillar-card .card-index::before { content: "0" counter(pilier) " · "; content: "0" counter(pilier) " · " / ""; }
+.pillar-card .pillar-benefit { color: var(--c-text-strong); }
+/* Une ligne de 4 : chaque niveau (nom, accroche, texte, « Pour vous ») aligné d'une carte à l'autre. */
+@media (min-width: 1100px) {
+  .pillars-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pillar-card { grid-row: span 4; grid-template-rows: subgrid; }
+}
