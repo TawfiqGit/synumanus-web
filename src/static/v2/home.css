@@ -80,20 +80,22 @@
   .pillar-card { grid-row: span 4; grid-template-rows: subgrid; }
 }
 
-/* Nos garanties (Nami + Lili, 02/12/2026) : chiffres regroupés à gauche, garanties en liste cochée à droite,
-   volontairement sans cartes pour se distinguer de la section des 4 piliers. */
-.guarantees-wrap { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
-@media (min-width: 960px) { .guarantees-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
-.guarantees-stats { list-style: none; margin: 0; padding: 0; display: grid; }
-.guarantees-stats li { display: grid; gap: 4px; padding: 20px 24px; }
+/* Nos garanties (Nami + Lili, 02/12/2026) : 2 bandes de 3 colonnes de même rythme —
+   les chiffres (contexte) puis les garanties (engagements), sans cartes pour se distinguer des 4 piliers. */
+.guarantees-wrap { display: grid; gap: var(--s-5); }
+.guarantees-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+.guarantees-stats li { display: grid; align-content: start; gap: 8px; padding: 24px; }
 .guarantees-stats li + li { border-top: 1px solid var(--c-border); }
 .guarantees-stats strong { font-size: clamp(2.25rem, 1.6rem + 2vw, 3rem); line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--c-accent-text); }
 .guarantees-stats span { color: var(--c-text-2); }
 .guarantees-stats .guarantees-label { font-family: var(--font-mono); font-size: var(--fs-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--c-accent-text); }
-.guarantees-source { font-size: var(--fs-caption); color: var(--c-text-2); }
-.guarantees-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
-.guarantees-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding-top: 16px; border-top: 2px solid var(--c-text-strong); }
+.guarantees-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3) var(--s-4); grid-template-columns: 1fr; }
+.guarantees-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-content: start; padding-top: 16px; border-top: 2px solid var(--c-text-strong); }
 .guarantees-list li::before { content: ""; grid-column: 1; grid-row: 1; width: 20px; height: 20px; margin-top: 3px; border-radius: 6px;
   background: var(--c-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.5 3.5L15 7' fill='none' stroke='%23111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
 .guarantees-list h3 { grid-column: 2; grid-row: 1; margin: 0; }
 .guarantees-list p { grid-column: 2; grid-row: 2; margin: 0; color: var(--c-text-2); }
+@media (min-width: 960px) {
+  .guarantees-stats, .guarantees-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guarantees-stats li + li { border-top: 0; border-left: 1px solid var(--c-border); }
+}
