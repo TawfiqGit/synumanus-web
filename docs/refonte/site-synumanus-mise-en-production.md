@@ -74,3 +74,16 @@ La production étant vide aujourd'hui, le retour arrière consiste à remettre `
 1. Dans `src/data/videos.json`, ajouter une entrée : `{"id": "<11 caractères après v= dans l'adresse YouTube>", "titre": "…", "theme": "…", "duree": "3 min", "description": "…"}`.
 2. `python3 build.py` : un identifiant ou une adresse de chaîne invalide arrête le build. Dès la 1re vidéo, la page devient indexable et entre dans le sitemap.
 3. Avant la 1re vidéo publiée : ajouter à la politique de confidentialité un paragraphe « Vidéos YouTube » (lecteur de Google chargé au clic, mode confidentialité renforcée) — à valider par TawfiqDev.
+
+## 7. Publication du 02/12/2026
+
+| Étape | État |
+|---|---|
+| Contenu : 7 nouvelles solutions, menus Média (Actus, Vidéos) et Ressources sans « Méthode », page `/videos/` (non indexée tant qu'elle est vide), 301 `/conseil-ia-generative/` → `/services/conseil-transformation/`, accueil : 4 piliers « Ce qui nous distingue » et « Nos garanties », textes « équipe / responsable de projet dédié » (accueil, Agence) | ✅ |
+| Envoi : 78/78 fichiers dans `public_html`, cache `synumanus.fr` purgé | ✅ |
+| Recette production `tests/recette-preprod.cjs` : 31/34 (3 écarts attendus : site indexable, vrai calendrier, événement réel 43565) | ✅ |
+| Menus : `tests/parcours-menus.cjs` 180/180 ouvertures ; `tests/menu-solutions.cjs` OK sur toutes les pages, ordinateur et mobile | ✅ |
+| Accessibilité : axe 0 défaut sur 13 pages × 2 tailles ; aucun débordement ; aucune erreur JS | ✅ |
+| Lighthouse accueil : mobile 98/100/100/100, ordinateur 100/100/100/100 | ✅ |
+| En-têtes : CSP avec `frame-src` YouTube sans cookie, HSTS | ✅ |
+| Fichier obsolète `public_html/conseil-ia-generative/index.html` : jamais servi (redirection 301 prioritaire), à supprimer depuis hPanel à l'occasion | ⏳ TawfiqDev |
