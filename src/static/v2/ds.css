@@ -690,3 +690,15 @@ body.menu-open .whatsapp-float { display: none; }
 .motion-ok .plan-pin, .motion-ok .plan-pin-halo { transform-box: fill-box; transform-origin: center; animation: planPop .5s var(--ease) 1.4s both; }
 .motion-ok .plan-route, .motion-ok .plan-tag { animation: heroFade .5s ease 1.7s both; }
 .hero-sub .hero-flow { max-height: 520px; }
+
+/* Notre méthode (06/12/2026) : tableau des rôles, défilable sur petit écran. */
+.method-table-wrap { overflow-x: auto; border: 1px solid var(--c-border); border-radius: var(--r-card); background: var(--c-card); }
+.method-table-wrap:focus-visible { outline: 2px solid var(--c-accent-text); outline-offset: 2px; }
+.method-table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
+.method-table th, .method-table td { padding: 16px 20px; border-bottom: 1px solid var(--c-border); vertical-align: top; }
+.method-table thead th { font-family: var(--font-mono); font-size: var(--fs-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--c-accent-text); }
+.method-table tbody th { font-weight: 600; color: var(--c-text-strong); }
+.method-table td { color: var(--c-text-2); }
+.method-table tr:last-child th, .method-table tr:last-child td { border-bottom: 0; }
+/* À propos : signature du mot du fondateur. */
+.manifesto-sign { font-family: var(--font-mono); font-size: var(--fs-caption); letter-spacing: .06em; color: var(--c-text-2); }

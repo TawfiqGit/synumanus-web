@@ -306,6 +306,28 @@
     "structured_data": "",
     "design": "v2"
   },
+  "realisations/index.html": {
+    "source": "realisations.html",
+    "route": "/realisations/",
+    "title": "Réalisations : applications mobiles conçues par Synumanus",
+    "description": "PillCircle, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
+    "styles": [
+      "v2/illus.css",
+      "v2/sector.css"
+    ],
+    "og_title": "Nos réalisations, à voir et à tester",
+    "og_description": "PillCircle, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2",
+    "nav_key": "realisations"
+  },
   "secteurs/industrie/index.html": {
     "source": "industrie.html",
     "route": "/secteurs/industrie/",
@@ -366,14 +388,14 @@
     "structured_data": "",
     "design": "v2"
   },
-  "a-propos/agence/index.html": {
-    "source": "agence.html",
-    "route": "/a-propos/agence/",
-    "title": "L’agence Synumanus — À propos",
+  "a-propos/index.html": {
+    "source": "a-propos.html",
+    "route": "/a-propos/",
+    "title": "À propos de Synumanus — applications mobiles et métier",
     "description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
     "styles": [],
     "direct_key": "about",
-    "og_title": "L’agence Synumanus — À propos",
+    "og_title": "À propos de Synumanus",
     "og_description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
     "scripts": [],
     "service_key": null,
@@ -381,7 +403,28 @@
     "resource_key": null,
     "structured_data": "",
     "design": "v2",
-    "nav_key": "agence"
+    "nav_key": "apropos"
+  },
+  "notre-methode/index.html": {
+    "source": "notre-methode.html",
+    "route": "/notre-methode/",
+    "title": "Notre méthode : l’IA accélère, l’humain décide — Synumanus",
+    "description": "Comment Synumanus utilise des agents IA spécialisés pour concevoir, développer, tester et mettre en ligne, avec une validation humaine à chaque étape.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "og_title": "Notre méthode : l’IA accélère, l’humain décide",
+    "og_description": "Comment Synumanus utilise des agents IA spécialisés pour concevoir, développer, tester et mettre en ligne, avec une validation humaine à chaque étape.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2",
+    "nav_key": "apropos"
   },
   "ressources/generateur-cahier-des-charges/index.html": {
     "source": "generateur-cahier-des-charges.html",
@@ -420,6 +463,26 @@
     ],
     "service_key": null,
     "sector_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "ressources/index.html": {
+    "source": "boite-a-outils.html",
+    "route": "/ressources/",
+    "title": "Boîte à outils gratuite pour préparer votre projet — Synumanus",
+    "description": "Calculateur de temps gagné, guide de choix, générateur de cahier des charges et radar technologique : des outils gratuits pour préparer votre projet d’application.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "og_title": "Des outils gratuits pour préparer votre projet",
+    "og_description": "Calculateur de temps gagné, guide de choix, générateur de cahier des charges et radar technologique : des outils gratuits pour préparer votre projet d’application.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": "boite-a-outils",
     "direct_key": null,
     "structured_data": "",
     "design": "v2"

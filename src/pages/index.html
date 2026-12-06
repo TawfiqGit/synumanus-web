@@ -4,9 +4,9 @@
     <div class="container">
       <div class="hero-grid hero-grid-home">
         <div class="hero-copy">
-          <p class="eyebrow">Applications sur mesure · Neuilly-sur-Seine</p>
-          <h1 class="display display-xxl" id="hero-title">Des applications pensées pour <em>votre métier</em></h1>
-          <p class="lead">Planning, interventions, commandes, relances : nous créons l’application qui fait gagner du temps à votre équipe, dès la première version.</p>
+          <p class="eyebrow">Applications mobiles et métier · Neuilly-sur-Seine</p>
+          <h1 class="display display-xxl" id="hero-title">Votre application métier, <em>testable toutes les deux semaines</em></h1>
+          <p class="lead">Planning, interventions, commandes, relances : nous créons l’application mobile ou métier qui fait gagner du temps à votre équipe. L’IA accélère la production ; nos experts conçoivent, vérifient et décident.</p>
           <div class="actions">
             <a class="btn btn-primary btn-lg" href="/demarrer-un-projet/">Échanger sur mon projet{{ARROW_SVG}}</a>
             <a class="btn btn-ghost btn-lg" href="#demos">Essayer une démo</a>
@@ -71,6 +71,25 @@
   </section>
 
   <!-- 3. Démonstrations interactives -->
+  <!-- 2 bis. Réalisations réelles avant les démos fictives (audit Nami, décision CEO du 06/12/2026). -->
+  <section class="section band-paper" id="realisations" aria-labelledby="realisations-title">
+    <div class="container">
+      <div class="section-head section-head-split">
+        <div>
+          <p class="eyebrow">Nos réalisations</p>
+          <h2 class="h-section" id="realisations-title">Des applications réelles, <em>à voir et à tester</em></h2>
+        </div>
+        <p class="lead">Deux applications publiées sur Google Play et un prototype fonctionnel, conçus par Synumanus pour montrer concrètement notre savoir-faire.</p>
+      </div>
+      <ul class="bento realisations-list">
+        <li class="card card-link"><span class="card-index">Santé · sur Google Play</span><h3 class="h-feature">PillCircle</h3><p>Rappels de médicaments et suivi des prises, par profil familial.</p><p class="card-cta"><a class="link-arrow stretched" href="/realisations/#pillcircle">Voir PillCircle{{ARROW_SVG}}</a></p></li>
+        <li class="card card-link"><span class="card-index">Finance · sur Google Play</span><h3 class="h-feature">IA Finance</h3><p>Budget, objectifs et rapports visuels, avec un agent IA opérationnel.</p><p class="card-cta"><a class="link-arrow stretched" href="/realisations/#ia-finance">Voir IA Finance{{ARROW_SVG}}</a></p></li>
+        <li class="card card-link"><span class="card-index">Industrie · prototype</span><h3 class="h-feature">Supply Chain Agent</h3><p>Commandes, suivi et indicateurs d’expédition sur mobile.</p><p class="card-cta"><a class="link-arrow stretched" href="/realisations/#supply-chain-agent">Voir Supply Chain Agent{{ARROW_SVG}}</a></p></li>
+      </ul>
+      <p class="mt-3"><a class="link-arrow" href="/realisations/">Toutes nos réalisations{{ARROW_SVG}}</a></p>
+    </div>
+  </section>
+
   <section class="section" id="demos" aria-labelledby="demos-title">
     <div class="container">
       <div class="section-head section-head-split">
@@ -115,6 +134,7 @@
         <p class="lead">Chaque étape réduit l’incertitude avant la suivante. Vous voyez l’application avancer toutes les deux semaines.</p>
         <div class="scrolly-progress" aria-hidden="true"><span data-scrolly-bar></span></div>
         <p class="note">Durée type d’une première version : 2 à 4 mois selon le périmètre (estimation confirmée après cadrage).</p>
+        <p class="mt-3"><a class="link-arrow" href="/notre-methode/">Comment l’IA travaille chez nous{{ARROW_SVG}}</a></p>
       </div>
       <ol class="scrolly-steps">
         <li class="scrolly-step" data-step-index="1"><span class="scrolly-num">01</span><h3 class="h-feature">Échange gratuit</h3><p>30 minutes pour comprendre votre activité, votre problème et ce que vous attendez.</p><span class="tag">30 min · offert</span></li>
@@ -167,7 +187,7 @@
           <div class="guide-result" data-guide-result aria-live="polite" tabindex="-1" hidden></div>
         </form>
 
-        <form class="card calc" data-calc>
+        <form class="card calc" id="calculateur" data-calc>
           <p class="card-index">Calculateur de temps gagné</p>
           <h3 class="h-card">Combien d’heures récupérer ?</h3>
           <div class="field">

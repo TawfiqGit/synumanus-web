@@ -25,3 +25,8 @@
   .shots { grid-template-columns: 1fr; }
   .app-card { grid-template-columns: 1fr; }
 }
+
+/* Carte d'application : les boutons passent à la ligne sur très petit écran (débordement à 320 px corrigé le 06/12/2026). */
+.app-card .stack { min-width: 0; }
+.app-card .actions { flex-wrap: wrap; }
+.app-card .btn { white-space: normal; text-align: center; }

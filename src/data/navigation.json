@@ -54,6 +54,13 @@
   ],
   "resources": [
     {
+      "key": "boite-a-outils",
+      "number": "00",
+      "title": "Boîte à outils",
+      "href": "/ressources/",
+      "description": "Nos outils gratuits pour préparer votre projet."
+    },
+    {
       "key": "generateur-cahier-des-charges",
       "number": "01",
       "title": "Générateur de cahier des charges",
