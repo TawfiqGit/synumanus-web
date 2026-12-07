@@ -69,6 +69,13 @@ if ($apiKey === '' || $tagIdRaw === '' || !ctype_digit($tagIdRaw)) {
 }
 
 $tagId = (int) $tagIdRaw;
+// Confirmation par e-mail (double opt-in, décision CEO du 07/12/2026) : activée seulement si
+// SYSTEMEIO_NEWSLETTER_PENDING_TAG_ID est défini dans le .env du serveur. Le site pose alors
+// l'étiquette « newsletter à confirmer » ; le workflow systeme.io envoie l'e-mail de confirmation
+// et pose l'étiquette « newsletter » à la visite de la page de confirmation. Sans cette variable :
+// inscription directe (comportement précédent). Retour arrière : supprimer la ligne du .env.
+$pendingRaw = trim((string) getenv('SYSTEMEIO_NEWSLETTER_PENDING_TAG_ID'));
+$pendingTagId = ctype_digit($pendingRaw) ? (int) $pendingRaw : 0;
 
 try {
     $contact = findContactByEmail($apiKey, $email);
@@ -82,12 +89,22 @@ try {
         throw new RuntimeException('Identifiant contact systeme.io manquant.');
     }
 
-    if (!contactHasTag($contact, $tagId)) {
+    $alreadySubscribed = contactHasTag($contact, $tagId);
+    if ($pendingTagId > 0 && !$alreadySubscribed) {
+        // Abonné non confirmé : seule l'étiquette « à confirmer » est posée (une fois).
+        if (!contactHasTag($contact, $pendingTagId)) {
+            assignTagToContact($apiKey, $contactId, $pendingTagId);
+        }
+        respond(200, ['ok' => true, 'pending' => true, 'message' => 'Inscription à confirmer par e-mail.']);
+    }
+
+    if (!$alreadySubscribed) {
         assignTagToContact($apiKey, $contactId, $tagId);
     }
 
     respond(200, [
         'ok' => true,
+        'pending' => false,
         'message' => 'Inscription enregistrée.',
     ]);
 } catch (Throwable $error) {

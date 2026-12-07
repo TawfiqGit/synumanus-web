@@ -80,13 +80,17 @@ const setupNewsletterForms = () => {
         });
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json().catch(() => ({}));
+        const pending = result.pending === true;
         form.reset();
         window.synTrack?.('newsletter_inscription', { source: form.dataset.source || 'inconnue' });
         if (successUrl) {
-          window.location.assign(successUrl);
+          window.location.assign(pending ? `${successUrl}?confirmation=email` : successUrl);
           return;
         }
-        status.textContent = 'Merci. Votre inscription a bien été prise en compte.';
+        status.textContent = pending
+          ? 'Dernière étape : confirmez votre inscription grâce à l’e-mail que nous venons de vous envoyer.'
+          : 'Merci. Votre inscription a bien été prise en compte.';
       } catch (error) {
         console.error('Newsletter subscription failed:', error);
         status.classList.add('error');
@@ -101,6 +105,12 @@ const setupNewsletterForms = () => {
 
 setupWhatsAppLinks();
 setupNewsletterForms();
+
+// Page de remerciement newsletter : message « confirmez par e-mail » quand le double opt-in est actif.
+if (new URLSearchParams(window.location.search).get('confirmation') === 'email') {
+  document.querySelectorAll('[data-newsletter-done]').forEach((el) => { el.hidden = true; });
+  document.querySelectorAll('[data-newsletter-pending]').forEach((el) => { el.hidden = false; });
+}
 
 document.documentElement.classList.add('js');
 

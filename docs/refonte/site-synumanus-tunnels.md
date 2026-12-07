@@ -71,3 +71,18 @@ La source arrive dans l'e-mail interne (« Source : formulaire Démarrer un proj
 ## 4. Indicateurs à suivre (Plausible, dès son installation par Dragon)
 
 Visites des pages d'arrivée, clics vers le formulaire, demandes envoyées (par source), réservations, inscriptions newsletter. Objectifs de départ à fixer après 4 semaines de données réelles.
+
+## 5. Confirmation d'inscription newsletter (double opt-in) — préparée le 07/12/2026, **non activée**
+
+Décision CEO du 07/12/2026 (revient sur « aucun e-mail automatique à l'inscription » du 24/11).
+
+| Élément | Détail | État |
+|---|---|---|
+| Étiquette `newsletter à confirmer` (id 2344724) | Posée par le site à l'inscription, si `SYSTEMEIO_NEWSLETTER_PENDING_TAG_ID=2344724` est dans le `.env` du serveur | Créée par le CEO |
+| E-mail « Confirmez votre inscription à la newsletter Synumanus » (e-mail d'automatisation 13709037) | Texte simple, expéditeur `contact@synumanus.fr`, lien « Je confirme mon inscription » | Créé |
+| Page « Inscription newsletter confirmée » | Tunnel « Newsletter — confirmation d'inscription », page d'information | Créée ; **domaine à passer sur studio.synumanus.fr** (réglage du tunnel), puis lien de l'e-mail à mettre à jour |
+| Workflow « Newsletter — envoi de la confirmation d'inscription » (583987) | Étiquette « à confirmer » ajoutée → e-mail → 2 jours → si toujours « à confirmer » : e-mail de rappel (une seule fois) | Créé, **désactivé** |
+| Workflow « Newsletter — inscription confirmée » (583988) | Page de confirmation visitée → si « à confirmer » : ajout `newsletter`, retrait « à confirmer » | Créé, **désactivé** |
+| Site | `api/newsletter.php` : étiquette « à confirmer » si la variable est définie (sinon inscription directe) ; page merci : message « confirmez par e-mail » (`?confirmation=email`) | Code prêt (commit suivant) |
+
+**Activation (A3)** : 1) domaine de la page ; 2) activer les deux workflows ; 3) test réel avec l'adresse du CEO (inscription, e-mail, clic, étiquette `newsletter` posée, « à confirmer » retirée) ; 4) ajouter la variable au `.env` de production. **Retour arrière** : retirer la variable du `.env` (inscription directe), puis désactiver les workflows.
