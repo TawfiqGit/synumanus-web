@@ -98,3 +98,13 @@ La production étant vide aujourd'hui, le retour arrière consiste à remettre `
 | Recette production : 37/40 (3 écarts attendus : site indexable, vrai calendrier, événement réel) ; menus 288/288 ; 32 contrôles axe et débordement sans défaut | ✅ |
 | Lighthouse accueil : mobile 93/100/100/100, ordinateur 100/100/100/100 | ✅ |
 | Fichier obsolète `public_html/a-propos/agence/index.html` : jamais servi (redirection), à supprimer depuis hPanel avec `conseil-ia-generative/` | ⏳ TawfiqDev |
+
+## 9. Publication du 07/12/2026 (soir) — mesure d'audience GA4
+
+| Étape | État |
+|---|---|
+| GA4 `G-QW4S394R2W` avec bandeau de consentement ; politique de confidentialité mise à jour | ✅ |
+| Envoi 87/87, cache purgé | ✅ |
+| Contrôles en ligne : bandeau affiché, aucun appel Google avant accord ni après refus, « Gestion des cookies » rouvre le bandeau, gtag.js chargé après accord **sans violation CSP**, cookies 13 mois, événements `formulaire_etape` et `rendez_vous_reserve`, axe 0 avec bandeau, 320 px sans débordement | ✅ 12/12 |
+| Recette production 37/40 (3 écarts attendus) ; menus 288/288 | ✅ |
+| GA4 › Administration : conservation des données à régler sur 14 mois ; vérifier l'arrivée des premières données dans « Temps réel » | ⏳ TawfiqDev |
