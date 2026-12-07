@@ -20,7 +20,10 @@ const visibleLinks = (p, box) => p.evaluate((box) => [...document.querySelectorA
   const b = await chromium.launch(); let ko = 0, checks = 0;
   const targets = [...MENUS.solutions.map(h => ['solutions', h]), ...MENUS.media.map(h => ['media', h]), ...MENUS.resource.map(h => ['resource', h]), ...MENUS.about.map(h => ['about', h]), ['realisations', '/realisations/'], ['accueil', '/']];
   for (const [mode, vp] of [['ordinateur', { width: 1280, height: 800 }], ['ordinateur', { width: 1024, height: 768 }], ['mobile', { width: 390, height: 844 }]]) {
-    const p = await (await b.newContext({ viewport: vp })).newPage();
+    const ctxMenu = await b.newContext({ viewport: vp });
+    // Choix de cookies déjà fait (refus) : le bandeau de consentement ne recouvre pas le menu.
+    await ctxMenu.addInitScript(() => { try { localStorage.setItem('synumanusConsent', JSON.stringify({ choice: 'refused', at: Date.now() })); } catch (_) {} });
+    const p = await ctxMenu.newPage();
     await p.goto(B + '/', { waitUntil: 'domcontentloaded' });
     const openMobile = async () => { if (mode === 'mobile' && (await p.getAttribute('.menu-toggle', 'aria-expanded')) !== 'true') await p.click('.menu-toggle'); };
     for (const [group, target] of targets) {

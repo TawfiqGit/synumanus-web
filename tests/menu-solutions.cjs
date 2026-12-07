@@ -19,7 +19,10 @@ const EXPECTED = ['/applications-mobiles/','/applications-web-metier/','/automat
   urls.push('/videos/', '/404.html', '/newsletter/merci/', '/campagne/diagnostic-automatisation/', '/campagne/diagnostic-automatisation/merci/', '/rendez-vous-confirme/');
   let ko = 0;
   for (const [mode, vp] of [['ordinateur', { width: 1440, height: 900 }], ['mobile', { width: 375, height: 800 }]]) {
-    const p = await (await b.newContext({ viewport: vp })).newPage();
+    const ctxMenu = await b.newContext({ viewport: vp });
+    // Choix de cookies déjà fait (refus) : le bandeau de consentement ne recouvre pas le menu.
+    await ctxMenu.addInitScript(() => { try { localStorage.setItem('synumanusConsent', JSON.stringify({ choice: 'refused', at: Date.now() })); } catch (_) {} });
+    const p = await ctxMenu.newPage();
     for (const u of urls) {
       await p.goto(B + u, { waitUntil: 'domcontentloaded' });
       let menu;
@@ -52,7 +55,9 @@ const EXPECTED = ['/applications-mobiles/','/applications-web-metier/','/automat
     }
   }
   for (const w of [960, 1024, 1180, 1280, 1366, 1440, 1920]) {
-    const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage();
+    const ctxW = await b.newContext({ viewport: { width: w, height: 900 } });
+    await ctxW.addInitScript(() => { try { localStorage.setItem('synumanusConsent', JSON.stringify({ choice: 'refused', at: Date.now() })); } catch (_) {} });
+    const p = await ctxW.newPage();
     await p.goto(B + '/services/agent-ia/', { waitUntil: 'domcontentloaded' });
     await p.click('.nav-desktop .nav-trigger'); await p.waitForTimeout(250);
     const r = await p.evaluate(() => { const m = document.querySelector('#solutions-menu').getBoundingClientRect();

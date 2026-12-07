@@ -29,5 +29,5 @@ window.SYNUMANUS_CONFIG = {
 
   // Identifiant de mesure Google Analytics 4 (format G-XXXXXXXXXX). Vide : aucune mesure,
   // aucun bandeau. GA4 ne se charge qu'après consentement (v2/consent.js).
-  ga4MeasurementId: ''
+  ga4MeasurementId: 'G-QW4S394R2W'
 };
