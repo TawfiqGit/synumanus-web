@@ -165,7 +165,7 @@ const setupClickHub = ({ desktopHub, desktopTrigger, mobileHub, mobileTrigger })
   });
 };
 
-/** setupNavigationHubs(): void — initialise Solutions + Secteurs + Média + Ressources. */
+/** setupNavigationHubs(): void — initialise Solutions + Secteurs + Média + Ressources + À propos. */
 const setupNavigationHubs = () => {
   setupClickHub({
     desktopHub: '[data-service-hub]', desktopTrigger: '[data-service-hub-trigger]',
@@ -178,6 +178,10 @@ const setupNavigationHubs = () => {
   setupClickHub({
     desktopHub: '[data-media-hub]', desktopTrigger: '[data-media-hub-trigger]',
     mobileHub: '[data-mobile-media-hub]', mobileTrigger: '[data-mobile-media-hub-trigger]'
+  });
+  setupClickHub({
+    desktopHub: '[data-about-hub]', desktopTrigger: '[data-about-hub-trigger]',
+    mobileHub: '[data-mobile-about-hub]', mobileTrigger: '[data-mobile-about-hub-trigger]'
   });
   setupClickHub({
     desktopHub: '[data-resource-hub]', desktopTrigger: '[data-resource-hub-trigger]',

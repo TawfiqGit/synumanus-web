@@ -167,5 +167,28 @@
       "href": "/videos/",
       "description": "Nos conseils et démonstrations en vidéo."
     }
+  ],
+  "about": [
+    {
+      "key": "qui-sommes-nous",
+      "number": "01",
+      "title": "Qui sommes-nous",
+      "href": "/a-propos/",
+      "description": "L’agence, son fondateur et sa façon de travailler."
+    },
+    {
+      "key": "notre-methode",
+      "number": "02",
+      "title": "Notre méthode",
+      "href": "/notre-methode/",
+      "description": "L’IA accélère, l’humain décide."
+    },
+    {
+      "key": "notre-vision",
+      "number": "03",
+      "title": "Notre vision",
+      "href": "/notre-vision/",
+      "description": "Ce que nous croyons, et où nous allons."
+    }
   ]
 }

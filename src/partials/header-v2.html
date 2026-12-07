@@ -19,7 +19,10 @@
           <button class="nav-link nav-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resources-menu" data-resource-hub-trigger>Ressources{{CHEVRON_SVG}}</button>
           <div class="nav-menu nav-menu-sm" id="resources-menu">{{RESOURCES_MENU}}</div>
         </li>
-        <li><a class="nav-link" href="/a-propos/"{{AGENCE_ARIA}}>À propos</a></li>
+        <li class="nav-hub nav-hub-sm nav-hub-end{{ABOUT_CURRENT}}" data-about-hub>
+          <button class="nav-link nav-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="about-menu" data-about-hub-trigger>À propos{{CHEVRON_SVG}}</button>
+          <div class="nav-menu nav-menu-sm" id="about-menu">{{ABOUT_MENU}}</div>
+        </li>
       </ul>
     </nav>
     <a class="btn btn-primary btn-sm header-cta" href="/demarrer-un-projet/">Échanger sur mon projet</a>
@@ -39,7 +42,10 @@
       <button class="mobile-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-resources-menu" data-mobile-resource-hub-trigger>Ressources{{CHEVRON_SVG}}</button>
       <div class="mobile-menu" id="mobile-resources-menu">{{MOBILE_RESOURCES_MENU}}</div>
     </div>
-    <a class="mobile-link" href="/a-propos/"{{AGENCE_ARIA}}>À propos</a>
+    <div class="mobile-service-hub{{ABOUT_CURRENT}}" data-mobile-about-hub>
+      <button class="mobile-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-about-menu" data-mobile-about-hub-trigger>À propos{{CHEVRON_SVG}}</button>
+      <div class="mobile-menu" id="mobile-about-menu">{{MOBILE_ABOUT_MENU}}</div>
+    </div>
     <a class="btn btn-primary btn-block" href="/demarrer-un-projet/">Échanger sur mon projet</a>
   </nav>
 </header>

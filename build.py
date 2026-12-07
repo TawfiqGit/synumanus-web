@@ -227,7 +227,8 @@ def build() -> None:
             in_solutions = bool(meta.get('service_key') or meta.get('pillar_key'))
             current = meta.get('service_key') or meta.get('pillar_key')
             # Média (Actus, Vidéos) et Ressources : la clé de la page signale l'entrée en cours.
-            page_key = meta.get('resource_key')
+            page_key = meta.get('resource_key') or meta.get('about_key')
+            about_keys = {x['key'] for x in nav['about']}
             media_keys = {x['key'] for x in nav['media']}
             resource_keys = {x['key'] for x in nav['resources']}
             header = replace_tokens(header_v2_tpl, {
@@ -239,6 +240,9 @@ def build() -> None:
                 'REALISATIONS_ARIA': ' aria-current="page"' if nav_key == 'realisations' else '',
                 'MEDIA_CURRENT': ' is-current' if page_key in media_keys else '',
                 'RESOURCES_CURRENT': ' is-current' if page_key in resource_keys else '',
+                'ABOUT_CURRENT': ' is-current' if page_key in about_keys else '',
+                'ABOUT_MENU': render_v2_simple_menu(nav['about'], page_key),
+                'MOBILE_ABOUT_MENU': render_v2_simple_menu(nav['about'], page_key, True),
                 'MEDIA_MENU': render_v2_simple_menu(nav['media'], page_key),
                 'MOBILE_MEDIA_MENU': render_v2_simple_menu(nav['media'], page_key, True),
                 'RESOURCES_MENU': render_v2_simple_menu(nav['resources'], page_key),

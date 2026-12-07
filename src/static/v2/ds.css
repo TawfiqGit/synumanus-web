@@ -705,3 +705,6 @@ body.menu-open .whatsapp-float { display: none; }
 /* À propos : portrait du fondateur (fourni et autorisé par le CEO le 07/12/2026). */
 .founder-photo { margin: var(--s-4) 0 0; display: grid; gap: 10px; max-width: 320px; }
 .founder-photo img { width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--c-border); background: var(--c-bg-alt); }
+/* Sous-menu « À propos » (dernier de la barre) : aligné à droite de son bouton. */
+.nav-hub-end .nav-menu-sm { left: auto; right: 0; transform: translate(0, -4px); }
+.nav-hub-end.open .nav-menu-sm { transform: translate(0, 0); }

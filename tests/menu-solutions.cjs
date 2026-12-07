@@ -4,7 +4,7 @@
 //   - les 4 colonnes et les 14 options du menu sont visibles ;
 //   - seule la page en cours est signalée (aria-current) ;
 //   - l'en-tête affiche Solutions · Réalisations · Média · Ressources · À propos (sans « Méthode ») ;
-//   - Média (Actus, Vidéos) et Ressources (Boîte à outils, Générateur, Radars Tech) s'ouvrent avec leurs 2 options ;
+//   - Média (Actus, Vidéos), Ressources (Boîte à outils, Générateur, Radars Tech) et À propos (Qui sommes-nous, Notre méthode, Notre vision) s'ouvrent avec leurs 2 options ;
 // puis que le menu ouvert reste entièrement dans l'écran de 960 à 1920 px de large.
 const { chromium } = require('playwright');
 const B = process.argv[2];
@@ -36,14 +36,14 @@ const EXPECTED = ['/applications-mobiles/','/applications-web-metier/','/automat
       const top = await p.evaluate((mode) => [...document.querySelectorAll(mode === 'ordinateur'
         ? '.nav-desktop .nav-list > li > .nav-link' : '.nav-mobile > .mobile-service-hub > .mobile-trigger, .nav-mobile > .mobile-link')].map(e => e.textContent.trim()), mode);
       const subs = {};
-      for (const [name, key, want] of [['Média', 'media', ['/actus/', '/videos/']], ['Ressources', 'resource', ['/ressources/', '/ressources/generateur-cahier-des-charges/', '/ressources/radars-tech/']]]) {
+      for (const [name, key, want] of [['Média', 'media', ['/actus/', '/videos/']], ['Ressources', 'resource', ['/ressources/', '/ressources/generateur-cahier-des-charges/', '/ressources/radars-tech/']], ['À propos', 'about', ['/a-propos/', '/notre-methode/', '/notre-vision/']]]) {
         const trigger = mode === 'ordinateur' ? `[data-${key}-hub-trigger]` : `[data-mobile-${key}-hub-trigger]`;
-        const box = mode === 'ordinateur' ? (key === 'media' ? '#media-menu' : '#resources-menu') : (key === 'media' ? '#mobile-media-menu' : '#mobile-resources-menu');
+        const box = mode === 'ordinateur' ? ({ media: '#media-menu', resource: '#resources-menu', about: '#about-menu' }[key]) : ({ media: '#mobile-media-menu', resource: '#mobile-resources-menu', about: '#mobile-about-menu' }[key]);
         await p.click(trigger); await p.waitForTimeout(200);
         const got = await p.evaluate((box) => [...document.querySelectorAll(box + ' a')].filter(a => { const s = a.getBoundingClientRect(); return s.width > 0 && s.height > 0 && getComputedStyle(a).visibility !== 'hidden'; }).map(a => new URL(a.href).pathname), box);
         subs[name] = want.every(h => got.includes(h)) && got.length === want.length;
       }
-      const headerOk = top.join(' · ') === 'Solutions · Réalisations · Média · Ressources · À propos' && subs['Média'] && subs['Ressources'];
+      const headerOk = top.join(' · ') === 'Solutions · Réalisations · Média · Ressources · À propos' && subs['Média'] && subs['Ressources'] && subs['À propos'];
       const missing = EXPECTED.filter(h => !r.hrefs.includes(h));
       const badCurrent = EXPECTED.includes(u) ? !(r.current.length === 1 && r.current[0] === u) : r.current.length !== 0;
       const ok = !missing.length && r.hrefs.length === 14 && !badCurrent && r.labels.length === 4 && headerOk;

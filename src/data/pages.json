@@ -403,7 +403,8 @@
     "resource_key": null,
     "structured_data": "",
     "design": "v2",
-    "nav_key": "apropos"
+    "nav_key": "apropos",
+    "about_key": "qui-sommes-nous"
   },
   "notre-methode/index.html": {
     "source": "notre-methode.html",
@@ -424,7 +425,30 @@
     "direct_key": null,
     "structured_data": "",
     "design": "v2",
-    "nav_key": "apropos"
+    "nav_key": "apropos",
+    "about_key": "notre-methode"
+  },
+  "notre-vision/index.html": {
+    "source": "notre-vision.html",
+    "route": "/notre-vision/",
+    "title": "Notre vision — Synumanus",
+    "description": "La vision de Synumanus : des applications mobiles et métier utiles, une IA qui accélère sous contrôle humain, une technologie qui simplifie le travail.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "og_title": "Notre vision : la technologie doit simplifier la vie",
+    "og_description": "La vision de Synumanus : des applications mobiles et métier utiles, une IA qui accélère sous contrôle humain, une technologie qui simplifie le travail.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2",
+    "nav_key": "apropos",
+    "about_key": "notre-vision"
   },
   "ressources/generateur-cahier-des-charges/index.html": {
     "source": "generateur-cahier-des-charges.html",
