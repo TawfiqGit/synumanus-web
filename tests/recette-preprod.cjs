@@ -43,6 +43,13 @@ const check = (id, ok, info = '') => results.push({ id, ok, info });
     check(`AC-16.1 page 404 du site ${path}`, text.includes('Cette page n’existe pas ou a été déplacée'));
   }
 
+  // Redirections 301 des anciennes adresses (Conseil IA générative, Agence → À propos).
+  for (const [from, to] of [['/conseil-ia-generative/', '/services/conseil-transformation/'], ['/a-propos/agence/', '/a-propos/']]) {
+    const r = await context.request.get(base + from, { maxRedirects: 0 });
+    const loc = r.headers()['location'] || '';
+    check(`R-301 ${from} → ${to}`, r.status() === 301 && loc.endsWith(to), `reçu ${r.status()} ${loc}`);
+  }
+
   // R-PREPROD — la pré-production ne doit pas être indexée.
   const home = await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
   const xRobots = (home.headers()['x-robots-tag'] || '').toLowerCase();

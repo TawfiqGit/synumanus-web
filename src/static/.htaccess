@@ -15,6 +15,8 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^synumanus\.fr$ [NC]
   RewriteRule ^ https://www.synumanus.fr%{REQUEST_URI} [L,R=301]
+  # Ancienne page « Agence » devenue « À propos » (06/12/2026) : règle de réécriture (Redirect ignoré par le serveur sur ce chemin).
+  RewriteRule ^a-propos/agence/?(index\.html)?$ /a-propos/ [L,R=301]
 </IfModule>
 
 # Redirections historiques (reprises de l'.htaccess de production du 23/11/2026).
@@ -22,7 +24,6 @@ Redirect 301 /legal/mentions-legales.html /mentions-legales/
 Redirect 301 /legal/politique-confidentialite.html /politique-confidentialite/
 Redirect 301 /form/ /demarrer-un-projet/
 Redirect 301 /conseil-ia-generative/ /services/conseil-transformation/
-Redirect 301 /a-propos/agence/ /a-propos/
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
