@@ -87,3 +87,14 @@ La production étant vide aujourd'hui, le retour arrière consiste à remettre `
 | Lighthouse accueil : mobile 98/100/100/100, ordinateur 100/100/100/100 | ✅ |
 | En-têtes : CSP avec `frame-src` YouTube sans cookie, HSTS | ✅ |
 | Fichier obsolète `public_html/conseil-ia-generative/index.html` : jamais servi (redirection 301 prioritaire), à supprimer depuis hPanel à l'occasion | ⏳ TawfiqDev |
+
+## 8. Publication du 07/12/2026
+
+| Étape | État |
+|---|---|
+| Contenu : pages Réalisations, Notre méthode, Notre vision, Boîte à outils (`/ressources/`) ; Agence → À propos (sous-menu Qui sommes-nous / Notre méthode / Notre vision, photo du fondateur) ; Médilia (nom officiel) ; accueil « testable toutes les deux semaines » + réalisations réelles | ✅ |
+| Envoi : 86/86 fichiers, cache `synumanus.fr` purgé | ✅ |
+| Redirections : `/a-propos/agence/` → `/a-propos/` (règle de réécriture), `/conseil-ia-generative/` → `/services/conseil-transformation/` | ✅ |
+| Recette production : 37/40 (3 écarts attendus : site indexable, vrai calendrier, événement réel) ; menus 288/288 ; 32 contrôles axe et débordement sans défaut | ✅ |
+| Lighthouse accueil : mobile 93/100/100/100, ordinateur 100/100/100/100 | ✅ |
+| Fichier obsolète `public_html/a-propos/agence/index.html` : jamais servi (redirection), à supprimer depuis hPanel avec `conseil-ia-generative/` | ⏳ TawfiqDev |
