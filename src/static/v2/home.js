@@ -38,6 +38,7 @@
         return;
       }
       error.hidden = true;
+      window.synTrack?.('outil_utilise', { outil: 'guide' });
       const r = RESULTS[recommend(answers)];
       result.innerHTML = '';
       const label = document.createElement('p'); label.className = 'card-index'; label.textContent = 'Notre recommandation';
@@ -68,6 +69,7 @@
     // ou hors bornes est corrigée quand on quitte le champ, avec un message annoncé.
     const LIMITS = { people: [1, 500], minutes: [0, 480], days: [1, 365] };
     const note = calc.querySelector('[data-calc-note]');
+    calc.addEventListener('change', () => { if (!calc.dataset.tracked) { calc.dataset.tracked = '1'; window.synTrack?.('outil_utilise', { outil: 'calculateur' }); } });
     const sanitize = (name) => {
       const [min, max] = LIMITS[name];
       const raw = parseFloat(String(calc[name].value).replace(',', '.'));

@@ -306,6 +306,7 @@ const setupProjectForm = () => {
 
     steps.forEach((step, index) => step.classList.toggle('is-active', index === currentStep));
     setProgress(currentStep + 1);
+    window.synTrack?.('formulaire_etape', { etape: currentStep + 1 });
 
     if (prevButton) prevButton.disabled = currentStep === 0;
     const isLastFormStep = currentStep === steps.length - 1;
@@ -435,6 +436,7 @@ const setupProjectForm = () => {
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ token: trackingToken })); } catch (_) { /* no-op */ }
       steps.forEach((_, index) => rememberStep(index));
       form.reset();
+      window.synTrack?.('demande_envoyee', { campagne: currentCampaign() || 'aucune' });
       showBookingStage();
     } catch (error) {
       console.error('Project form submission failed:', error);

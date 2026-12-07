@@ -381,6 +381,8 @@ def apply_preprod(calendar_url: str) -> None:
     config, count = re.subn(r"systemeIoCalendarUrl:\s*'[^']*'", f"systemeIoCalendarUrl: '{url}'", config_path.read_text(encoding='utf-8'))
     if count != 1:
         raise SystemExit('Pré-production : systemeIoCalendarUrl introuvable dans config.js.')
+    # Pré-production : aucune mesure d'audience (ne pas polluer les statistiques de production).
+    config = re.sub(r"ga4MeasurementId:\s*'[^']*'", "ga4MeasurementId: ''", config)
     config_path.write_text(config, encoding='utf-8')
     (DIST/'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
     htaccess = DIST/'.htaccess'
@@ -434,11 +436,11 @@ def apply_csp() -> str:
             hashes.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode('utf-8')).digest()).decode() + "'")
     policy = '; '.join([
         "default-src 'self'",
-        "script-src 'self' " + ' '.join(sorted(hashes)),
+        "script-src 'self' https://www.googletagmanager.com " + ' '.join(sorted(hashes)),
         "style-src 'self'",
-        "img-src 'self' data:",
+        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         'frame-src ' + ' '.join(CSP_FRAME_SOURCES),
         "form-action 'self'",
         "base-uri 'self'",

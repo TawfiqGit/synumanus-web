@@ -25,5 +25,9 @@ window.SYNUMANUS_CONFIG = {
   // https://www.synumanus.fr/demarrer-un-projet/?booking=confirmed (réglage « Thank You »
   // de la page calendrier) : project.js envoie alors vers la page de remerciement de la
   // campagne en cours, sinon vers /rendez-vous-confirme/.
-  systemeIoBookingConfirmationUrl: '/rendez-vous-confirme/'
+  systemeIoBookingConfirmationUrl: '/rendez-vous-confirme/',
+
+  // Identifiant de mesure Google Analytics 4 (format G-XXXXXXXXXX). Vide : aucune mesure,
+  // aucun bandeau. GA4 ne se charge qu'après consentement (v2/consent.js).
+  ga4MeasurementId: ''
 };

@@ -81,6 +81,7 @@ const setupNewsletterForms = () => {
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         form.reset();
+        window.synTrack?.('newsletter_inscription', { source: form.dataset.source || 'inconnue' });
         if (successUrl) {
           window.location.assign(successUrl);
           return;
