@@ -71,3 +71,14 @@ La source arrive dans l'e-mail interne (« Source : formulaire Démarrer un proj
 ## 4. Indicateurs à suivre (Plausible, dès son installation par Dragon)
 
 Visites des pages d'arrivée, clics vers le formulaire, demandes envoyées (par source), réservations, inscriptions newsletter. Objectifs de départ à fixer après 4 semaines de données réelles.
+
+## 5. Confirmation d'inscription newsletter (double opt-in) — **annulée le 07/12/2026**
+
+Décision CEO du 07/12/2026 (« annuler mécanisme »), le jour même de sa préparation. La newsletter reste en **inscription directe** (étiquette `newsletter`), comme décidé le 24/11.
+
+| Élément | État après annulation |
+|---|---|
+| Code du site (`api/newsletter.php`, page merci) | Modifications retirées (revert du commit 915555d) |
+| Workflows systeme.io « Newsletter — envoi de la confirmation d'inscription » et « Newsletter — inscription confirmée » | **Désactivés**, tâches en cours arrêtées (aucun rappel ne partira) |
+| Contact de test (alias du CEO) | Supprimé ; un seul e-mail de test a été envoyé (07/12, 14 h 45) |
+| E-mail d'automatisation, tunnel et page « Newsletter — confirmation d'inscription », étiquette « newsletter à confirmer » | Conservés mais **sans effet** (aucun déclencheur actif) ; suppression possible depuis le tableau de bord systeme.io |
