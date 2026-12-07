@@ -702,3 +702,6 @@ body.menu-open .whatsapp-float { display: none; }
 .method-table tr:last-child th, .method-table tr:last-child td { border-bottom: 0; }
 /* À propos : signature du mot du fondateur. */
 .manifesto-sign { font-family: var(--font-mono); font-size: var(--fs-caption); letter-spacing: .06em; color: var(--c-text-2); }
+/* À propos : portrait du fondateur (fourni et autorisé par le CEO le 07/12/2026). */
+.founder-photo { margin: var(--s-4) 0 0; display: grid; gap: 10px; max-width: 320px; }
+.founder-photo img { width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--c-border); background: var(--c-bg-alt); }

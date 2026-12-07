@@ -310,13 +310,13 @@
     "source": "realisations.html",
     "route": "/realisations/",
     "title": "Réalisations : applications mobiles conçues par Synumanus",
-    "description": "PillCircle, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
+    "description": "Médilia, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
     "styles": [
       "v2/illus.css",
       "v2/sector.css"
     ],
     "og_title": "Nos réalisations, à voir et à tester",
-    "og_description": "PillCircle, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
+    "og_description": "Médilia, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
     "scripts": [
       "v2/illus.js"
     ],
@@ -371,14 +371,14 @@
   "secteurs/sante/index.html": {
     "source": "sante.html",
     "route": "/secteurs/sante/",
-    "title": "Application mobile santé sur mesure — PillCircle | Synumanus",
-    "description": "Découvrez PillCircle, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
+    "title": "Application mobile santé sur mesure — Médilia | Synumanus",
+    "description": "Découvrez Médilia, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
     "styles": [
       "v2/sector.css"
     ],
     "sector_key": "sante",
-    "og_title": "Application mobile santé sur mesure — PillCircle | Synumanus",
-    "og_description": "Découvrez PillCircle, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
+    "og_title": "Application mobile santé sur mesure — Médilia | Synumanus",
+    "og_description": "Découvrez Médilia, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
     "scripts": [
       "v2/hero-flow.js"
     ],
