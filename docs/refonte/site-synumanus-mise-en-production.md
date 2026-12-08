@@ -108,3 +108,16 @@ La production étant vide aujourd'hui, le retour arrière consiste à remettre `
 | Contrôles en ligne : bandeau affiché, aucun appel Google avant accord ni après refus, « Gestion des cookies » rouvre le bandeau, gtag.js chargé après accord **sans violation CSP**, cookies 13 mois, événements `formulaire_etape` et `rendez_vous_reserve`, axe 0 avec bandeau, 320 px sans débordement | ✅ 12/12 |
 | Recette production 37/40 (3 écarts attendus) ; menus 288/288 | ✅ |
 | GA4 › Administration : conservation des données à régler sur 14 mois ; vérifier l'arrivée des premières données dans « Temps réel » | ⏳ TawfiqDev |
+
+## 10. Publication du 08/12/2026
+
+| Étape | État |
+|---|---|
+| Contenu : bandeau de consentement en bas à gauche ; réservation sans formulaire ni confirmation systeme.io visibles (option A : formulaire systeme.io réduit à l'e-mail pré-rempli, redirection vers la confirmation du site) ; étape 3 sans la consigne « 20 caractères » ; accueil sans démos interactives ; cas d'usage sans illustration à côté du titre ; service Logiciel SaaS retiré ; Radars Tech → Glossaire ; nouvelles illustrations Actus et Générateur ; animation du bouton WhatsApp ; défilement des chiffres « Nos garanties » | ✅ |
+| Page calendrier réelle systeme.io (44283209) : champs Nom, Prénom, Téléphone retirés, e-mail pré-rempli seul | ✅ |
+| Envoi : 84/84 fichiers, cache `synumanus.fr` purgé | ✅ |
+| Redirections 301 : `/services/logiciel-saas/` → `/applications-web-metier/`, `/ressources/radars-tech/` → `/ressources/glossaire/` | ✅ |
+| Recette production 38/41 (3 écarts attendus : site indexable, vrai calendrier, événement réel) ; menus 276/276 ; axe 0 défaut sur 13 pages | ✅ |
+| Contrôles en ligne 8/8 : bandeau (x = 24 px, 400 px), aucun appel Google avant accord, animation WhatsApp, chiffres, accueil sans démos, iframe du vrai calendrier avec e-mail, formulaire systeme.io à 1 champ pré-rempli (sans réservation) | ✅ |
+| Section « Technologies » de la page Applications web & métier : en pré-production seulement (balises `preprod-only`), textes à valider | ⏳ TawfiqDev |
+| Dossiers obsolètes à supprimer depuis hPanel : `services/logiciel-saas/`, `ressources/radars-tech/` (jamais servis : redirections) | ⏳ TawfiqDev |
