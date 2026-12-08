@@ -5,15 +5,13 @@
     "title": "Synumanus — Applications mobiles, web et automatisations sur mesure",
     "description": "Synumanus conçoit des applications mobiles, web et des automatisations sur mesure pour les TPE, PME et entrepreneurs : cadrage, développement, refonte et maintenance.",
     "styles": [
-      "v2/home.css",
-      "v2/demos.css"
+      "v2/home.css"
     ],
     "og_title": "Synumanus — Des applications pensées pour votre métier",
     "og_description": "Applications mobiles, web et automatisations sur mesure pour TPE, PME et entrepreneurs. Premier échange de 30 min offert.",
     "scripts": [
       "v2/hero-flow.js",
-      "v2/home.js",
-      "v2/demos.js"
+      "v2/home.js"
     ],
     "service_key": null,
     "sector_key": null,
@@ -286,26 +284,6 @@
     "structured_data": "",
     "design": "v2"
   },
-  "services/logiciel-saas/index.html": {
-    "source": "logiciel-saas.html",
-    "route": "/services/logiciel-saas/",
-    "title": "Développement de logiciel SaaS — Synumanus",
-    "description": "Conception et développement de votre logiciel SaaS : comptes clients, abonnements, sécurité et hébergement en Europe, en commençant par une première version testée.",
-    "styles": [
-      "v2/illus.css"
-    ],
-    "service_key": "logiciel-saas",
-    "og_title": "Votre logiciel SaaS, de la première version aux premiers abonnés",
-    "og_description": "Conception et développement de votre logiciel SaaS : comptes clients, abonnements, sécurité et hébergement en Europe, en commençant par une première version testée.",
-    "scripts": [
-      "v2/illus.js"
-    ],
-    "sector_key": null,
-    "resource_key": null,
-    "direct_key": null,
-    "structured_data": "",
-    "design": "v2"
-  },
   "realisations/index.html": {
     "source": "realisations.html",
     "route": "/realisations/",
@@ -339,9 +317,7 @@
     "sector_key": "industrie",
     "og_title": "Applications mobiles pour les flux industriels | Synumanus",
     "og_description": "Découvrez Supply Chain Agent, prototype fonctionnel de suivi des commandes et indicateurs. Synumanus crée des applications mobiles industrielles sur mesure.",
-    "scripts": [
-      "v2/hero-flow.js"
-    ],
+    "scripts": [],
     "service_key": null,
     "resource_key": null,
     "direct_key": null,
@@ -359,9 +335,7 @@
     "sector_key": "finance-assurance",
     "og_title": "IA Finance, démonstrateur mobile finance & assurance | Synumanus",
     "og_description": "Prototype fonctionnel IA Finance avec agent IA opérationnel : découvrez un savoir-faire de conception mobile orienté finance.",
-    "scripts": [
-      "v2/hero-flow.js"
-    ],
+    "scripts": [],
     "service_key": null,
     "resource_key": null,
     "direct_key": null,
@@ -379,9 +353,7 @@
     "sector_key": "sante",
     "og_title": "Application mobile santé sur mesure — Médilia | Synumanus",
     "og_description": "Découvrez Médilia, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
-    "scripts": [
-      "v2/hero-flow.js"
-    ],
+    "scripts": [],
     "service_key": null,
     "resource_key": null,
     "direct_key": null,
@@ -456,10 +428,11 @@
     "title": "Générateur de cahier des charges mobile — Synumanus",
     "description": "Créez gratuitement un premier brouillon de cahier des charges pour votre application mobile. Les données restent dans votre navigateur.",
     "styles": [
+      "v2/illus.css",
       "v2/editorial.css"
     ],
     "scripts": [
-      "v2/hero-flow.js",
+      "v2/illus.js",
       "requirements-generator.js"
     ],
     "resource_key": "generateur-cahier-des-charges",
@@ -471,24 +444,25 @@
     "structured_data": "",
     "design": "v2"
   },
-  "ressources/radars-tech/index.html": {
-    "source": "radars-tech.html",
-    "route": "/ressources/radars-tech/",
-    "title": "Radars Tech — Synumanus",
-    "description": "Le radar technologique Synumanus : technologies mobiles, backend, IA et architecture à adopter, évaluer ou surveiller.",
+  "ressources/glossaire/index.html": {
+    "source": "glossaire.html",
+    "route": "/ressources/glossaire/",
+    "title": "Glossaire du numérique : applications, IA et web — Synumanus",
+    "description": "Glossaire Synumanus : 31 termes de projet, d’applications mobiles et web, d’IA, de visibilité et de données, expliqués simplement.",
     "styles": [
+      "v2/illus.css",
       "v2/editorial.css"
     ],
-    "resource_key": "radars-tech",
-    "og_title": "Radars Tech — Synumanus",
-    "og_description": "Le radar technologique Synumanus : technologies mobiles, backend, IA et architecture à adopter, évaluer ou surveiller.",
+    "resource_key": "glossaire",
+    "og_title": "Glossaire du numérique — Synumanus",
+    "og_description": "31 termes de projet, d’applications, d’IA, de visibilité et de données, expliqués simplement.",
     "scripts": [
-      "v2/hero-flow.js"
+      "v2/illus.js"
     ],
     "service_key": null,
     "sector_key": null,
     "direct_key": null,
-    "structured_data": "",
+    "structured_data": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"DefinedTermSet\",\n  \"@id\": \"https://www.synumanus.fr/ressources/glossaire/#glossaire\",\n  \"name\": \"Glossaire Synumanus\",\n  \"url\": \"https://www.synumanus.fr/ressources/glossaire/\",\n  \"inLanguage\": \"fr-FR\",\n  \"hasDefinedTerm\": [\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Cadrage\",\n      \"description\": \"Phase qui précède le développement : on clarifie l’objectif, les utilisateurs, le périmètre de la première version et les risques. Elle évite de développer la mauvaise chose.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Cahier des charges\",\n      \"description\": \"Document qui décrit le besoin : utilisateurs, fonctionnalités attendues, contraintes techniques, délais et budget. Il sert de base commune entre vous et l’équipe qui réalise.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"MVP (produit minimum viable)\",\n      \"description\": \"Première version réduite à l’essentiel, mise entre les mains de vrais utilisateurs pour vérifier vite que le produit répond au besoin, avant d’investir davantage.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Prototype\",\n      \"description\": \"Maquette cliquable ou version simplifiée qui permet de tester un parcours avec des utilisateurs avant de le développer.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Sprint\",\n      \"description\": \"Cycle de travail court, souvent de deux semaines, à l’issue duquel une version testable est présentée. Chaque sprint permet d’ajuster les priorités.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"UX et UI\",\n      \"description\": \"L’UX (expérience utilisateur) concerne la facilité d’usage et la logique des parcours ; l’UI (interface utilisateur) concerne l’apparence : couleurs, typographie, boutons.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Recette\",\n      \"description\": \"Phase de vérification avant la mise en ligne : on teste que l’application fait bien ce qui était prévu, et on corrige les anomalies trouvées.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Mise en production\",\n      \"description\": \"Moment où une version est publiée pour les utilisateurs réels, sur les stores ou sur le web.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Maintenance corrective et évolutive\",\n      \"description\": \"La maintenance corrective répare les anomalies ; la maintenance évolutive ajoute ou adapte des fonctionnalités et suit les mises à jour d’iOS, d’Android et des navigateurs.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application native\",\n      \"description\": \"Application développée spécifiquement pour un système : Swift pour iOS, Kotlin pour Android. Elle exploite au mieux chaque plateforme.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application multiplateforme\",\n      \"description\": \"Application écrite une seule fois pour fonctionner sur iOS et sur Android, par exemple avec Flutter. Elle réduit le coût et le délai quand l’expérience peut être commune.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application web\",\n      \"description\": \"Application utilisée dans un navigateur, sans installation, sur ordinateur, tablette ou téléphone.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application métier\",\n      \"description\": \"Outil conçu pour les processus propres à une entreprise : planning, interventions, commandes, suivi de dossiers. Il remplace souvent des tableurs et des ressaisies.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Back-office\",\n      \"description\": \"Interface d’administration réservée à votre équipe, pour gérer les contenus, les utilisateurs, les commandes ou les paramètres d’une application.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"API\",\n      \"description\": \"Interface qui permet à deux logiciels d’échanger des données de façon contrôlée, par exemple votre application et votre logiciel de facturation.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Mode hors ligne\",\n      \"description\": \"Capacité d’une application à continuer de fonctionner sans réseau, puis à synchroniser les données quand la connexion revient. Utile pour les équipes sur le terrain.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Stores (App Store, Google Play)\",\n      \"description\": \"Boutiques officielles où les applications mobiles sont publiées. Chaque publication passe par une vérification d’Apple ou de Google.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Automatisation\",\n      \"description\": \"Faire exécuter une tâche répétitive par un logiciel selon des règles définies : relances, exports, synchronisations entre outils.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"IA générative\",\n      \"description\": \"Intelligence artificielle capable de produire du texte, des images ou du code à partir d’une demande rédigée en langage courant.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"LLM (grand modèle de langage)\",\n      \"description\": \"Modèle d’IA entraîné sur de très grands volumes de texte, qui comprend et rédige du langage naturel. C’est le moteur des assistants conversationnels.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Prompt\",\n      \"description\": \"Consigne rédigée pour une IA. Sa précision (contexte, format attendu, exemples) influence fortement la qualité de la réponse.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Agent IA\",\n      \"description\": \"Système qui s’appuie sur un modèle d’IA pour enchaîner des actions dans un cadre défini : chercher une information, préparer un document, mettre à jour un outil. Les décisions sensibles restent validées par une personne.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"RAG (génération augmentée par récupération)\",\n      \"description\": \"Technique qui permet à une IA de répondre en s’appuyant sur vos propres documents, plutôt que sur ses seules connaissances générales.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Site vitrine\",\n      \"description\": \"Site qui présente une activité, ses services et ses coordonnées, pour être trouvé et contacté.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"SEO (référencement naturel)\",\n      \"description\": \"Ensemble des actions qui aident un site à apparaître dans les résultats non payants des moteurs de recherche : technique, contenus utiles, liens.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Référencement local\",\n      \"description\": \"Partie du SEO qui vise les recherches liées à un lieu (« près de chez moi », une ville), notamment grâce à la fiche d’établissement Google.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"GEO (référencement pour les IA)\",\n      \"description\": \"Optimisation des contenus pour être compris et cité par les moteurs de réponse fondés sur l’IA, comme ChatGPT, Perplexity ou les aperçus IA de Google.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"RGPD\",\n      \"description\": \"Règlement général sur la protection des données : il encadre la collecte et l’usage des données personnelles dans l’Union européenne (information, consentement, durée de conservation, droits des personnes).\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Hébergement des données\",\n      \"description\": \"Lieu et serveurs où sont stockées les données d’une application. Un hébergement en Europe facilite le respect du RGPD.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Sauvegarde\",\n      \"description\": \"Copie régulière des données, conservée séparément, pour pouvoir les restaurer en cas d’incident.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Accessibilité numérique\",\n      \"description\": \"Conception qui rend un site ou une application utilisable par tous, y compris les personnes en situation de handicap. En France, le référentiel de référence est le RGAA.\"\n    }\n  ]\n}",
     "design": "v2"
   },
   "ressources/index.html": {
@@ -517,13 +491,14 @@
     "title": "Actus & veille mobile, produit et IA — Synumanus",
     "description": "Veille Synumanus sur le développement mobile, le produit, l’IA générative, l’architecture et les changements qui comptent.",
     "styles": [
+      "v2/illus.css",
       "v2/editorial.css"
     ],
     "resource_key": "actus",
     "og_title": "Actus & veille mobile, produit et IA — Synumanus",
     "og_description": "Veille Synumanus sur le développement mobile, le produit, l’IA générative, l’architecture et les changements qui comptent.",
     "scripts": [
-      "v2/hero-flow.js"
+      "v2/illus.js"
     ],
     "service_key": null,
     "sector_key": null,

@@ -43,8 +43,8 @@ const check = (id, ok, info = '') => results.push({ id, ok, info });
     check(`AC-16.1 page 404 du site ${path}`, text.includes('Cette page n’existe pas ou a été déplacée'));
   }
 
-  // Redirections 301 des anciennes adresses (Conseil IA générative, Agence → À propos).
-  for (const [from, to] of [['/conseil-ia-generative/', '/services/conseil-transformation/'], ['/a-propos/agence/', '/a-propos/']]) {
+  // Redirections 301 des anciennes adresses (Conseil IA générative, Agence → À propos, Logiciel SaaS, Radars Tech → Glossaire).
+  for (const [from, to] of [['/conseil-ia-generative/', '/services/conseil-transformation/'], ['/a-propos/agence/', '/a-propos/'], ['/services/logiciel-saas/', '/applications-web-metier/'], ['/ressources/radars-tech/', '/ressources/glossaire/']]) {
     const r = await context.request.get(base + from, { maxRedirects: 0 });
     const loc = r.headers()['location'] || '';
     check(`R-301 ${from} → ${to}`, r.status() === 301 && loc.endsWith(to), `reçu ${r.status()} ${loc}`);

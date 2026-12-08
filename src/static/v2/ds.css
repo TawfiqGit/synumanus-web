@@ -719,3 +719,9 @@ body.menu-open .whatsapp-float { display: none; }
 .consent-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .consent-actions .btn { flex: 1 1 140px; min-height: 44px; }
 @media (min-width: 720px) { .consent-banner { left: 24px; right: auto; bottom: 24px; width: 400px; } }
+/* Hero sans illustration (cas d'usage, 08/12/2026) : une seule colonne, texte lisible. */
+.hero-grid-solo { grid-template-columns: minmax(0, 1fr); }
+.hero-grid-solo .hero-copy { max-width: 860px; }
+/* Mobile étroit : un libellé de bouton long passe à la ligne au lieu de faire déborder la page (08/12/2026). */
+.split > * { min-width: 0; }
+@media (max-width: 479px) { .actions .btn { white-space: normal; text-align: center; } }

@@ -17,6 +17,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://www.synumanus.fr%{REQUEST_URI} [L,R=301]
   # Ancienne page « Agence » devenue « À propos » (06/12/2026) : règle de réécriture (Redirect ignoré par le serveur sur ce chemin).
   RewriteRule ^a-propos/agence/?(index\.html)?$ /a-propos/ [L,R=301]
+  # Service « Logiciel SaaS » retiré (08/12/2026, décision CEO) → applications web & métier.
+  RewriteRule ^services/logiciel-saas/?(index\.html)?$ /applications-web-metier/ [L,R=301]
+  # « Radars Tech » remplacé par le Glossaire (08/12/2026, décision CEO).
+  RewriteRule ^ressources/radars-tech/?(index\.html)?$ /ressources/glossaire/ [L,R=301]
 </IfModule>
 
 # Redirections historiques (reprises de l'.htaccess de production du 23/11/2026).

@@ -8,9 +8,9 @@
   /* ---------- Guide de choix ---------- */
   const RESULTS = {
     cadrage: { title: 'Cadrage & prototypage', why: 'Vous voulez valider l’idée avant d’investir : on priorise la première version et on teste un prototype cliquable avec vos utilisateurs.', href: '/services/cadrage-prototypage/' },
-    mobile: { title: 'Application mobile', why: 'Vos utilisateurs sont en déplacement ou chez vos clients : une application iOS et Android, qui fonctionne même sans réseau, est le bon outil.', href: '/applications-mobiles/', demo: 'cleanpilot', demoLabel: 'Essayer la démo CleanPilot' },
+    mobile: { title: 'Application mobile', why: 'Vos utilisateurs sont en déplacement ou chez vos clients : une application iOS et Android, qui fonctionne même sans réseau, est le bon outil.', href: '/applications-mobiles/' },
     web: { title: 'Application web & métier', why: 'Votre équipe travaille au bureau sur des données partagées : un outil web unique, connecté à vos logiciels, remplacera les tableurs.', href: '/applications-web-metier/' },
-    shop: { title: 'Site web & boutique en ligne', why: 'Vous voulez être trouvé localement et simplifier les commandes : un site mobile-first avec commande en ligne et back-office.', href: '/applications-web-metier/', demo: 'commerce', demoLabel: 'Essayer la démo Commerce Connect' },
+    shop: { title: 'Site web & boutique en ligne', why: 'Vous voulez être trouvé localement et simplifier les commandes : un site mobile-first avec commande en ligne et back-office.', href: '/applications-web-metier/' },
     automation: { title: 'Automatisation & IA', why: 'Les tâches répétitives vous coûtent du temps : on automatise d’abord ce qui est simple, et l’IA seulement quand elle apporte un vrai gain.', href: '/automatisation-ia/' },
     refonte: { title: 'Refonte ou maintenance', why: 'Votre outil existe mais freine : un diagnostic dira s’il faut le moderniser, le restructurer ou le reconstruire.', href: '/services/refonte-application-mobile/' },
   };
@@ -48,11 +48,6 @@
       const a1 = document.createElement('a'); a1.className = 'btn btn-primary'; a1.href = '/demarrer-un-projet/'; a1.textContent = 'Échanger sur mon projet';
       const a2 = document.createElement('a'); a2.className = 'link-arrow'; a2.href = r.href; a2.textContent = `Découvrir : ${r.title}`;
       actions.append(a1, a2);
-      if (r.demo) {
-        const a3 = document.createElement('a'); a3.className = 'link-arrow'; a3.href = '#demos'; a3.textContent = r.demoLabel;
-        a3.addEventListener('click', () => document.dispatchEvent(new CustomEvent('synumanus:demo', { detail: r.demo })));
-        actions.append(a3);
-      }
       const human = document.createElement('p'); human.className = 'note'; human.textContent = 'Ce guide oriente, il ne décide pas : un échange de 30 minutes permet de confirmer.';
       result.append(label, h, p, actions, human);
       result.hidden = false;

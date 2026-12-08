@@ -4,9 +4,9 @@
 const { chromium } = require('playwright');
 const B = process.argv[2];
 const MENUS = {
-  solutions: ['/applications-mobiles/','/applications-web-metier/','/automatisation-ia/','/services/cadrage-prototypage/','/services/developpement-application-mobile/','/services/refonte-application-mobile/','/services/maintenance-evolution/','/services/site-vitrine/','/services/referencement-seo/','/services/e-commerce/','/services/logiciel-saas/','/services/geo-referencement-ia/','/services/agent-ia/','/services/conseil-transformation/'],
+  solutions: ['/applications-mobiles/','/applications-web-metier/','/automatisation-ia/','/services/cadrage-prototypage/','/services/developpement-application-mobile/','/services/refonte-application-mobile/','/services/maintenance-evolution/','/services/site-vitrine/','/services/referencement-seo/','/services/e-commerce/','/services/geo-referencement-ia/','/services/agent-ia/','/services/conseil-transformation/'],
   media: ['/actus/','/videos/'],
-  resource: ['/ressources/','/ressources/generateur-cahier-des-charges/','/ressources/radars-tech/'],
+  resource: ['/ressources/','/ressources/generateur-cahier-des-charges/','/ressources/glossaire/'],
   about: ['/a-propos/','/notre-methode/','/notre-vision/'],
 };
 const SEL = {

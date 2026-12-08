@@ -2,16 +2,6 @@
 .source-list { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: var(--s-4); }
 .editorial-note { margin-top: var(--s-4); padding: var(--s-4); border-left: 3px solid var(--c-accent-text); background: var(--c-bg-alt); color: var(--c-text-2); }
 
-/* Radar technologique */
-.radar { display: grid; border-top: 1px solid var(--c-border); }
-.radar-row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0; border-bottom: 1px solid var(--c-border); }
-.radar-row h3 { margin: 0; font-size: 1.0625rem; }
-.radar-row p { margin: 0; color: var(--c-text-2); }
-.radar-status { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-.radar-status.is-adopt { color: #166534; }
-.radar-status.is-assess { color: var(--c-accent-text); }
-.radar-status.is-hold { color: #9a3412; }
-
 /* Générateur de cahier des charges */
 .tool-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
 .tool-panel { display: grid; gap: var(--s-3); }
@@ -22,8 +12,17 @@
 .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 959px) {
-  .radar-row { grid-template-columns: 1fr; gap: 6px; }
-  .radar-status { justify-self: start; }
   .tool-shell { grid-template-columns: 1fr; }
   .tool-output { position: static; }
 }
+
+/* Glossaire (08/12/2026) : termes groupés par thème, définition courte, lien éventuel. */
+.glossary-groups { display: grid; gap: var(--s-6); }
+.glossary-group { scroll-margin-top: 110px; }
+.glossary-group h2 { margin-bottom: var(--s-3); }
+.glossary { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--c-border-strong); }
+.glossary-item { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--c-border); }
+.glossary dt { font-weight: 600; color: var(--c-text-strong); }
+.glossary dd { margin: 0; color: var(--c-ink-2); }
+.glossary dd .link-arrow { display: inline-flex; margin-left: 4px; white-space: nowrap; }
+@media (max-width: 719px) { .glossary-item { grid-template-columns: 1fr; gap: 4px; } }

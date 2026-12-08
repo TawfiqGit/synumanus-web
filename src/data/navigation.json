@@ -68,11 +68,11 @@
       "description": "Transformer une idée en premier brief structuré."
     },
     {
-      "key": "radars-tech",
+      "key": "glossaire",
       "number": "02",
-      "title": "Radars Tech",
-      "href": "/ressources/radars-tech/",
-      "description": "Suivre les technologies que Synumanus adopte ou évalue."
+      "title": "Glossaire",
+      "href": "/ressources/glossaire/",
+      "description": "Les mots du numérique, expliqués simplement."
     }
   ],
   "pillars": [
@@ -120,13 +120,6 @@
       "title": "E-commerce",
       "href": "/services/e-commerce/",
       "description": "Une boutique en ligne simple à gérer."
-    },
-    {
-      "key": "logiciel-saas",
-      "number": "04",
-      "title": "Logiciel SaaS",
-      "href": "/services/logiciel-saas/",
-      "description": "Votre logiciel en ligne, vendu par abonnement."
     }
   ],
   "ai_services": [
