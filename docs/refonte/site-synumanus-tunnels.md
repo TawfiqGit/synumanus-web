@@ -82,3 +82,13 @@ Décision CEO du 07/12/2026 (« annuler mécanisme »), le jour même de sa pré
 | Workflows systeme.io « Newsletter — envoi de la confirmation d'inscription » et « Newsletter — inscription confirmée » | **Désactivés**, tâches en cours arrêtées (aucun rappel ne partira) |
 | Contact de test (alias du CEO) | Supprimé ; un seul e-mail de test a été envoyé (07/12, 14 h 45) |
 | E-mail d'automatisation, tunnel et page « Newsletter — confirmation d'inscription », étiquette « newsletter à confirmer » | Conservés mais **sans effet** (aucun déclencheur actif) ; suppression possible depuis le tableau de bord systeme.io |
+
+## 6. Réservation : formulaire systeme.io réduit et confirmation masquée — 08/12/2026 (option A validée par TawfiqDev)
+
+- **Côté site** (`src/static/project.js`) : l'e-mail saisi dans le formulaire du site est transmis au calendrier (`?email=`, paramètre lu par systeme.io). Quand la réservation est confirmée, le calendrier envoie `postMessage({ type: "funnel_step_<id>_form_submit_success" })` à la page parente ; le site vérifie l'origine et la source, masque l'iframe et redirige vers la page merci du site (`/rendez-vous-confirme/` ou page merci de la campagne). L'écran de confirmation systeme.io n'est donc pas visible.
+- **Côté systeme.io** : le formulaire du calendrier ne garde que le champ e-mail (pré-rempli) et le texte « Votre e-mail est déjà renseigné : confirmez votre créneau. ». Nom, prénom et téléphone sont retirés : ils arrivent par l'e-mail du formulaire du site. Le contact systeme.io n'a donc que l'e-mail.
+  - Calendrier de test (page 47026345) : **modifié le 08/12**.
+  - Calendrier réel (page 44283209, « Discovery call ») : **à modifier au moment de la mise en production du site** (sinon les visiteurs de la production devraient saisir leur e-mail à la main).
+- **Limite** : l'étape systeme.io (e-mail + bouton « Confirmer mon créneau ») ne peut pas être supprimée depuis le site : elle est dans le cadre systeme.io. Réserver via des interfaces internes non publiées de systeme.io est exclu.
+- **systeme.io refuse les adresses dont le domaine n'a pas de serveur de messagerie** (ex. example.com) : tests avec une adresse fictive en @synumanus.fr, contact supprimé ensuite.
+- **Recette 08/12** : réservation réelle sur l'événement de test → redirection vers `/rendez-vous-confirme/` (1,5 s, envoi compris) ; contact de test supprimé ; la réservation de test du 14/12 reste à annuler dans systeme.io (pas d'outil d'annulation dans le connecteur).
