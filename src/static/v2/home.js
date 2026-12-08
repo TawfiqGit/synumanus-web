@@ -103,4 +103,48 @@
     calc.addEventListener('submit', (e) => e.preventDefault());
     update();
   }
+
+  /* ---------- Nos garanties : défilement des chiffres (08/12/2026) ----------
+     Les chiffres montent de 0 à leur valeur quand la bande arrive à l'écran, une seule fois, en 1,4 s.
+     Le texte final reste lu par les lecteurs d'écran (copie masquée visuellement) ; sans JavaScript
+     ou avec « réduire les animations », les chiffres s'affichent directement. */
+  const stats = document.querySelector('.guarantees-stats');
+  if (stats && !reduce.matches && 'IntersectionObserver' in window) {
+    const NUM = /\d+(?:,\d+)?/g;
+    const items = [...stats.querySelectorAll('strong')].map((strong) => {
+      const finalText = strong.textContent;
+      const targets = (finalText.match(NUM) || []).map((n) => ({ value: Number(n.replace(',', '.')), decimals: (n.split(',')[1] || '').length }));
+      const live = document.createElement('span');
+      live.setAttribute('aria-hidden', 'true');
+      const hidden = document.createElement('span');
+      hidden.className = 'sr-only';
+      hidden.textContent = finalText;
+      strong.textContent = '';
+      strong.append(hidden, live);
+      const render = (progress) => {
+        let index = 0;
+        live.textContent = finalText.replace(NUM, () => {
+          const { value, decimals } = targets[index++];
+          return (value * progress).toFixed(decimals).replace('.', ',');
+        });
+      };
+      render(0);
+      return render;
+    });
+    const DURATION = 1400;
+    const run = () => {
+      const start = performance.now();
+      const frame = (now) => {
+        const t = Math.min((now - start) / DURATION, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        items.forEach((render) => render(eased));
+        if (t < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); run(); }
+    }, { threshold: 0.4 });
+    observer.observe(stats);
+  }
 })();

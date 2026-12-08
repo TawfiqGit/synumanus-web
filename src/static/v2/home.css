@@ -99,3 +99,6 @@
   .guarantees-stats, .guarantees-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .guarantees-stats li + li { border-top: 0; border-left: 1px solid var(--c-border); }
 }
+/* Défilement des chiffres (08/12/2026) : largeur stable pendant l'animation, couleur du chiffre conservée. */
+.guarantees-stats strong { font-variant-numeric: tabular-nums; }
+.guarantees-stats strong span { color: inherit; }

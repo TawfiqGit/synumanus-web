@@ -725,3 +725,13 @@ body.menu-open .whatsapp-float { display: none; }
 /* Mobile étroit : un libellé de bouton long passe à la ligne au lieu de faire déborder la page (08/12/2026). */
 .split > * { min-width: 0; }
 @media (max-width: 479px) { .actions .btn { white-space: normal; text-align: center; } }
+/* WhatsApp : halo et léger balancement, 3 fois à l'arrivée sur la page (4,8 s, sous la limite WCAG de 5 s),
+   puis une fois au survol ou au focus. Aucune animation avec « réduire les animations » (08/12/2026). */
+.whatsapp-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1; opacity: 0; pointer-events: none; }
+@keyframes waHalo { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes waNudge { 0%, 50%, 100% { transform: none; } 10% { transform: rotate(-12deg) scale(1.06); } 20% { transform: rotate(10deg) scale(1.06); } 30% { transform: rotate(-6deg); } 40% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-float { animation: waNudge 1.6s var(--ease) 2s 3; }
+  .whatsapp-float::before { animation: waHalo 1.6s ease-out 2s 3; }
+  .whatsapp-float:hover::before, .whatsapp-float:focus-visible::before { animation: waHalo 1.2s ease-out; }
+}
