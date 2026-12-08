@@ -1,7 +1,7 @@
 // Recette du menu « Solutions » (Law, 26/11/2026).
 // Usage : node tests/menu-solutions.cjs https://preprod.synumanus.fr
 // Vérifie, sur chaque page (sitemap + pages hors sitemap), sur ordinateur et sur mobile :
-//   - les 4 colonnes et les 14 options du menu sont visibles ;
+//   - les 4 colonnes et les 13 options du menu sont visibles ;
 //   - seule la page en cours est signalée (aria-current) ;
 //   - l'en-tête affiche Solutions · Réalisations · Média · Ressources · À propos (sans « Méthode ») ;
 //   - Média (Actus, Vidéos), Ressources (Boîte à outils, Générateur, Glossaire) et À propos (Qui sommes-nous, Notre méthode, Notre vision) s'ouvrent avec leurs 2 options ;
@@ -49,7 +49,7 @@ const EXPECTED = ['/applications-mobiles/','/applications-web-metier/','/automat
       const headerOk = top.join(' · ') === 'Solutions · Réalisations · Média · Ressources · À propos' && subs['Média'] && subs['Ressources'] && subs['À propos'];
       const missing = EXPECTED.filter(h => !r.hrefs.includes(h));
       const badCurrent = EXPECTED.includes(u) ? !(r.current.length === 1 && r.current[0] === u) : r.current.length !== 0;
-      const ok = !missing.length && r.hrefs.length === 14 && !badCurrent && r.labels.length === 4 && headerOk;
+      const ok = !missing.length && r.hrefs.length === 13 && !badCurrent && r.labels.length === 4 && headerOk;
       if (!ok) ko++;
       console.log(`${ok ? 'OK' : 'KO'} ${mode.padEnd(10)} ${u.padEnd(46)} liens visibles=${r.hrefs.length} colonnes=${r.labels.length} page en cours=${r.current.join(',') || '—'} en-tête=${headerOk ? 'OK' : top.join('·') + ' ' + JSON.stringify(subs)}${missing.length ? ' MANQUE ' + missing.join(',') : ''}`);
     }

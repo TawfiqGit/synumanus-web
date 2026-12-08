@@ -48,7 +48,7 @@ const visibleLinks = (p, box) => p.evaluate((box) => [...document.querySelectorA
       const top = await p.evaluate((m) => [...document.querySelectorAll(m === 'mobile' ? '.nav-mobile > .mobile-service-hub > .mobile-trigger, .nav-mobile > .mobile-link' : '.nav-desktop .nav-list > li > .nav-link')].map(e => e.textContent.trim()).join(' · '), mode);
       const ok = arrived === target && !res.solutions.length && !res.media.length && !res.resource.length && !res.about.length && top === 'Solutions · Réalisations · Média · Ressources · À propos';
       if (!ok) ko++;
-      console.log(`${ok ? 'OK' : 'KO'} ${mode} ${vp.width}px  ${from.padEnd(44)} → ${arrived.padEnd(44)} Solutions ${14 - res.solutions.length}/14 · Média ${2 - res.media.length}/2 · Ressources ${3 - res.resource.length}/3 · À propos ${3 - res.about.length}/3${top !== 'Solutions · Réalisations · Média · Ressources · À propos' ? ' · en-tête : ' + top : ''}`);
+      console.log(`${ok ? 'OK' : 'KO'} ${mode} ${vp.width}px  ${from.padEnd(44)} → ${arrived.padEnd(44)} Solutions ${MENUS.solutions.length - res.solutions.length}/${MENUS.solutions.length} · Média ${2 - res.media.length}/2 · Ressources ${3 - res.resource.length}/3 · À propos ${3 - res.about.length}/3${top !== 'Solutions · Réalisations · Média · Ressources · À propos' ? ' · en-tête : ' + top : ''}`);
     }
   }
   await b.close();
