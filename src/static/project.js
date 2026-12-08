@@ -229,12 +229,22 @@ const setupProjectForm = () => {
     el.hidden = !invalid;
   };
 
+  // Même règle que le serveur : 20 caractères hors espaces de début et de fin (08/12/2026).
+  const problemField = form.querySelector('#businessProblem');
+  const checkProblemLength = () => {
+    if (!problemField) return;
+    const length = [...problemField.value.trim()].length;
+    problemField.setCustomValidity(length > 0 && length < 20 ? FIELD_MESSAGES.businessProblem : '');
+  };
+  problemField?.addEventListener('input', checkProblemLength);
+
   /** validateStep(step: Element): boolean */
   const validateStep = (step) => {
     setError('');
     let firstInvalid = null;
     const seenGroups = new Set();
 
+    checkProblemLength();
     fieldsForStep(step).forEach((field) => {
       if (field.type === 'radio') {
         if (seenGroups.has(field.name)) return;
@@ -465,6 +475,17 @@ const setupProjectForm = () => {
         body: JSON.stringify(payload)
       });
       const data = await response.json().catch(() => ({}));
+      // Champ refusé par le serveur : retour à l'étape du champ, message sous le champ.
+      const badField = data.field && FIELD_MESSAGES[data.field] ? form.elements[data.field] : null;
+      const badControl = badField && (badField instanceof RadioNodeList ? badField[0] : badField);
+      const badStep = badControl ? steps.findIndex((step) => step.contains(badControl)) : -1;
+      if (!response.ok && badStep >= 0) {
+        returnToStep(badStep);
+        markField(badControl, true);
+        badControl.focus({ preventScroll: true });
+        badControl.closest('fieldset, .field-group')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       if (!response.ok || !data.ok || !/^[a-f0-9]{64}$/.test(data.trackingToken || '')) {
         throw new Error(data.message || 'La demande n’a pas pu être envoyée. Réessayez ou contactez Synumanus par email/WhatsApp.');
       }
