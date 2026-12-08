@@ -269,6 +269,9 @@ def build() -> None:
                 # Page vide (aucune vidéo) : ni indexée ni dans le sitemap.
                 if not videos.get('videos'):
                     meta = {**meta, 'robots': 'noindex,follow', 'sitemap': False}
+            # Bloc en attente de validation CEO : visible en pré-production seulement.
+            if '--preprod' not in sys.argv:
+                content = re.sub(r'\s*<!-- preprod-only -->.*?<!-- /preprod-only -->', '', content, flags=re.S)
             content = replace_tokens(content, {'ARROW_SVG': ARROW_SVG})
             # Illustrations explicatives des offres : {{ILLUS:clé}} → src/partials/illustrations/clé.svg
             content = re.sub(r'\{\{ILLUS:([a-z-]+)\}\}', lambda m: read(SRC/'partials'/'illustrations'/f'{m.group(1)}.svg'), content)
