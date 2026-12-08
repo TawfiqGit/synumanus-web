@@ -710,11 +710,12 @@ body.menu-open .whatsapp-float { display: none; }
 .nav-hub-end.open .nav-menu-sm { transform: translate(0, 0); }
 
 /* Bandeau de consentement (07/12/2026) : non bloquant, Accepter et Refuser de même poids. */
-.consent-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70; max-width: 760px; margin-inline: auto;
+/* 07/12/2026 : carte ancrée en bas à gauche (le bouton WhatsApp occupe le bas à droite). */
+.consent-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70; max-width: 400px;
   background: var(--c-card); border: 1px solid var(--c-border-strong); border-radius: var(--r-card); box-shadow: var(--shadow-menu); }
 .consent-inner { display: grid; gap: 16px; padding: 20px 24px; }
 .consent-title { font-size: 1.0625rem; font-weight: 600; color: var(--c-text-strong); margin: 0 0 4px; }
 .consent-text p { margin: 0; color: var(--c-text-2); font-size: var(--fs-control); }
 .consent-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .consent-actions .btn { flex: 1 1 140px; min-height: 44px; }
-@media (min-width: 720px) { .consent-inner { grid-template-columns: 1fr auto; align-items: center; } .consent-actions .btn { flex: 0 0 auto; } }
+@media (min-width: 720px) { .consent-banner { left: 24px; right: auto; bottom: 24px; width: 400px; } }

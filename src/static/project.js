@@ -69,6 +69,7 @@ const setupProjectForm = () => {
   const bookingStage = document.querySelector('[data-booking-stage]');
   const calendarFrame = document.querySelector('[data-systemeio-calendar-frame]');
   const calendarLocalMock = document.querySelector('[data-calendar-local-mock]');
+  const calendarRedirecting = document.querySelector('[data-calendar-redirecting]');
   const localBookingConfirm = document.querySelector('[data-local-booking-confirm]');
   const progressWrap = document.querySelector('.form-progress-wrap');
   const stepLabel = document.querySelector('[data-step-label]');
@@ -265,13 +266,48 @@ const setupProjectForm = () => {
     if (field.type === 'radio' && field.getAttribute('aria-invalid') === 'true') markField(field, false);
   });
 
+  /**
+   * prefilledCalendarUrl(url): string — le calendrier systeme.io lit le paramètre « email »
+   * pour pré-remplir son champ : le visiteur ne ressaisit pas l'adresse déjà donnée.
+   */
+  const prefilledCalendarUrl = (url) => {
+    const email = submittedEmail;
+    if (!email) return url;
+    try {
+      const target = new URL(url, window.location.href);
+      target.searchParams.set('email', email);
+      return target.toString();
+    } catch (_) { return url; }
+  };
+
+  // Réservation confirmée dans le calendrier systeme.io : il prévient la page parente par
+  // postMessage (« funnel_step_<id>_form_submit_success »). On masque aussitôt l'iframe
+  // pour que l'écran de confirmation systeme.io ne soit jamais visible, puis on envoie
+  // le visiteur sur la page de remerciement du site.
+  let bookingDone = false;
+  let submittedEmail = '';
+  const calendarOrigin = (() => {
+    try { return new URL(String(window.SYNUMANUS_CONFIG?.systemeIoCalendarUrl || '')).origin; } catch (_) { return ''; }
+  })();
+  window.addEventListener('message', (event) => {
+    if (bookingDone || !calendarFrame || !calendarOrigin) return;
+    if (event.origin !== calendarOrigin || event.source !== calendarFrame.contentWindow) return;
+    const type = typeof event.data === 'object' && event.data ? String(event.data.type || '') : '';
+    if (!/^funnel_step_\d+_form_submit_success$/.test(type)) return;
+    bookingDone = true;
+    calendarFrame.hidden = true;
+    if (calendarRedirecting) calendarRedirecting.hidden = false;
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) { /* no-op */ }
+    window.location.assign(confirmationUrl());
+  });
+
   /** mountSystemeIoCalendar(): void */
   const mountSystemeIoCalendar = () => {
     const calendarUrl = String(window.SYNUMANUS_CONFIG?.systemeIoCalendarUrl || '').trim();
 
     if (calendarUrl) {
       if (calendarFrame) {
-        calendarFrame.src = calendarUrl;
+        calendarFrame.src = prefilledCalendarUrl(calendarUrl);
         calendarFrame.hidden = false;
       }
       if (calendarLocalMock) calendarLocalMock.hidden = true;
@@ -433,6 +469,7 @@ const setupProjectForm = () => {
         throw new Error(data.message || 'La demande n’a pas pu être envoyée. Réessayez ou contactez Synumanus par email/WhatsApp.');
       }
       trackingToken = data.trackingToken;
+      submittedEmail = String(payload.email || '').trim();
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ token: trackingToken })); } catch (_) { /* no-op */ }
       steps.forEach((_, index) => rememberStep(index));
       form.reset();
