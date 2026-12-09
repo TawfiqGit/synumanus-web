@@ -55,3 +55,7 @@
 .hero-art { position: relative; align-self: stretch; display: grid; align-items: center; }
 .illus-hero svg { max-height: 420px; }
 @media (max-width: 959px) { .hero-art { margin-top: var(--s-4); } }
+/* Illustration À propos (09/12/2026) : liens clairs sur fond sombre, courbe épaisse, libellé accentué. */
+.il-link-sky { stroke: #7dd3fc; }
+.il-thick { stroke-width: 3; }
+.il-label-navy { fill: var(--c-accent-text); font-weight: 600; }

@@ -369,12 +369,14 @@
     "title": "À propos de Synumanus — applications mobiles et métier",
     "description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
     "styles": [
+      "v2/illus.css",
       "v2/team.css"
     ],
     "direct_key": "about",
     "og_title": "À propos de Synumanus",
     "og_description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
     "scripts": [
+      "v2/illus.js",
       "v2/team.js"
     ],
     "service_key": null,
