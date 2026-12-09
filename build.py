@@ -122,7 +122,7 @@ def build_v2_css() -> None:
     # Les sources fusionnées ne sont pas publiées (aucune page ne les charge).
     for source in ('ds.css', 'theme.css'):
         (v2/source).unlink(missing_ok=True)
-    for name in ('home.css', 'project.css', 'funnel.css', 'editorial.css', 'sector.css', 'illus.css', 'videos.css'):
+    for name in ('home.css', 'project.css', 'funnel.css', 'editorial.css', 'sector.css', 'illus.css', 'videos.css', 'team.css'):
         path = v2/name
         if path.exists():
             path.write_text(minify_css(path.read_text(encoding='utf-8')), encoding='utf-8')
@@ -263,6 +263,8 @@ def build() -> None:
             })
             whats = replace_tokens(whatsapp_tpl, {'WHATSAPP_SVG': WHATSAPP_SVG})
             content = read(SRC/'pages'/meta['source']).replace('{{CTA_BAND}}', read(SRC/'partials/cta-v2.html'))
+            # Blocs partagés entre pages : {{PARTIAL:nom}} → src/partials/nom.html
+            content = re.sub(r'\{\{PARTIAL:([a-z-]+)\}\}', lambda m: read(SRC/'partials'/f'{m.group(1)}.html'), content)
             if '{{VIDEOS}}' in content:
                 videos = json.loads(read(SRC/'data/videos.json'))
                 content = content.replace('{{VIDEOS}}', render_videos(videos))
@@ -282,6 +284,10 @@ def build() -> None:
                 'OG_TITLE': html.escape(meta['og_title'], quote=True),
                 'OG_DESCRIPTION': html.escape(meta['og_description'], quote=True),
                 'CANONICAL': BASE_URL + meta['route'],
+                'OG_TYPE': meta.get('og_type', 'website'),
+                # Articles d'Actus : date de publication pour les réseaux sociaux.
+                'ARTICLE_META': (f'\n  <meta property="article:published_time" content="{meta["published_time"]}" />'
+                                 if meta.get('published_time') else ''),
                 'EXTRA_STYLES': '\n'.join(f'  <link rel="stylesheet" href="/{s}" />' for s in meta.get('styles', [])),
                 'STRUCTURED_DATA': structured,
                 'BODY_CLASS': meta.get('body_class', ''),

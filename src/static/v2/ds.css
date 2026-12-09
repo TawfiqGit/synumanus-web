@@ -735,3 +735,14 @@ body.menu-open .whatsapp-float { display: none; }
   .whatsapp-float::before { animation: waHalo 1.6s ease-out 2s 3; }
   .whatsapp-float:hover::before, .whatsapp-float:focus-visible::before { animation: waHalo 1.2s ease-out; }
 }
+
+/* Piliers : bloc « Comment nous travaillons » (09/12/2026) — interlocuteur et engagements. */
+.trust-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); }
+.trust-person { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.trust-person img { width: 120px; height: 120px; object-fit: cover; border-radius: var(--r-card); border: 1px solid var(--c-border); background: var(--c-bg-alt); }
+.trust-person .h-card { margin: 0; }
+@media (max-width: 859px) { .trust-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479px) { .trust-person { grid-template-columns: minmax(0, 1fr); } }
+/* Piliers : la rangée d'engagements du haut de page passe à la ligne sur petit écran. */
+.hero .proof-row { gap: 10px 20px; }
+.hero .proof-row li { font-size: var(--fs-caption); }

@@ -30,7 +30,8 @@
     "design": "v2",
     "pillar_key": "applications-mobiles",
     "styles": [
-      "v2/illus.css"
+      "v2/illus.css",
+      "v2/sector.css"
     ],
     "scripts": [
       "v2/illus.js"
@@ -51,7 +52,8 @@
     "design": "v2",
     "pillar_key": "applications-web-metier",
     "styles": [
-      "v2/illus.css"
+      "v2/illus.css",
+      "v2/sector.css"
     ],
     "scripts": [
       "v2/illus.js"
@@ -72,7 +74,8 @@
     "design": "v2",
     "pillar_key": "automatisation-ia",
     "styles": [
-      "v2/illus.css"
+      "v2/illus.css",
+      "v2/sector.css"
     ],
     "scripts": [
       "v2/illus.js"
@@ -365,11 +368,15 @@
     "route": "/a-propos/",
     "title": "À propos de Synumanus — applications mobiles et métier",
     "description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
-    "styles": [],
+    "styles": [
+      "v2/team.css"
+    ],
     "direct_key": "about",
     "og_title": "À propos de Synumanus",
     "og_description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
-    "scripts": [],
+    "scripts": [
+      "v2/team.js"
+    ],
     "service_key": null,
     "sector_key": null,
     "resource_key": null,
@@ -504,6 +511,26 @@
     "sector_key": null,
     "direct_key": null,
     "structured_data": "",
+    "design": "v2"
+  },
+  "actus/application-mobile-rgpd-sdk-traceurs/index.html": {
+    "source": "article-application-mobile-rgpd.html",
+    "route": "/actus/application-mobile-rgpd-sdk-traceurs/",
+    "title": "Application mobile et RGPD : traceurs, SDK et consentement — Synumanus",
+    "description": "Application mobile et RGPD : ce que la CNIL attend de l’éditeur sur les SDK, les traceurs, le consentement et les permissions, et comment le vérifier.",
+    "styles": [
+      "v2/editorial.css"
+    ],
+    "resource_key": "actus",
+    "og_title": "Application mobile et RGPD : maîtriser les traceurs et les SDK",
+    "og_description": "Application mobile et RGPD : ce que la CNIL attend de l’éditeur sur les SDK, les traceurs, le consentement et les permissions, et comment le vérifier.",
+    "og_type": "article",
+    "published_time": "2026-12-09",
+    "scripts": [],
+    "service_key": null,
+    "sector_key": null,
+    "direct_key": null,
+    "structured_data": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BlogPosting\",\n  \"headline\": \"Application mobile et RGPD : maîtriser les traceurs et les SDK\",\n  \"description\": \"Application mobile et RGPD : ce que la CNIL attend de l’éditeur sur les SDK, les traceurs, le consentement et les permissions, et comment le vérifier.\",\n  \"datePublished\": \"2026-12-09\",\n  \"dateModified\": \"2026-12-09\",\n  \"inLanguage\": \"fr-FR\",\n  \"mainEntityOfPage\": \"https://www.synumanus.fr/actus/application-mobile-rgpd-sdk-traceurs/\",\n  \"url\": \"https://www.synumanus.fr/actus/application-mobile-rgpd-sdk-traceurs/\",\n  \"image\": \"https://www.synumanus.fr/assets/logo-synumanus-512.png\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Synumanus\",\n    \"url\": \"https://www.synumanus.fr/\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Synumanus\",\n    \"url\": \"https://www.synumanus.fr/\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://www.synumanus.fr/assets/logo-synumanus-512.png\"\n    }\n  }\n}",
     "design": "v2"
   },
   "videos/index.html": {
