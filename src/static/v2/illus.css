@@ -1,0 +1,61 @@
+/* Illustrations explicatives des offres (proposition Lili, 25/11/2026).
+   SVG en ligne : couleurs du système de design, aucun attribut style (CSP). */
+.illus { margin: 0; display: grid; gap: 10px; }
+.illus svg { width: 100%; height: auto; display: block; }
+.illus figcaption { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--c-text-2); }
+.il-guide { fill: none; stroke: var(--c-border-strong); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.il-link { fill: none; stroke: var(--c-accent-text); stroke-width: 1.6; stroke-dasharray: 5 5; stroke-linecap: round; }
+.il-line { fill: none; stroke: var(--c-accent-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.il-thin { fill: none; stroke: #a1a1aa; stroke-width: 1.4; stroke-linecap: round; }
+.il-card { fill: var(--c-card); stroke: var(--c-border-strong); stroke-width: 1.5; }
+.il-dark { fill: var(--c-graphite); }
+.il-sky { fill: var(--c-accent); }
+.il-sky-soft { fill: #e0f2fe; }
+.il-navy { fill: var(--c-accent-text); }
+.il-white { fill: #ffffff; }
+.il-label { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; fill: var(--c-text-2); }
+.il-label-dark { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; fill: #e0f2fe; }
+.il-title { font-family: var(--font-sans); font-size: 14px; font-weight: 600; fill: var(--c-text); }
+.il-sky-line { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linecap: round; }
+.il-white-line { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Animation (décision TawfiqDev du 25/11) ----------
+   Jouée une fois à l'arrivée à l'écran (illus.js), rejouée au survol, toujours < 5 s
+   (WCAG 2.2.2). Sans JavaScript ou avec « réduire les animations » : dessin fixe et complet. */
+.il-travel, .il-ring { opacity: 0; }
+.il-ring { fill: none; stroke: var(--c-accent-text); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 120 634; }
+.motion-ok .illus.is-armed .il-pop, .motion-ok .illus.is-armed .il-ping, .motion-ok .illus.is-armed .il-grow, .motion-ok .illus.is-armed .il-scan, .motion-ok .illus.is-armed .il-rise { opacity: 0; }
+.il-pop, .il-ping, .il-scan, .il-grow, .il-rise { transform-box: fill-box; transform-origin: center; }
+.il-grow { transform-origin: 50% 100%; }
+@keyframes ilPop { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes ilGrow { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: none; } }
+@keyframes ilPing { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: none; } }
+@keyframes ilScan { 0% { opacity: 0; transform: translateX(-24px); } 25% { opacity: 1; } 55% { transform: translateX(22px); } 100% { opacity: 1; transform: none; } }
+/* Un élément qui remonte en tête de liste (ex. résultat de recherche). */
+@keyframes ilRise { 0% { opacity: 0; transform: translateY(162px); } 20% { opacity: 1; transform: translateY(162px); } 100% { opacity: 1; transform: none; } }
+@keyframes ilFlow { to { stroke-dashoffset: -20; } }
+@keyframes ilTravel { 0% { opacity: 0; transform: translate(100px, 175px); } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(600px, 175px); } }
+@keyframes ilRing { 0% { opacity: 0; stroke-dashoffset: 754; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+.motion-ok .illus.is-playing .il-pop { animation: ilPop .5s var(--ease) both; }
+.motion-ok .illus.is-playing .il-grow { animation: ilGrow .55s var(--ease) both; }
+.motion-ok .illus.is-playing .il-ping { animation: ilPing .6s var(--ease) both; }
+.motion-ok .illus.is-playing .il-scan { animation: ilScan 1.6s var(--ease) both; }
+.motion-ok .illus.is-playing .il-rise { animation: ilRise 1.4s var(--ease) both; }
+.motion-ok .illus.is-playing .il-flow { animation: ilFlow 1s linear .6s 3; }
+.motion-ok .illus.is-playing .il-travel { animation: ilTravel 2.6s var(--ease) .5s both; }
+.motion-ok .illus.is-playing .il-ring { animation: ilRing 3s var(--ease) .3s both; }
+.motion-ok .illus.is-playing .il-d1 { animation-delay: .15s; }
+.motion-ok .illus.is-playing .il-d2 { animation-delay: .45s; }
+.motion-ok .illus.is-playing .il-d3 { animation-delay: .75s; }
+.motion-ok .illus.is-playing .il-d4 { animation-delay: 1.05s; }
+.motion-ok .illus.is-playing .il-d5 { animation-delay: 1.35s; }
+.motion-ok .illus.is-playing .il-d6 { animation-delay: 1.65s; }
+
+/* Illustration à la place des rubans, à côté du titre (décision TawfiqDev du 25/11) : sans cadre. */
+.hero-art { position: relative; align-self: stretch; display: grid; align-items: center; }
+.illus-hero svg { max-height: 420px; }
+@media (max-width: 959px) { .hero-art { margin-top: var(--s-4); } }
+/* Illustration À propos (09/12/2026) : liens clairs sur fond sombre, courbe épaisse, libellé accentué. */
+.il-link-sky { stroke: #7dd3fc; }
+.il-thick { stroke-width: 3; }
+.il-label-navy { fill: var(--c-accent-text); font-weight: 600; }

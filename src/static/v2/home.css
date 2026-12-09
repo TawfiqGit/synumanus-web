@@ -1,0 +1,104 @@
+/* Accueil v0.8 — hero XXL, parcours, bento, méthode au défilement, guide de choix, calculateur */
+
+/* Hero */
+.hero-home { padding-block: var(--s-7) var(--s-6); }
+.hero-grid-home { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; }
+.hero-grid-home .lead { margin-top: 0; font-size: 1.1875rem; }
+@media (max-width: 959px) { .hero-grid-home { grid-template-columns: 1fr; } }
+
+/* Bento : carte mise en avant avec un visuel en couches (profondeur légère) */
+.bento-feature { background: radial-gradient(120% 90% at 100% 0%, rgba(125, 211, 252, .16), transparent 55%), var(--c-dark-2) !important; }
+.bento-visual { position: relative; height: 150px; margin: 12px 0; }
+.bento-visual span { position: absolute; border-radius: 14px; border: 1px solid var(--c-dark-border); background: linear-gradient(160deg, #3b4a63, #273449); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .8); }
+.bento-visual span:nth-child(1) { width: 34%; height: 100%; left: 8%; transform: rotate(-6deg); }
+.bento-visual span:nth-child(2) { width: 34%; height: 110%; left: 33%; top: -5%; background: linear-gradient(160deg, #0a4fa8, #003880); border-color: #1d5fb8; }
+.bento-visual span:nth-child(3) { width: 34%; height: 100%; left: 58%; transform: rotate(6deg); }
+.bento-visual span:nth-child(2)::after { content: ""; position: absolute; inset: 18% 16% auto; height: 8px; border-radius: 4px; background: rgba(125, 211, 252, .7); box-shadow: 0 18px 0 rgba(255, 255, 255, .25), 0 36px 0 rgba(255, 255, 255, .18), 0 54px 0 rgba(255, 255, 255, .12); }
+.motion-ok .bento-visual span { transition: transform .5s var(--ease); }
+.motion-ok .bento-feature:hover .bento-visual span:nth-child(1) { transform: rotate(-10deg) translateX(-6px); }
+.motion-ok .bento-feature:hover .bento-visual span:nth-child(3) { transform: rotate(10deg) translateX(6px); }
+
+/* Guide de choix */
+.guide { gap: var(--s-4); }
+.guide-q { border: 0; margin: 0; padding: 0; min-width: 0; }
+.guide-q legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
+.guide-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-options label { position: relative; cursor: pointer; }
+.guide-options input { position: absolute; opacity: 0; pointer-events: none; }
+.guide-options span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--c-border-control); border-radius: var(--r-btn); font-size: var(--fs-control); background: var(--c-card); }
+.guide-options label:hover span { border-color: var(--c-text); }
+.guide-options input:checked + span { border-color: var(--c-accent-text); background: var(--c-bg-sky); color: var(--c-accent-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--c-accent-text); }
+.guide-options input:checked + span::before { content: "✓"; margin-right: 8px; }
+.guide-options input:focus-visible + span { outline: 2px solid var(--c-accent-text); outline-offset: 2px; }
+.guide-error { color: var(--c-danger); font-size: var(--fs-control); }
+.guide-error::before { content: "⚠ "; }
+.guide-result[hidden] { display: none; }
+.guide-result { padding: 24px; border: 1px solid var(--c-accent-text); background: var(--c-bg-sky); display: grid; gap: 10px; }
+.guide-result:focus { outline: 2px solid var(--c-accent-text); outline-offset: 2px; }
+.guide-result h3 { font-size: 1.375rem; }
+.guide-result p { color: var(--c-ink-2); }
+
+/* Calculateur */
+.calc { gap: 14px; }
+.calc .field { display: grid; gap: 4px; }
+.calc .field-label { margin-bottom: 0; }
+.field-help { font-size: var(--fs-caption); color: var(--c-text-2); }
+.calc-out { display: grid; gap: 2px; padding: 16px; background: var(--c-dark); color: var(--c-dark-text); }
+.calc-out strong { font-size: 2.25rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: var(--c-dark-accent); }
+.calc-out span { font-size: var(--fs-control); color: var(--c-dark-text-2); }
+
+.final-cta + .site-footer .footer-top { padding-top: var(--s-6); border-top: 1px dashed var(--c-dark-border); }
+
+.bento .b-half { min-height: 0; }
+.calc-note { min-height: 1.4em; font-size: var(--fs-control); font-weight: 600; color: var(--c-accent-text); }
+.calc-note:empty { min-height: 0; }
+
+/* Accueil : illustration seule, sans cadre ni bouton (décision TawfiqDev du 25/11).
+   Les bords sont fondus dans le fond papier ; l'animation s'arrête seule après 5 s. */
+.hero-art { position: relative; align-self: stretch; display: grid; align-items: center; }
+.hero-flow-free { margin-bottom: 0; min-height: 420px; max-height: 560px; aspect-ratio: 1 / 1; }
+.hero-flow-free .hero-flow-canvas {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+}
+@media (max-width: 959px) { .hero-flow-free { min-height: 0; max-height: 300px; aspect-ratio: 16 / 10; margin-block: -8px; } }
+
+/* Ce qui nous distingue (4 piliers) — 1 colonne en mobile, 2 × 2 dès 640 px,
+   4 piliers sur une ligne dès 1 100 px (révision Lili validée le 02/12/2026). */
+.pillars-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--s-3); padding: 0; margin: 0; counter-reset: pilier; }
+@media (min-width: 640px) { .pillars-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pillar-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; row-gap: 10px; align-content: start; counter-increment: pilier; }
+.pillar-card > * { grid-column: 1 / -1; margin: 0; }
+.pillar-card .card-icon { grid-column: 1; grid-row: 1; }
+/* Nom du pilier : numéroté, en bleu, à côté de l'icône (le numéro n'est pas lu : la liste ordonnée l'annonce déjà). */
+.pillar-card .card-index { grid-column: 2; grid-row: 1; align-self: center; color: var(--c-accent-text); font-weight: 600; text-wrap: balance; }
+.pillar-card .card-index::before { content: "0" counter(pilier) " · "; content: "0" counter(pilier) " · " / ""; }
+.pillar-card .pillar-benefit { color: var(--c-text-strong); }
+/* Une ligne de 4 : chaque niveau (nom, accroche, texte, « Pour vous ») aligné d'une carte à l'autre. */
+@media (min-width: 1100px) {
+  .pillars-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pillar-card { grid-row: span 4; grid-template-rows: subgrid; }
+}
+
+/* Nos garanties (Nami + Lili, 02/12/2026) : 2 bandes de 3 colonnes de même rythme —
+   les chiffres (contexte) puis les garanties (engagements), sans cartes pour se distinguer des 4 piliers. */
+.guarantees-wrap { display: grid; gap: var(--s-5); }
+.guarantees-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+.guarantees-stats li { display: grid; align-content: start; gap: 8px; padding: 24px; }
+.guarantees-stats li + li { border-top: 1px solid var(--c-border); }
+.guarantees-stats strong { font-size: clamp(2.25rem, 1.6rem + 2vw, 3rem); line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--c-accent-text); }
+.guarantees-stats span { color: var(--c-text-2); }
+.guarantees-stats .guarantees-label { font-family: var(--font-mono); font-size: var(--fs-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--c-accent-text); }
+.guarantees-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3) var(--s-4); grid-template-columns: 1fr; }
+.guarantees-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-content: start; padding-top: 16px; border-top: 2px solid var(--c-text-strong); }
+.guarantees-list li::before { content: ""; grid-column: 1; grid-row: 1; width: 20px; height: 20px; margin-top: 3px; border-radius: 6px;
+  background: var(--c-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.5 3.5L15 7' fill='none' stroke='%23111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.guarantees-list h3 { grid-column: 2; grid-row: 1; margin: 0; }
+.guarantees-list p { grid-column: 2; grid-row: 2; margin: 0; color: var(--c-text-2); }
+@media (min-width: 960px) {
+  .guarantees-stats, .guarantees-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guarantees-stats li + li { border-top: 0; border-left: 1px solid var(--c-border); }
+}
+/* Défilement des chiffres (08/12/2026) : largeur stable pendant l'animation, couleur du chiffre conservée. */
+.guarantees-stats strong { font-variant-numeric: tabular-nums; }
+.guarantees-stats strong span { color: inherit; }

@@ -1,0 +1,60 @@
+/* À propos : équipe (fondateur + agents IA) et frise « Notre ascension » — 09/12/2026. */
+.team { display: grid; gap: var(--s-4); }
+.team.is-ready { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); align-items: start; }
+.team:not(.is-ready) .team-tabs { display: none; }
+.team:not(.is-ready) .team-panel + .team-panel { border-top: 1px solid var(--c-border); }
+.team-tabs { display: grid; gap: 4px; }
+.team-tab { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px; background: none; color: var(--c-text); font: inherit; text-align: left; cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.team-tab:hover { background: var(--c-bg-alt); }
+.team-tab[aria-selected="true"] { background: var(--c-bg-alt); border-color: var(--c-border); box-shadow: inset 3px 0 0 var(--c-accent-text); }
+.team-tab:focus-visible { outline: 2px solid var(--c-accent-text); outline-offset: 2px; }
+.team-tab img, .team-tab .agent-avatar { flex: none; width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
+.team-tab span { display: grid; gap: 2px; min-width: 0; }
+.team-tab strong { font-weight: 600; }
+.team-tab small { font-size: var(--fs-caption); color: var(--c-text-2); }
+.team-panels { padding: 0; overflow: hidden; }
+.team-panel { padding: var(--s-5); }
+.team-panel:focus-visible { outline: 2px solid var(--c-accent-text); outline-offset: -4px; }
+.team-intro { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s-4); align-items: center; }
+.team-intro .agent-avatar, .team-photo { width: 120px; height: 120px; border-radius: 28px; object-fit: cover; }
+.team-photo { border: 1px solid var(--c-border); background: var(--c-bg-alt); }
+.team-intro .h-feature { margin: 0; }
+.team-pitch { font-size: var(--fs-lead, 1.125rem); color: var(--c-text-strong, var(--c-text)); }
+.team-chat { margin: var(--s-5) 0 0; display: grid; gap: 10px; max-width: 640px; }
+.chat-bubble { max-width: 88%; padding: 12px 16px; border-radius: 18px; line-height: 1.5; }
+.chat-ask { justify-self: end; background: var(--c-graphite); color: #fff; border-bottom-right-radius: 4px; }
+.chat-answer { justify-self: start; background: var(--c-bg-alt); color: var(--c-text); border: 1px solid var(--c-border); border-bottom-left-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .team.is-ready .team-panel:not([hidden]) { animation: teamIn .35s var(--ease); }
+  .team.is-ready .team-panel:not([hidden]) .chat-answer { animation: teamIn .35s var(--ease) .25s both; }
+}
+@keyframes teamIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 899px) {
+  .team.is-ready { grid-template-columns: minmax(0, 1fr); }
+  .team-tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .team-tab { scroll-snap-align: start; }
+  .team-tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--c-accent-text); }
+}
+@media (max-width: 479px) {
+  .team-panel { padding: var(--s-4); }
+  .team-intro { grid-template-columns: minmax(0, 1fr); }
+  .team-intro .agent-avatar, .team-photo { width: 88px; height: 88px; border-radius: 22px; }
+  .chat-bubble { max-width: 100%; }
+}
+
+/* Frise « Notre ascension » (section sombre). */
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+.timeline-item { display: grid; gap: 10px; align-content: start; padding-top: var(--s-4); border-top: 2px solid var(--c-accent); }
+.timeline-next { border-top-style: dashed; opacity: .9; }
+.timeline-date { font-family: var(--font-mono); font-size: var(--fs-control); letter-spacing: .04em; text-transform: uppercase; color: var(--c-accent); }
+.timeline-item .h-card { margin: 0; }
+@media (max-width: 959px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .timeline { grid-template-columns: minmax(0, 1fr); } }
+.team-chat .chat-ask { color: #fff; }
+/* L'escalier montant traduit l'ascension (ordinateur seulement). */
+@media (min-width: 960px) {
+  .timeline { align-items: start; }
+  .timeline-item:nth-child(1) { margin-top: 96px; }
+  .timeline-item:nth-child(2) { margin-top: 64px; }
+  .timeline-item:nth-child(3) { margin-top: 32px; }
+}

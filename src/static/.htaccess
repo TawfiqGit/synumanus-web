@@ -1,0 +1,49 @@
+Options -Indexes
+DirectoryIndex index.html
+
+# Synumanus — page d'erreur personnalisée (B5 §4.10, B6 AC-16.1)
+# Apache (Hostinger) : toute adresse inconnue renvoie la page 404 avec le code HTTP 404.
+ErrorDocument 404 /404.html
+
+# Fichiers cachés (.env, .git, .DS_Store…) jamais servis.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Une seule adresse pour le site : synumanus.fr → www.synumanus.fr (évite le contenu en double).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^synumanus\.fr$ [NC]
+  RewriteRule ^ https://www.synumanus.fr%{REQUEST_URI} [L,R=301]
+  # Ancienne page « Agence » devenue « À propos » (06/12/2026) : règle de réécriture (Redirect ignoré par le serveur sur ce chemin).
+  RewriteRule ^a-propos/agence/?(index\.html)?$ /a-propos/ [L,R=301]
+  # Service « Logiciel SaaS » retiré (08/12/2026, décision CEO) → applications web & métier.
+  RewriteRule ^services/logiciel-saas/?(index\.html)?$ /applications-web-metier/ [L,R=301]
+  # « Radars Tech » remplacé par le Glossaire (08/12/2026, décision CEO).
+  RewriteRule ^ressources/radars-tech/?(index\.html)?$ /ressources/glossaire/ [L,R=301]
+</IfModule>
+
+# Redirections historiques (reprises de l'.htaccess de production du 23/11/2026).
+Redirect 301 /legal/mentions-legales.html /mentions-legales/
+Redirect 301 /legal/politique-confidentialite.html /politique-confidentialite/
+Redirect 301 /form/ /demarrer-un-projet/
+Redirect 301 /conseil-ia-generative/ /services/conseil-transformation/
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Politique de sécurité du contenu : générée au build (empreintes des scripts en ligne).
+  {{CSP_HEADER}}
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

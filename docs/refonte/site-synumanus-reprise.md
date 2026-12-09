@@ -1,31 +1,30 @@
 # Point de reprise — Refonte du site Synumanus
 
-Sauvegarde du 17/11/2026 (fin de session). À relire en premier à la reprise.
+Sauvegarde du 23/11/2026. À relire en premier à la reprise.
 
 ## Où en est-on
 | Livrable | Version | Statut |
 |---|---|---|
-| Fiche projet | v1.1 | Validée |
-| B1 Cadrage | v1.0 | Validé le 17/11 (outil d'audience : Plausible) |
+| Fiche projet | v1.2 | Validée |
+| B1 Cadrage | v1.0 | Validé le 17/11 |
 | B2 Personas, parcours, arborescence | v1.0 | Validé le 17/11 |
-| B3 Wireframes | v0.2 | ⛔ En attente de validation TawfiqDev |
-| Specs (tokens proposés) | v0.1 | Proposition, à confirmer en B4 |
-| Journal des décisions | à jour | — |
+| B3 Wireframes | v0.2 (+ écarts tracés au journal) | **Validé le 23/11 — gate G3** |
+| B4 Design system v2 + prototype HTML | v0.9 (specs) | **Validé le 23/11 — gate G3** |
+| B5 Handoff développeurs | v1.0 (`site-synumanus-b5-handoff.md`) | Livré le 23/11 — en revue (Law, Ace) |
+| B6 Préparation de la recette | v1.1 (`site-synumanus-b6-recette.md`) | **Validée le 23/11** |
 
-Décisions clés du 17/11 : direction Graphite option B (accent `#7DD3FC`, Inter) ; hero de la refonte = fond `#0a0a0a` + aperçu d'app fictive (option B), la photo plein fond reste seulement sur le site actuel (`fix/05`) ; « Méthode » = section de l'accueil `/#methode` ; pages du lot 2 hors menu, URLs conservées ; formulaire en 4 étapes à explorer ; bouton WhatsApp masqué pendant la saisie du formulaire.
+Prototype : branche `claude/practical-bell-yr0jwk` (`python3 build.py && python3 local_server.py`). 12 pages en v2 ; lot 2 (secteurs, ressources, actus, conseil IA) encore dans l'ancien design.
 
-## Reste à trancher avant de valider B3
-1. **TawfiqDev** : garder les fourchettes de budget du formulaire telles quelles ?
-2. **Law** : le back-end PHP accepte-t-il les nouvelles valeurs de « Nature du projet » et le passage de 5 à 4 étapes (suivi d'étapes, relance systeme.io) ?
-3. **Law + TawfiqDev** : texte de la mention RGPD (absente du formulaire actuel).
-4. **TawfiqDev** : confirmer que le bouton WhatsApp réapparaît à l'étape créneau et en cas d'erreur.
+## Reste ouvert
+1. ~~Law : back-end du formulaire~~ — Q1 tranchée le 23/11 (aucune modification PHP nécessaire, sauf le minimum de 20 caractères). Mention RGPD courte en place (23/11). Lots 1 et 2 livrés (formulaire accessible, 4 étapes) ; lots 3 (404, nettoyage) et 4 (référencement) à venir.
+2. **TawfiqDev / Law** : la politique de confidentialité cite « Brevo Meetings » alors que le calendrier est systeme.io.
+3. ~~Adresse des Tricolores~~ — intégrée le 23/11 (99 avenue Achille Peretti). Logo SVG : souhaitable, non bloquant.
+4. **Dragon** (urgent) : données de prospects versionnées dans `var/` — tâche ClickUp ouverte.
+5. **Lot 2** : preuves sociales (applications en cours, références en attente), assistant IA, restylage des pages du lot 2.
+6. **Shanks** : planning après élargissement du périmètre (tendances 2026, démos).
 
 ## Prochaines actions
-1. Valider B3 → Lili lance B4 (maquettes, composants, aperçus d'apps), ou prototype HTML des wireframes si demandé.
-2. Site actuel, branche `fix/05-maintenance` (rien n'est commité) : Law convertit les photos de hero en WebP, `chmod 644` sur `developpement-hero-photo.png` et `tma-hero.png`, ajoute `dist/` et `.claude/` au `.gitignore`, puis commit + MR vers `main`.
-3. Dragon : installer Plausible sur le site actuel (4 semaines de mesure de référence).
-4. Ace : stratégie de test (un seul test est exécuté aujourd'hui).
-
-## Suivi ClickUp — dossier « PRJ — Site web Synumanus »
-- Sprint 1 — Reprise fix/05 : revue UX des heros (in review), commit + MR fix/05 (Open), QA 16 pages (Open).
-- Product Backlog (mis à jour le 17/11) : B1 et B2 → Closed ; B3 wireframes → in review ; Plausible (choix fait, installation à faire) ; stratégie de test (Ace) ; mentions légales.
+1. Cycle de conception B1 → B6 terminé. Law : version de production (B5 + B6, dont erreurs par champ du formulaire, page 404). Dragon : conditions de recette C1 (calendrier de test), C3, C4, C5. TawfiqDev : désigner l'animateur des tests utilisateurs et recruter 5 participants.
+2. Ace : vérifie la testabilité des critères B6, puis recette manuelle (clavier, lecteurs d'écran, zoom 200 %, appareils réels).
+3. Law : passage du prototype en version de production (nettoyage CSS hérité, images WebP, formulaire), MR vers `main`.
+4. Dragon : Plausible, `var/`, préparation Hostinger.

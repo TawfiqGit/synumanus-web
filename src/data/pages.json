@@ -2,17 +2,89 @@
   "index.html": {
     "source": "index.html",
     "route": "/",
-    "title": "Synumanus — Applications mobiles sur mesure pour entrepreneurs",
-    "description": "Synumanus conçoit des applications mobiles métier sur mesure : cadrage, développement, refonte, maintenance et conseil IA générative.",
-    "styles": [],
-    "og_title": "Synumanus — Applications mobiles sur mesure pour entrepreneurs",
-    "og_description": "Synumanus conçoit des applications mobiles métier sur mesure : cadrage, développement, refonte, maintenance et conseil IA générative.",
-    "scripts": [],
+    "title": "Synumanus — Applications mobiles, web et automatisations sur mesure",
+    "description": "Synumanus conçoit des applications mobiles, web et des automatisations sur mesure pour les TPE, PME et entrepreneurs : cadrage, développement, refonte et maintenance.",
+    "styles": [
+      "v2/home.css"
+    ],
+    "og_title": "Synumanus — Des applications pensées pour votre métier",
+    "og_description": "Applications mobiles, web et automatisations sur mesure pour TPE, PME et entrepreneurs. Premier échange de 30 min offert.",
+    "scripts": [
+      "v2/hero-flow.js",
+      "v2/home.js"
+    ],
     "service_key": null,
     "sector_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"ProfessionalService\",\n      \"@id\": \"https://www.synumanus.fr/#organisation\",\n      \"name\": \"Synumanus\",\n      \"url\": \"https://www.synumanus.fr/\",\n      \"logo\": \"https://www.synumanus.fr/assets/logo-synumanus-512.png\",\n      \"email\": \"contact@synumanus.fr\",\n      \"description\": \"Applications mobiles, web et automatisations sur mesure pour les TPE, PME et entrepreneurs.\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"streetAddress\": \"99 avenue Achille Peretti\",\n        \"postalCode\": \"92200\",\n        \"addressLocality\": \"Neuilly-sur-Seine\",\n        \"addressCountry\": \"FR\"\n      },\n      \"areaServed\": \"FR\",\n      \"knowsAbout\": [\n        \"Applications mobiles\",\n        \"Applications web métier\",\n        \"Automatisation\",\n        \"Accessibilité numérique\"\n      ]\n    }\n  ]\n}",
+    "design": "v2"
+  },
+  "applications-mobiles/index.html": {
+    "route": "/applications-mobiles/",
+    "source": "pilier-mobile.html",
+    "title": "Applications mobiles sur mesure iOS et Android — Synumanus",
+    "og_title": "Applications mobiles sur mesure iOS et Android — Synumanus",
+    "description": "Applications mobiles iOS et Android pour vos équipes terrain et vos clients : cadrage, développement, refonte et maintenance.",
+    "og_description": "Applications mobiles iOS et Android pour vos équipes terrain et vos clients : cadrage, développement, refonte et maintenance.",
+    "design": "v2",
+    "pillar_key": "applications-mobiles",
+    "styles": [
+      "v2/illus.css",
+      "v2/sector.css"
+    ],
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "structured_data": "",
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null
+  },
+  "applications-web-metier/index.html": {
+    "route": "/applications-web-metier/",
+    "source": "pilier-web.html",
+    "title": "Applications web et outils métier sur mesure — Synumanus",
+    "og_title": "Applications web et outils métier sur mesure — Synumanus",
+    "description": "Outils internes, plateformes clients, sites professionnels et intégration d’API : un seul outil au lieu de dix tableurs.",
+    "og_description": "Outils internes, plateformes clients, sites professionnels et intégration d’API : un seul outil au lieu de dix tableurs.",
+    "design": "v2",
+    "pillar_key": "applications-web-metier",
+    "styles": [
+      "v2/illus.css",
+      "v2/sector.css"
+    ],
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "structured_data": "",
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null
+  },
+  "automatisation-ia/index.html": {
+    "route": "/automatisation-ia/",
+    "source": "pilier-automatisation.html",
+    "title": "Automatisation et IA pour TPE et PME — Synumanus",
+    "og_title": "Automatisation et IA pour TPE et PME — Synumanus",
+    "description": "Automatisez relances, devis et tri des demandes. L’IA uniquement quand elle apporte un vrai gain, avec vos données protégées.",
+    "og_description": "Automatisez relances, devis et tri des demandes. L’IA uniquement quand elle apporte un vrai gain, avec vos données protégées.",
+    "design": "v2",
+    "pillar_key": "automatisation-ia",
+    "styles": [
+      "v2/illus.css",
+      "v2/sector.css"
+    ],
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "structured_data": "",
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null
   },
   "services/cadrage-prototypage/index.html": {
     "source": "cadrage.html",
@@ -20,21 +92,19 @@
     "title": "Cadrage & prototypage d’application mobile — Synumanus",
     "description": "Cadrage et prototypage : clarifier le besoin métier, prioriser la V1, tester les parcours et préparer le développement.",
     "styles": [
-      "service-pages.css",
-      "cadrage-prototypage.css",
-      "service-news.css",
-      "service-hero-title.css"
+      "v2/illus.css"
     ],
     "service_key": "cadrage-prototypage",
     "og_title": "Cadrage & prototypage d’application mobile — Synumanus",
     "og_description": "Cadrage et prototypage : clarifier le besoin métier, prioriser la V1, tester les parcours et préparer le développement.",
     "scripts": [
-      "cadrage-prototypage.js"
+      "v2/illus.js"
     ],
     "sector_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
   "services/developpement-application-mobile/index.html": {
     "source": "developpement-mobile.html",
@@ -42,20 +112,19 @@
     "title": "Développement d’application mobile iOS & Android — Synumanus",
     "description": "Développement d’applications mobiles métier sur mesure iOS et Android : Flutter, Kotlin, Swift, backend, API et publication.",
     "styles": [
-      "mobile-development.css",
-      "service-news.css",
-      "service-hero-title.css"
+      "v2/illus.css"
     ],
     "service_key": "developpement-application-mobile",
     "og_title": "Développement d’application mobile iOS & Android — Synumanus",
     "og_description": "Développement d’applications mobiles métier sur mesure iOS et Android : Flutter, Kotlin, Swift, backend, API et publication.",
     "scripts": [
-      "cadrage-prototypage.js"
+      "v2/illus.js"
     ],
     "sector_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
   "services/refonte-application-mobile/index.html": {
     "source": "refonte.html",
@@ -63,18 +132,19 @@
     "title": "Refonte d’application mobile — Synumanus",
     "description": "Audit et refonte d’applications mobiles : UX, dette technique, architecture, migration et remise à niveau iOS/Android.",
     "styles": [
-      "service-pages.css",
-      "refonte.css",
-      "service-hero-title.css"
+      "v2/illus.css"
     ],
     "service_key": "refonte-application-mobile",
     "og_title": "Refonte d’application mobile — Synumanus",
     "og_description": "Audit et refonte d’applications mobiles : UX, dette technique, architecture, migration et remise à niveau iOS/Android.",
-    "scripts": [],
+    "scripts": [
+      "v2/illus.js"
+    ],
     "sector_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
   "services/maintenance-evolution/index.html": {
     "source": "maintenance.html",
@@ -82,21 +152,162 @@
     "title": "Maintenance & évolution d’application mobile — Synumanus",
     "description": "Maintenance corrective, préventive et évolutive d’applications mobiles iOS et Android.",
     "styles": [
-      "service-pages.css",
-      "service-news.css",
-      "maintenance-evolution.css",
-      "service-hero-title.css"
+      "v2/illus.css"
     ],
     "service_key": "maintenance-evolution",
     "og_title": "Maintenance & évolution d’application mobile — Synumanus",
     "og_description": "Maintenance corrective, préventive et évolutive d’applications mobiles iOS et Android.",
     "scripts": [
-      "cadrage-prototypage.js"
+      "v2/illus.js"
     ],
     "sector_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/geo-referencement-ia/index.html": {
+    "source": "geo.html",
+    "route": "/services/geo-referencement-ia/",
+    "title": "GEO : être cité par les moteurs de réponse IA — Synumanus",
+    "description": "Generative Engine Optimization : rendre votre entreprise claire, vérifiable et citable par ChatGPT, Perplexity ou les réponses IA de Google.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "geo",
+    "og_title": "GEO : soyez cité quand vos clients interrogent une IA",
+    "og_description": "Generative Engine Optimization : rendre votre entreprise claire, vérifiable et citable par ChatGPT, Perplexity ou les réponses IA de Google.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/agent-ia/index.html": {
+    "source": "agent-ia.html",
+    "route": "/services/agent-ia/",
+    "title": "Agent IA pour entreprise, connecté à vos outils — Synumanus",
+    "description": "Un agent IA qui trie les demandes, prépare des réponses et enchaîne des tâches simples dans vos outils, avec validation humaine et données protégées.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "agent-ia",
+    "og_title": "Un agent IA qui prépare le travail, vous gardez la décision",
+    "og_description": "Un agent IA qui trie les demandes, prépare des réponses et enchaîne des tâches simples dans vos outils, avec validation humaine et données protégées.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/conseil-transformation/index.html": {
+    "source": "conseil-transformation.html",
+    "route": "/services/conseil-transformation/",
+    "title": "Conseil & Transformation numérique et IA — Synumanus",
+    "description": "Diagnostic de vos processus, choix des outils, place de l’IA générative et accompagnement des équipes : une feuille de route réaliste pour les TPE et PME.",
+    "styles": [
+      "v2/illus.css",
+      "v2/editorial.css"
+    ],
+    "service_key": "conseil-transformation",
+    "og_title": "Conseil & Transformation : le bon niveau de numérique pour votre activité",
+    "og_description": "Diagnostic de vos processus, choix des outils, place de l’IA générative et accompagnement des équipes : une feuille de route réaliste pour les TPE et PME.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/site-vitrine/index.html": {
+    "source": "site-vitrine.html",
+    "route": "/services/site-vitrine/",
+    "title": "Création de site vitrine professionnel — Synumanus",
+    "description": "Un site vitrine clair, rapide, accessible à tous et prêt pour le référencement, pour présenter votre activité et générer des demandes.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "site-vitrine",
+    "og_title": "Un site vitrine clair, rapide et facile à faire vivre",
+    "og_description": "Un site vitrine clair, rapide, accessible à tous et prêt pour le référencement, pour présenter votre activité et générer des demandes.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/referencement-seo/index.html": {
+    "source": "seo.html",
+    "route": "/services/referencement-seo/",
+    "title": "Référencement naturel SEO pour TPE et PME — Synumanus",
+    "description": "Audit technique, contenus utiles, référencement local et suivi des résultats : un référencement naturel durable, sans promesse de première place garantie.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "seo",
+    "og_title": "SEO : être trouvé sur Google par les bons clients",
+    "og_description": "Audit technique, contenus utiles, référencement local et suivi des résultats : un référencement naturel durable, sans promesse de première place garantie.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/e-commerce/index.html": {
+    "source": "e-commerce.html",
+    "route": "/services/e-commerce/",
+    "title": "Création de boutique e-commerce — Synumanus",
+    "description": "Catalogue, paiement, livraison, stocks et facturation reliés : une boutique en ligne simple à gérer, rapide sur mobile et accessible.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "e-commerce",
+    "og_title": "Une boutique en ligne pensée pour vendre",
+    "og_description": "Catalogue, paiement, livraison, stocks et facturation reliés : une boutique en ligne simple à gérer, rapide sur mobile et accessible.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "realisations/index.html": {
+    "source": "realisations.html",
+    "route": "/realisations/",
+    "title": "Réalisations : applications mobiles conçues par Synumanus",
+    "description": "Médilia, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
+    "styles": [
+      "v2/illus.css",
+      "v2/sector.css"
+    ],
+    "og_title": "Nos réalisations, à voir et à tester",
+    "og_description": "Médilia, IA Finance et Supply Chain Agent : trois applications mobiles conçues par Synumanus, à voir et à tester.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2",
+    "nav_key": "realisations"
   },
   "secteurs/industrie/index.html": {
     "source": "industrie.html",
@@ -104,9 +315,7 @@
     "title": "Applications mobiles pour les flux industriels | Synumanus",
     "description": "Découvrez Supply Chain Agent, prototype fonctionnel de suivi des commandes et indicateurs. Synumanus crée des applications mobiles industrielles sur mesure.",
     "styles": [
-      "service-pages.css",
-      "industry-reference-sector.css",
-      "industry-redesign.css"
+      "v2/sector.css"
     ],
     "sector_key": "industrie",
     "og_title": "Applications mobiles pour les flux industriels | Synumanus",
@@ -115,7 +324,8 @@
     "service_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
   "secteurs/finance-assurance/index.html": {
     "source": "finance-assurance.html",
@@ -123,9 +333,7 @@
     "title": "Application mobile finance & assurance et IA Finance | Synumanus",
     "description": "Découvrez IA Finance, prototype fonctionnel avec agent IA opérationnel, présenté comme démonstrateur du savoir-faire mobile Synumanus pour la finance.",
     "styles": [
-      "service-pages.css",
-      "finance-reference-sector.css",
-      "finance-redesign.css"
+      "v2/sector.css"
     ],
     "sector_key": "finance-assurance",
     "og_title": "IA Finance, démonstrateur mobile finance & assurance | Synumanus",
@@ -134,61 +342,94 @@
     "service_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
   "secteurs/sante/index.html": {
     "source": "sante.html",
     "route": "/secteurs/sante/",
-    "title": "Application mobile santé sur mesure — PillCircle | Synumanus",
-    "description": "Découvrez PillCircle, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
+    "title": "Application mobile santé sur mesure — Médilia | Synumanus",
+    "description": "Découvrez Médilia, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
     "styles": [
-      "service-pages.css",
-      "health-reference-sector.css",
-      "finance-redesign.css",
-      "health-model.css"
+      "v2/sector.css"
     ],
     "sector_key": "sante",
-    "og_title": "Application mobile santé sur mesure — PillCircle | Synumanus",
-    "og_description": "Découvrez PillCircle, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
+    "og_title": "Application mobile santé sur mesure — Médilia | Synumanus",
+    "og_description": "Découvrez Médilia, application fonctionnelle de rappels de médicaments sans IA, présentée comme démonstrateur du savoir-faire mobile Synumanus.",
     "scripts": [],
     "service_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
-  "conseil-ia-generative/index.html": {
-    "source": "conseil-ia-generative.html",
-    "route": "/conseil-ia-generative/",
-    "title": "Conseil IA générative pour entreprises — Synumanus",
-    "description": "Identifier, cadrer et intégrer des usages d’IA générative utiles : assistants métier, recherche, synthèse, automatisation et gouvernance des données.",
-    "styles": [
-      "editorial-pages.css"
-    ],
-    "direct_key": "ia",
-    "og_title": "Conseil IA générative pour entreprises — Synumanus",
-    "og_description": "Identifier, cadrer et intégrer des usages d’IA générative utiles : assistants métier, recherche, synthèse, automatisation et gouvernance des données.",
-    "scripts": [],
-    "service_key": null,
-    "sector_key": null,
-    "resource_key": null,
-    "structured_data": ""
-  },
-  "a-propos/agence/index.html": {
-    "source": "agence.html",
-    "route": "/a-propos/agence/",
-    "title": "L’agence Synumanus — À propos",
+  "a-propos/index.html": {
+    "source": "a-propos.html",
+    "route": "/a-propos/",
+    "title": "À propos de Synumanus — applications mobiles et métier",
     "description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
     "styles": [
-      "editorial-pages.css"
+      "v2/illus.css",
+      "v2/team.css"
     ],
     "direct_key": "about",
-    "og_title": "L’agence Synumanus — À propos",
+    "og_title": "À propos de Synumanus",
     "og_description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
-    "scripts": [],
+    "scripts": [
+      "v2/illus.js",
+      "v2/team.js"
+    ],
     "service_key": null,
     "sector_key": null,
     "resource_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2",
+    "nav_key": "apropos",
+    "about_key": "qui-sommes-nous"
+  },
+  "notre-methode/index.html": {
+    "source": "notre-methode.html",
+    "route": "/notre-methode/",
+    "title": "Notre méthode : l’IA accélère, l’humain décide — Synumanus",
+    "description": "Comment Synumanus utilise des agents IA spécialisés pour concevoir, développer, tester et mettre en ligne, avec une validation humaine à chaque étape.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "og_title": "Notre méthode : l’IA accélère, l’humain décide",
+    "og_description": "Comment Synumanus utilise des agents IA spécialisés pour concevoir, développer, tester et mettre en ligne, avec une validation humaine à chaque étape.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2",
+    "nav_key": "apropos",
+    "about_key": "notre-methode"
+  },
+  "notre-vision/index.html": {
+    "source": "notre-vision.html",
+    "route": "/notre-vision/",
+    "title": "Notre vision — Synumanus",
+    "description": "La vision de Synumanus : des applications mobiles et métier utiles, une IA qui accélère sous contrôle humain, une technologie qui simplifie le travail.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "og_title": "Notre vision : la technologie doit simplifier la vie",
+    "og_description": "La vision de Synumanus : des applications mobiles et métier utiles, une IA qui accélère sous contrôle humain, une technologie qui simplifie le travail.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2",
+    "nav_key": "apropos",
+    "about_key": "notre-vision"
   },
   "ressources/generateur-cahier-des-charges/index.html": {
     "source": "generateur-cahier-des-charges.html",
@@ -196,10 +437,11 @@
     "title": "Générateur de cahier des charges mobile — Synumanus",
     "description": "Créez gratuitement un premier brouillon de cahier des charges pour votre application mobile. Les données restent dans votre navigateur.",
     "styles": [
-      "editorial-pages.css",
-      "resource-tools.css"
+      "v2/illus.css",
+      "v2/editorial.css"
     ],
     "scripts": [
+      "v2/illus.js",
       "requirements-generator.js"
     ],
     "resource_key": "generateur-cahier-des-charges",
@@ -208,25 +450,49 @@
     "service_key": null,
     "sector_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
-  "ressources/radars-tech/index.html": {
-    "source": "radars-tech.html",
-    "route": "/ressources/radars-tech/",
-    "title": "Radars Tech — Synumanus",
-    "description": "Le radar technologique Synumanus : technologies mobiles, backend, IA et architecture à adopter, évaluer ou surveiller.",
+  "ressources/glossaire/index.html": {
+    "source": "glossaire.html",
+    "route": "/ressources/glossaire/",
+    "title": "Glossaire du numérique : applications, IA et web — Synumanus",
+    "description": "Glossaire Synumanus : 31 termes de projet, d’applications mobiles et web, d’IA, de visibilité et de données, expliqués simplement.",
     "styles": [
-      "editorial-pages.css",
-      "resource-tools.css"
+      "v2/illus.css",
+      "v2/editorial.css"
     ],
-    "resource_key": "radars-tech",
-    "og_title": "Radars Tech — Synumanus",
-    "og_description": "Le radar technologique Synumanus : technologies mobiles, backend, IA et architecture à adopter, évaluer ou surveiller.",
-    "scripts": [],
+    "resource_key": "glossaire",
+    "og_title": "Glossaire du numérique — Synumanus",
+    "og_description": "31 termes de projet, d’applications, d’IA, de visibilité et de données, expliqués simplement.",
+    "scripts": [
+      "v2/illus.js"
+    ],
     "service_key": null,
     "sector_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"DefinedTermSet\",\n  \"@id\": \"https://www.synumanus.fr/ressources/glossaire/#glossaire\",\n  \"name\": \"Glossaire Synumanus\",\n  \"url\": \"https://www.synumanus.fr/ressources/glossaire/\",\n  \"inLanguage\": \"fr-FR\",\n  \"hasDefinedTerm\": [\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Cadrage\",\n      \"description\": \"Phase qui précède le développement : on clarifie l’objectif, les utilisateurs, le périmètre de la première version et les risques. Elle évite de développer la mauvaise chose.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Cahier des charges\",\n      \"description\": \"Document qui décrit le besoin : utilisateurs, fonctionnalités attendues, contraintes techniques, délais et budget. Il sert de base commune entre vous et l’équipe qui réalise.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"MVP (produit minimum viable)\",\n      \"description\": \"Première version réduite à l’essentiel, mise entre les mains de vrais utilisateurs pour vérifier vite que le produit répond au besoin, avant d’investir davantage.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Prototype\",\n      \"description\": \"Maquette cliquable ou version simplifiée qui permet de tester un parcours avec des utilisateurs avant de le développer.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Sprint\",\n      \"description\": \"Cycle de travail court, souvent de deux semaines, à l’issue duquel une version testable est présentée. Chaque sprint permet d’ajuster les priorités.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"UX et UI\",\n      \"description\": \"L’UX (expérience utilisateur) concerne la facilité d’usage et la logique des parcours ; l’UI (interface utilisateur) concerne l’apparence : couleurs, typographie, boutons.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Recette\",\n      \"description\": \"Phase de vérification avant la mise en ligne : on teste que l’application fait bien ce qui était prévu, et on corrige les anomalies trouvées.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Mise en production\",\n      \"description\": \"Moment où une version est publiée pour les utilisateurs réels, sur les stores ou sur le web.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Maintenance corrective et évolutive\",\n      \"description\": \"La maintenance corrective répare les anomalies ; la maintenance évolutive ajoute ou adapte des fonctionnalités et suit les mises à jour d’iOS, d’Android et des navigateurs.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application native\",\n      \"description\": \"Application développée spécifiquement pour un système : Swift pour iOS, Kotlin pour Android. Elle exploite au mieux chaque plateforme.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application multiplateforme\",\n      \"description\": \"Application écrite une seule fois pour fonctionner sur iOS et sur Android, par exemple avec Flutter. Elle réduit le coût et le délai quand l’expérience peut être commune.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application web\",\n      \"description\": \"Application utilisée dans un navigateur, sans installation, sur ordinateur, tablette ou téléphone.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Application métier\",\n      \"description\": \"Outil conçu pour les processus propres à une entreprise : planning, interventions, commandes, suivi de dossiers. Il remplace souvent des tableurs et des ressaisies.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Back-office\",\n      \"description\": \"Interface d’administration réservée à votre équipe, pour gérer les contenus, les utilisateurs, les commandes ou les paramètres d’une application.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"API\",\n      \"description\": \"Interface qui permet à deux logiciels d’échanger des données de façon contrôlée, par exemple votre application et votre logiciel de facturation.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Mode hors ligne\",\n      \"description\": \"Capacité d’une application à continuer de fonctionner sans réseau, puis à synchroniser les données quand la connexion revient. Utile pour les équipes sur le terrain.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Stores (App Store, Google Play)\",\n      \"description\": \"Boutiques officielles où les applications mobiles sont publiées. Chaque publication passe par une vérification d’Apple ou de Google.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Automatisation\",\n      \"description\": \"Faire exécuter une tâche répétitive par un logiciel selon des règles définies : relances, exports, synchronisations entre outils.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"IA générative\",\n      \"description\": \"Intelligence artificielle capable de produire du texte, des images ou du code à partir d’une demande rédigée en langage courant.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"LLM (grand modèle de langage)\",\n      \"description\": \"Modèle d’IA entraîné sur de très grands volumes de texte, qui comprend et rédige du langage naturel. C’est le moteur des assistants conversationnels.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Prompt\",\n      \"description\": \"Consigne rédigée pour une IA. Sa précision (contexte, format attendu, exemples) influence fortement la qualité de la réponse.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Agent IA\",\n      \"description\": \"Système qui s’appuie sur un modèle d’IA pour enchaîner des actions dans un cadre défini : chercher une information, préparer un document, mettre à jour un outil. Les décisions sensibles restent validées par une personne.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"RAG (génération augmentée par récupération)\",\n      \"description\": \"Technique qui permet à une IA de répondre en s’appuyant sur vos propres documents, plutôt que sur ses seules connaissances générales.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Site vitrine\",\n      \"description\": \"Site qui présente une activité, ses services et ses coordonnées, pour être trouvé et contacté.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"SEO (référencement naturel)\",\n      \"description\": \"Ensemble des actions qui aident un site à apparaître dans les résultats non payants des moteurs de recherche : technique, contenus utiles, liens.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Référencement local\",\n      \"description\": \"Partie du SEO qui vise les recherches liées à un lieu (« près de chez moi », une ville), notamment grâce à la fiche d’établissement Google.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"GEO (référencement pour les IA)\",\n      \"description\": \"Optimisation des contenus pour être compris et cité par les moteurs de réponse fondés sur l’IA, comme ChatGPT, Perplexity ou les aperçus IA de Google.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"RGPD\",\n      \"description\": \"Règlement général sur la protection des données : il encadre la collecte et l’usage des données personnelles dans l’Union européenne (information, consentement, durée de conservation, droits des personnes).\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Hébergement des données\",\n      \"description\": \"Lieu et serveurs où sont stockées les données d’une application. Un hébergement en Europe facilite le respect du RGPD.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Sauvegarde\",\n      \"description\": \"Copie régulière des données, conservée séparément, pour pouvoir les restaurer en cas d’incident.\"\n    },\n    {\n      \"@type\": \"DefinedTerm\",\n      \"name\": \"Accessibilité numérique\",\n      \"description\": \"Conception qui rend un site ou une application utilisable par tous, y compris les personnes en situation de handicap. En France, le référentiel de référence est le RGAA.\"\n    }\n  ]\n}",
+    "design": "v2"
+  },
+  "ressources/index.html": {
+    "source": "boite-a-outils.html",
+    "route": "/ressources/",
+    "title": "Boîte à outils gratuite pour préparer votre projet — Synumanus",
+    "description": "Calculateur de temps gagné, guide de choix, générateur de cahier des charges et radar technologique : des outils gratuits pour préparer votre projet d’application.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "og_title": "Des outils gratuits pour préparer votre projet",
+    "og_description": "Calculateur de temps gagné, guide de choix, générateur de cahier des charges et radar technologique : des outils gratuits pour préparer votre projet d’application.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": "boite-a-outils",
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
   },
   "actus/index.html": {
     "source": "actus.html",
@@ -234,16 +500,62 @@
     "title": "Actus & veille mobile, produit et IA — Synumanus",
     "description": "Veille Synumanus sur le développement mobile, le produit, l’IA générative, l’architecture et les changements qui comptent.",
     "styles": [
-      "editorial-pages.css"
+      "v2/illus.css",
+      "v2/editorial.css"
     ],
     "resource_key": "actus",
     "og_title": "Actus & veille mobile, produit et IA — Synumanus",
     "og_description": "Veille Synumanus sur le développement mobile, le produit, l’IA générative, l’architecture et les changements qui comptent.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "actus/application-mobile-rgpd-sdk-traceurs/index.html": {
+    "source": "article-application-mobile-rgpd.html",
+    "route": "/actus/application-mobile-rgpd-sdk-traceurs/",
+    "title": "Application mobile et RGPD : traceurs, SDK et consentement — Synumanus",
+    "description": "Application mobile et RGPD : ce que la CNIL attend de l’éditeur sur les SDK, les traceurs, le consentement et les permissions, et comment le vérifier.",
+    "styles": [
+      "v2/editorial.css"
+    ],
+    "resource_key": "actus",
+    "og_title": "Application mobile et RGPD : maîtriser les traceurs et les SDK",
+    "og_description": "Application mobile et RGPD : ce que la CNIL attend de l’éditeur sur les SDK, les traceurs, le consentement et les permissions, et comment le vérifier.",
+    "og_type": "article",
+    "published_time": "2026-12-09",
     "scripts": [],
     "service_key": null,
     "sector_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BlogPosting\",\n  \"headline\": \"Application mobile et RGPD : maîtriser les traceurs et les SDK\",\n  \"description\": \"Application mobile et RGPD : ce que la CNIL attend de l’éditeur sur les SDK, les traceurs, le consentement et les permissions, et comment le vérifier.\",\n  \"datePublished\": \"2026-12-09\",\n  \"dateModified\": \"2026-12-09\",\n  \"inLanguage\": \"fr-FR\",\n  \"mainEntityOfPage\": \"https://www.synumanus.fr/actus/application-mobile-rgpd-sdk-traceurs/\",\n  \"url\": \"https://www.synumanus.fr/actus/application-mobile-rgpd-sdk-traceurs/\",\n  \"image\": \"https://www.synumanus.fr/assets/logo-synumanus-512.png\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Synumanus\",\n    \"url\": \"https://www.synumanus.fr/\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Synumanus\",\n    \"url\": \"https://www.synumanus.fr/\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://www.synumanus.fr/assets/logo-synumanus-512.png\"\n    }\n  }\n}",
+    "design": "v2"
+  },
+  "videos/index.html": {
+    "source": "videos.html",
+    "route": "/videos/",
+    "title": "Vidéos — conseils et démonstrations — Synumanus",
+    "description": "Les vidéos Synumanus : conseils et démonstrations sur les applications mobiles, l’automatisation, l’IA et le web.",
+    "styles": [
+      "v2/illus.css",
+      "v2/videos.css"
+    ],
+    "resource_key": "videos",
+    "og_title": "Vidéos Synumanus : nos conseils en vidéo",
+    "og_description": "Conseils et démonstrations sur les applications mobiles, l’automatisation, l’IA et le web.",
+    "scripts": [
+      "v2/illus.js",
+      "v2/videos.js"
+    ],
+    "service_key": null,
+    "sector_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
   },
   "demarrer-un-projet/index.html": {
     "source": "demarrer-un-projet.html",
@@ -251,7 +563,7 @@
     "title": "Démarrer un projet — Synumanus",
     "description": "Décrivez votre projet, votre besoin métier, votre budget et votre calendrier pour préparer un premier échange utile.",
     "styles": [
-      "project.css"
+      "v2/project.css"
     ],
     "scripts": [
       "project.js"
@@ -262,16 +574,16 @@
     "sector_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2",
+    "body_class": "page-project"
   },
   "politique-confidentialite/index.html": {
     "source": "politique-confidentialite.html",
     "route": "/politique-confidentialite/",
     "title": "Politique de confidentialité — Synumanus",
     "description": "Politique de confidentialité du site Synumanus et informations relatives aux données personnelles.",
-    "styles": [
-      "editorial-pages.css"
-    ],
+    "styles": [],
     "direct_key": "legal",
     "og_title": "Politique de confidentialité — Synumanus",
     "og_description": "Politique de confidentialité du site Synumanus et informations relatives aux données personnelles.",
@@ -279,16 +591,15 @@
     "service_key": null,
     "sector_key": null,
     "resource_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
   },
   "mentions-legales/index.html": {
     "source": "mentions-legales.html",
     "route": "/mentions-legales/",
     "title": "Mentions légales — Synumanus",
     "description": "Mentions légales du site Synumanus.",
-    "styles": [
-      "editorial-pages.css"
-    ],
+    "styles": [],
     "direct_key": "legal",
     "og_title": "Mentions légales — Synumanus",
     "og_description": "Mentions légales du site Synumanus.",
@@ -296,6 +607,123 @@
     "service_key": null,
     "sector_key": null,
     "resource_key": null,
-    "structured_data": ""
+    "structured_data": "",
+    "design": "v2"
+  },
+  "newsletter/index.html": {
+    "nav_key": null,
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "design": "v2",
+    "source": "newsletter.html",
+    "route": "/newsletter/",
+    "title": "Newsletter Synumanus — Actualités, conseils et offres chaque mois",
+    "description": "Une newsletter par mois pour les dirigeants de TPE et PME : l’actualité de Synumanus, un conseil concret et nos offres du moment.",
+    "og_title": "La newsletter Synumanus : actualités, conseils et offres",
+    "og_description": "Chaque mois, un e-mail à lire en 5 minutes : actualités, un conseil concret et nos offres du moment.",
+    "styles": [
+      "v2/funnel.css"
+    ]
+  },
+  "newsletter/merci/index.html": {
+    "nav_key": null,
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "design": "v2",
+    "source": "newsletter-merci.html",
+    "route": "/newsletter/merci/",
+    "title": "Inscription confirmée — Newsletter Synumanus",
+    "description": "Votre inscription à la newsletter Synumanus est confirmée.",
+    "og_title": "Inscription confirmée",
+    "og_description": "Votre inscription à la newsletter Synumanus est confirmée.",
+    "robots": "noindex,follow",
+    "sitemap": false,
+    "styles": [
+      "v2/funnel.css"
+    ]
+  },
+  "campagne/diagnostic-automatisation/index.html": {
+    "nav_key": null,
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "design": "v2",
+    "source": "campagne-diagnostic.html",
+    "route": "/campagne/diagnostic-automatisation/",
+    "title": "Diagnostic automatisation offert — Synumanus",
+    "description": "30 minutes pour repérer trois tâches à automatiser et le temps qu’elles vous rendraient. Gratuit, sans engagement, en visio ou à Neuilly-sur-Seine.",
+    "og_title": "Diagnostic automatisation offert : 30 minutes pour gagner des heures",
+    "og_description": "Trois tâches à automatiser et une estimation du temps gagné, en 30 minutes. Gratuit et sans engagement.",
+    "robots": "noindex,follow",
+    "sitemap": false,
+    "styles": [
+      "v2/home.css",
+      "v2/funnel.css"
+    ],
+    "scripts": [
+      "v2/home.js",
+      "v2/funnel.js"
+    ]
+  },
+  "campagne/diagnostic-automatisation/merci/index.html": {
+    "nav_key": null,
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "design": "v2",
+    "source": "campagne-diagnostic-merci.html",
+    "route": "/campagne/diagnostic-automatisation/merci/",
+    "title": "Diagnostic réservé — Synumanus",
+    "description": "Votre diagnostic automatisation est réservé.",
+    "og_title": "Diagnostic réservé",
+    "og_description": "Votre diagnostic automatisation est réservé.",
+    "robots": "noindex,follow",
+    "sitemap": false,
+    "styles": [
+      "v2/funnel.css"
+    ]
+  },
+  "rendez-vous-confirme/index.html": {
+    "nav_key": null,
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "design": "v2",
+    "source": "rendez-vous-confirme.html",
+    "route": "/rendez-vous-confirme/",
+    "title": "Rendez-vous confirmé — Synumanus",
+    "description": "Votre échange avec Synumanus est réservé.",
+    "og_title": "Rendez-vous confirmé",
+    "og_description": "Votre échange avec Synumanus est réservé.",
+    "robots": "noindex,follow",
+    "sitemap": false,
+    "styles": [
+      "v2/funnel.css"
+    ]
+  },
+  "404.html": {
+    "route": "/404.html",
+    "source": "404.html",
+    "title": "Page introuvable — Synumanus",
+    "og_title": "Page introuvable — Synumanus",
+    "description": "Cette page n’existe pas ou a été déplacée.",
+    "og_description": "Cette page n’existe pas ou a été déplacée.",
+    "design": "v2",
+    "robots": "noindex,follow",
+    "sitemap": false,
+    "styles": [],
+    "scripts": [],
+    "structured_data": "",
+    "service_key": null,
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null
   }
 }

@@ -55,6 +55,7 @@ const setupRequirementsGenerator = () => {
     if (!form.checkValidity()) { form.reportValidity(); return; }
     output.textContent = buildBrief();
     output.dataset.ready = 'true';
+    window.synTrack?.('outil_utilise', { outil: 'generateur' });
   });
 
   copyButton?.addEventListener('click', async () => {

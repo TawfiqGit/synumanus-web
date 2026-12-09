@@ -54,6 +54,13 @@
   ],
   "resources": [
     {
+      "key": "boite-a-outils",
+      "number": "00",
+      "title": "Boîte à outils",
+      "href": "/ressources/",
+      "description": "Nos outils gratuits pour préparer votre projet."
+    },
+    {
       "key": "generateur-cahier-des-charges",
       "number": "01",
       "title": "Générateur de cahier des charges",
@@ -61,18 +68,120 @@
       "description": "Transformer une idée en premier brief structuré."
     },
     {
-      "key": "radars-tech",
+      "key": "glossaire",
       "number": "02",
-      "title": "Radars Tech",
-      "href": "/ressources/radars-tech/",
-      "description": "Suivre les technologies que Synumanus adopte ou évalue."
+      "title": "Glossaire",
+      "href": "/ressources/glossaire/",
+      "description": "Les mots du numérique, expliqués simplement."
+    }
+  ],
+  "pillars": [
+    {
+      "key": "applications-mobiles",
+      "number": "01",
+      "title": "Applications mobiles",
+      "href": "/applications-mobiles/",
+      "description": "iOS et Android, du cadrage à la maintenance.",
+      "badge": "Expertise phare"
     },
     {
-      "key": "actus",
+      "key": "applications-web-metier",
+      "number": "02",
+      "title": "Applications web & métier",
+      "href": "/applications-web-metier/",
+      "description": "Outils internes, plateformes, sites et API."
+    },
+    {
+      "key": "automatisation-ia",
       "number": "03",
-      "title": "Actus & veille",
+      "title": "Automatisation & IA",
+      "href": "/automatisation-ia/",
+      "description": "Supprimer les ressaisies, assister vos équipes."
+    }
+  ],
+  "web_services": [
+    {
+      "key": "site-vitrine",
+      "number": "01",
+      "title": "Site vitrine",
+      "href": "/services/site-vitrine/",
+      "description": "Un site professionnel clair, rapide et accessible."
+    },
+    {
+      "key": "seo",
+      "number": "02",
+      "title": "SEO",
+      "href": "/services/referencement-seo/",
+      "description": "Être trouvé sur Google par les bons clients."
+    },
+    {
+      "key": "e-commerce",
+      "number": "03",
+      "title": "E-commerce",
+      "href": "/services/e-commerce/",
+      "description": "Une boutique en ligne simple à gérer."
+    }
+  ],
+  "ai_services": [
+    {
+      "key": "geo",
+      "number": "01",
+      "title": "GEO",
+      "href": "/services/geo-referencement-ia/",
+      "description": "Être cité par les moteurs de réponse IA."
+    },
+    {
+      "key": "agent-ia",
+      "number": "02",
+      "title": "Agent IA",
+      "href": "/services/agent-ia/",
+      "description": "Un assistant connecté à vos outils, sous contrôle."
+    },
+    {
+      "key": "conseil-transformation",
+      "number": "03",
+      "title": "Conseil & Transformation",
+      "href": "/services/conseil-transformation/",
+      "description": "Feuille de route numérique et IA, adaptée à votre taille."
+    }
+  ],
+  "media": [
+    {
+      "key": "actus",
+      "number": "01",
+      "title": "Actus",
       "href": "/actus/",
-      "description": "Mobile, produit, IA générative et architecture."
+      "description": "Veille mobile, produit, IA et architecture."
+    },
+    {
+      "key": "videos",
+      "number": "02",
+      "title": "Vidéos",
+      "href": "/videos/",
+      "description": "Nos conseils et démonstrations en vidéo."
+    }
+  ],
+  "about": [
+    {
+      "key": "qui-sommes-nous",
+      "number": "01",
+      "title": "Qui sommes-nous",
+      "href": "/a-propos/",
+      "description": "L’agence, son fondateur et sa façon de travailler."
+    },
+    {
+      "key": "notre-methode",
+      "number": "02",
+      "title": "Notre méthode",
+      "href": "/notre-methode/",
+      "description": "L’IA accélère, l’humain décide."
+    },
+    {
+      "key": "notre-vision",
+      "number": "03",
+      "title": "Notre vision",
+      "href": "/notre-vision/",
+      "description": "Ce que nous croyons, et où nous allons."
     }
   ]
 }
