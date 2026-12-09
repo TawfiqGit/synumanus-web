@@ -119,5 +119,5 @@ La production étant vide aujourd'hui, le retour arrière consiste à remettre `
 | Redirections 301 : `/services/logiciel-saas/` → `/applications-web-metier/`, `/ressources/radars-tech/` → `/ressources/glossaire/` | ✅ |
 | Recette production 38/41 (3 écarts attendus : site indexable, vrai calendrier, événement réel) ; menus 276/276 ; axe 0 défaut sur 13 pages | ✅ |
 | Contrôles en ligne 8/8 : bandeau (x = 24 px, 400 px), aucun appel Google avant accord, animation WhatsApp, chiffres, accueil sans démos, iframe du vrai calendrier avec e-mail, formulaire systeme.io à 1 champ pré-rempli (sans réservation) | ✅ |
-| Section « Technologies » de la page Applications web & métier : en pré-production seulement (balises `preprod-only`), textes à valider | ⏳ TawfiqDev |
+| Section « Technologies » de la page Applications web & métier : textes validés le 09/12, publiée le 09/12 (1 fichier envoyé, cache purgé ; contrôles en ligne 10/10 : 4 cartes, axe 0, aucun débordement à 320 px, aucune erreur JS) | ✅ |
 | Dossiers obsolètes à supprimer depuis hPanel : `services/logiciel-saas/`, `ressources/radars-tech/` (jamais servis : redirections) | ⏳ TawfiqDev |
