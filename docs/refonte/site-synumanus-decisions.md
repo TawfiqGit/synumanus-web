@@ -156,3 +156,4 @@
 | 16/12/2026 | **Nouveaux textes validés** : À propos (haut de page, frise, mot du fondateur), Notre vision (raison d'être, mission, convictions, 3 axes, valeurs), Accueil, carte « Votre interlocuteur » des pages solutions. En pré-production, production non encore autorisée | Décision TawfiqDev | Lili, Reiju |
 | 16/12/2026 | **Page « Notre vision » supprimée** : retirée du menu À propos, du pied de page et du plan du site ; redirection 301 `/notre-vision/` → `/a-propos/` (contrôlée par la recette). À la mise en production, supprimer le dossier `notre-vision/` dans hPanel | Décision TawfiqDev | Lili, Law |
 | 16/12/2026 | **Raison d'être, mission, 3 axes, vision et valeurs reportés dans À propos** (nouvelle section après le mot du fondateur, composants existants) suite à la suppression de Notre vision. En pré-production | Décision TawfiqDev | Lili |
+| 16/12/2026 | **Section « Notre raison d'être » (À propos) validée** | Décision TawfiqDev | Lili |
