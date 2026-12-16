@@ -367,13 +367,13 @@
     "source": "a-propos.html",
     "route": "/a-propos/",
     "title": "À propos de Synumanus — applications mobiles et métier",
-    "description": "Fondée par Tawfiq Mouttalif, développeur mobile senior, Synumanus conçoit et maintient des applications mobiles et métier sur mesure. Notre histoire, de Signumanus à Synumanus, et nos engagements.",
+    "description": "Fondée par Tawfiq Mouttalif, développeur mobile senior, Synumanus conçoit et maintient des applications mobiles et métier sur mesure. Notre histoire, nos convictions et nos engagements.",
     "styles": [
       "v2/apropos.css"
     ],
     "direct_key": "about",
     "og_title": "À propos de Synumanus",
-    "og_description": "Fondée par Tawfiq Mouttalif, développeur mobile senior, Synumanus conçoit et maintient des applications mobiles et métier sur mesure. Notre histoire, de Signumanus à Synumanus, et nos engagements.",
+    "og_description": "Fondée par Tawfiq Mouttalif, développeur mobile senior, Synumanus conçoit et maintient des applications mobiles et métier sur mesure. Notre histoire, nos convictions et nos engagements.",
     "scripts": [],
     "service_key": null,
     "sector_key": null,
