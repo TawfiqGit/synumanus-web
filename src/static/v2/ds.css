@@ -718,3 +718,5 @@ body.menu-open .whatsapp-float { display: none; }
 .hero .proof-row { gap: 10px 20px; }
 .hero .proof-row li { font-size: var(--fs-caption); }
 .bento.bento-top .card { justify-content: flex-start; }
+/* Logos des technologies (sections « Technologies » des pages solutions) : pastilles d'icône existantes. */
+.tech-logos { display: flex; gap: 8px; }
