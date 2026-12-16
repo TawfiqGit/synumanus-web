@@ -7,7 +7,7 @@ const MENUS = {
   solutions: ['/applications-mobiles/','/applications-web-metier/','/automatisation-ia/','/services/cadrage-prototypage/','/services/developpement-application-mobile/','/services/refonte-application-mobile/','/services/maintenance-evolution/','/services/site-vitrine/','/services/referencement-seo/','/services/e-commerce/','/services/geo-referencement-ia/','/services/agent-ia/','/services/conseil-transformation/'],
   media: ['/actus/','/videos/'],
   resource: ['/ressources/','/ressources/generateur-cahier-des-charges/','/ressources/glossaire/'],
-  about: ['/a-propos/','/notre-methode/','/notre-vision/'],
+  about: ['/a-propos/','/notre-methode/'],
 };
 const SEL = {
   ordinateur: { solutions: ['[data-service-hub-trigger]', '#solutions-menu'], media: ['[data-media-hub-trigger]', '#media-menu'], resource: ['[data-resource-hub-trigger]', '#resources-menu'], about: ['[data-about-hub-trigger]', '#about-menu'] },

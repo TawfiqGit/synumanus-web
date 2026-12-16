@@ -405,28 +405,6 @@
     "nav_key": "apropos",
     "about_key": "notre-methode"
   },
-  "notre-vision/index.html": {
-    "source": "notre-vision.html",
-    "route": "/notre-vision/",
-    "title": "Notre vision — Synumanus",
-    "description": "La vision de Synumanus : mettre la technologie au service de l’autonomie humaine. Notre mission, nos convictions, nos valeurs et nos trois axes de développement.",
-    "styles": [
-      "v2/illus.css"
-    ],
-    "og_title": "Notre vision : la technologie doit simplifier la vie",
-    "og_description": "La vision de Synumanus : mettre la technologie au service de l’autonomie humaine. Notre mission, nos convictions, nos valeurs et nos trois axes de développement.",
-    "scripts": [
-      "v2/illus.js"
-    ],
-    "service_key": null,
-    "sector_key": null,
-    "resource_key": null,
-    "direct_key": null,
-    "structured_data": "",
-    "design": "v2",
-    "nav_key": "apropos",
-    "about_key": "notre-vision"
-  },
   "ressources/generateur-cahier-des-charges/index.html": {
     "source": "generateur-cahier-des-charges.html",
     "route": "/ressources/generateur-cahier-des-charges/",
