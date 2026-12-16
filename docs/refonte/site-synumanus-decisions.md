@@ -158,3 +158,4 @@
 | 16/12/2026 | **Raison d'être, mission, 3 axes, vision et valeurs reportés dans À propos** (nouvelle section après le mot du fondateur, composants existants) suite à la suppression de Notre vision. En pré-production | Décision TawfiqDev | Lili |
 | 16/12/2026 | **Section « Notre raison d'être » (À propos) validée** | Décision TawfiqDev | Lili |
 | 16/12/2026 | **Logos des technologies** ajoutés aux sections « Technologies » (Applications mobiles : Flutter, Kotlin + Java/OpenJDK, Swift, icône neutre pour FlutterFlow ; Web & métier : React + Next.js, Node.js + TypeScript, PostgreSQL, icône neutre pour API). Logos Simple Icons (CC0), intégrés en SVG dans les pastilles d'icône existantes, décoratifs (aria-hidden). En pré-production | Décision TawfiqDev | Lili |
+| 16/12/2026 | **Logos des technologies validés** | Décision TawfiqDev | Lili |
