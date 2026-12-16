@@ -17,7 +17,7 @@
     "sector_key": null,
     "resource_key": null,
     "direct_key": null,
-    "structured_data": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"ProfessionalService\",\n      \"@id\": \"https://www.synumanus.fr/#organisation\",\n      \"name\": \"Synumanus\",\n      \"url\": \"https://www.synumanus.fr/\",\n      \"logo\": \"https://www.synumanus.fr/assets/logo-synumanus-512.png\",\n      \"email\": \"contact@synumanus.fr\",\n      \"description\": \"Applications mobiles, web et automatisations sur mesure pour les TPE, PME et entrepreneurs.\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"streetAddress\": \"99 avenue Achille Peretti\",\n        \"postalCode\": \"92200\",\n        \"addressLocality\": \"Neuilly-sur-Seine\",\n        \"addressCountry\": \"FR\"\n      },\n      \"areaServed\": \"FR\",\n      \"knowsAbout\": [\n        \"Applications mobiles\",\n        \"Applications web métier\",\n        \"Automatisation\",\n        \"Accessibilité numérique\"\n      ]\n    }\n  ]\n}",
+    "structured_data": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"ProfessionalService\",\n      \"@id\": \"https://www.synumanus.fr/#organisation\",\n      \"name\": \"Synumanus\",\n      \"url\": \"https://www.synumanus.fr/\",\n      \"logo\": \"https://www.synumanus.fr/assets/logo-synumanus-512.png\",\n      \"email\": \"contact@synumanus.fr\",\n      \"description\": \"Applications mobiles, web et automatisations sur mesure pour les TPE, PME et entrepreneurs.\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"streetAddress\": \"99 avenue Achille Peretti\",\n        \"postalCode\": \"92200\",\n        \"addressLocality\": \"Neuilly-sur-Seine\",\n        \"addressCountry\": \"FR\"\n      },\n      \"areaServed\": \"FR\",\n      \"knowsAbout\": [\n        \"Applications mobiles\",\n        \"Applications web métier\",\n        \"Automatisation\",\n        \"Accessibilité numérique\"\n      ],\n      \"founder\": {\n        \"@type\": \"Person\",\n        \"name\": \"Tawfiq Mouttalif\",\n        \"jobTitle\": \"Fondateur et dirigeant\"\n      }\n    }\n  ]\n}",
     "design": "v2"
   },
   "applications-mobiles/index.html": {
@@ -367,13 +367,13 @@
     "source": "a-propos.html",
     "route": "/a-propos/",
     "title": "À propos de Synumanus — applications mobiles et métier",
-    "description": "Synumanus, lancée en décembre 2025 : une équipe agile, exigeante sur chaque demande, qui conçoit des applications mobiles et métier sur mesure. Le mot du fondateur et nos engagements qualité.",
+    "description": "Fondée par Tawfiq Mouttalif, développeur mobile senior, Synumanus conçoit et maintient des applications mobiles et métier sur mesure. Notre histoire, de Signumanus à Synumanus, et nos engagements.",
     "styles": [
       "v2/apropos.css"
     ],
     "direct_key": "about",
     "og_title": "À propos de Synumanus",
-    "og_description": "Synumanus, lancée en décembre 2025 : une équipe agile, exigeante sur chaque demande, qui conçoit des applications mobiles et métier sur mesure. Le mot du fondateur et nos engagements qualité.",
+    "og_description": "Fondée par Tawfiq Mouttalif, développeur mobile senior, Synumanus conçoit et maintient des applications mobiles et métier sur mesure. Notre histoire, de Signumanus à Synumanus, et nos engagements.",
     "scripts": [],
     "service_key": null,
     "sector_key": null,
@@ -409,12 +409,12 @@
     "source": "notre-vision.html",
     "route": "/notre-vision/",
     "title": "Notre vision — Synumanus",
-    "description": "La vision de Synumanus : des applications mobiles et métier utiles, une IA qui accélère sous contrôle humain, une technologie qui simplifie le travail.",
+    "description": "La vision de Synumanus : mettre la technologie au service de l’autonomie humaine. Notre mission, nos convictions, nos valeurs et nos trois axes de développement.",
     "styles": [
       "v2/illus.css"
     ],
     "og_title": "Notre vision : la technologie doit simplifier la vie",
-    "og_description": "La vision de Synumanus : des applications mobiles et métier utiles, une IA qui accélère sous contrôle humain, une technologie qui simplifie le travail.",
+    "og_description": "La vision de Synumanus : mettre la technologie au service de l’autonomie humaine. Notre mission, nos convictions, nos valeurs et nos trois axes de développement.",
     "scripts": [
       "v2/illus.js"
     ],
