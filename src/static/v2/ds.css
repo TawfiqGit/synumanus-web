@@ -444,6 +444,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .steps::before { left: 19px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(var(--c-accent), var(--c-accent-text)); }
   .step { padding-top: 0; padding-left: 64px; min-height: 40px; }
 }
+@media (min-width: 960px) { .steps-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 /* ---------- Chiffres (Column « stats row ») ---------- */
 
@@ -716,3 +717,4 @@ body.menu-open .whatsapp-float { display: none; }
 /* Piliers : la rangée d'engagements du haut de page passe à la ligne sur petit écran. */
 .hero .proof-row { gap: 10px 20px; }
 .hero .proof-row li { font-size: var(--fs-caption); }
+.bento.bento-top .card { justify-content: flex-start; }

@@ -367,18 +367,14 @@
     "source": "a-propos.html",
     "route": "/a-propos/",
     "title": "À propos de Synumanus — applications mobiles et métier",
-    "description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
+    "description": "Synumanus, lancée en décembre 2025 : une équipe agile, exigeante sur chaque demande, qui conçoit des applications mobiles et métier sur mesure. Le mot du fondateur et nos engagements qualité.",
     "styles": [
-      "v2/illus.css",
-      "v2/team.css"
+      "v2/apropos.css"
     ],
     "direct_key": "about",
     "og_title": "À propos de Synumanus",
-    "og_description": "Découvrez l’approche Synumanus : métier d’abord, cadrage pragmatique, expertise mobile et accompagnement de bout en bout.",
-    "scripts": [
-      "v2/illus.js",
-      "v2/team.js"
-    ],
+    "og_description": "Synumanus, lancée en décembre 2025 : une équipe agile, exigeante sur chaque demande, qui conçoit des applications mobiles et métier sur mesure. Le mot du fondateur et nos engagements qualité.",
+    "scripts": [],
     "service_key": null,
     "sector_key": null,
     "resource_key": null,
@@ -390,13 +386,13 @@
   "notre-methode/index.html": {
     "source": "notre-methode.html",
     "route": "/notre-methode/",
-    "title": "Notre méthode : l’IA accélère, l’humain décide — Synumanus",
-    "description": "Comment Synumanus utilise des agents IA spécialisés pour concevoir, développer, tester et mettre en ligne, avec une validation humaine à chaque étape.",
+    "title": "Notre méthode agile : concevoir, développer, faire évoluer — Synumanus",
+    "description": "Comment Synumanus conçoit, développe et fait évoluer votre produit sur mesure : méthode agile, démonstration toutes les deux semaines, chaque demande validée par vous, et une IA sous contrôle humain.",
     "styles": [
       "v2/illus.css"
     ],
-    "og_title": "Notre méthode : l’IA accélère, l’humain décide",
-    "og_description": "Comment Synumanus utilise des agents IA spécialisés pour concevoir, développer, tester et mettre en ligne, avec une validation humaine à chaque étape.",
+    "og_title": "Notre méthode : concevoir, développer, faire évoluer votre produit",
+    "og_description": "Comment Synumanus conçoit, développe et fait évoluer votre produit sur mesure : méthode agile, démonstration toutes les deux semaines, chaque demande validée par vous, et une IA sous contrôle humain.",
     "scripts": [
       "v2/illus.js"
     ],
