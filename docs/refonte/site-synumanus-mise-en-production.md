@@ -121,3 +121,13 @@ La production étant vide aujourd'hui, le retour arrière consiste à remettre `
 | Contrôles en ligne 8/8 : bandeau (x = 24 px, 400 px), aucun appel Google avant accord, animation WhatsApp, chiffres, accueil sans démos, iframe du vrai calendrier avec e-mail, formulaire systeme.io à 1 champ pré-rempli (sans réservation) | ✅ |
 | Section « Technologies » de la page Applications web & métier : textes validés le 09/12, publiée le 09/12 (1 fichier envoyé, cache purgé ; contrôles en ligne 10/10 : 4 cartes, axe 0, aucun débordement à 320 px, aucune erreur JS) | ✅ |
 | Dossiers obsolètes à supprimer depuis hPanel : `services/logiciel-saas/`, `ressources/radars-tech/` (jamais servis : redirections) | ⏳ TawfiqDev |
+
+## 11. Publication du 16/12/2026
+
+| Étape | État |
+|---|---|
+| Contenu validé par le CEO : À propos (histoire du fondateur, mot du fondateur en 4 questions avec photo visible pendant la lecture, raison d'être / mission / 3 axes / vision / valeurs, équipe agile, qualité des livraisons) ; Notre méthode réécrite (méthode agile, IA sous contrôle humain) ; Accueil (un développeur mobile senior, conseil honnête) ; pages solutions (sections de confiance, logos des technologies) ; Actus (seul l'article RGPD) | ✅ |
+| Page « Notre vision » supprimée : redirection 301 `/notre-vision/` → `/a-propos/` (vérifiée en ligne) | ✅ |
+| Envoi : 85/85 fichiers, cache `synumanus.fr` purgé | ✅ |
+| Recette production 39/42 (3 écarts attendus : site indexable, vrai calendrier, événement réel) ; menus 264/264 ; axe 0 défaut sur 7 pages (ordinateur et mobile) | ✅ |
+| Dossier obsolète à supprimer depuis hPanel : `notre-vision/` (jamais servi : redirection) | ⏳ TawfiqDev |

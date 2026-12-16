@@ -159,3 +159,4 @@
 | 16/12/2026 | **Section « Notre raison d'être » (À propos) validée** | Décision TawfiqDev | Lili |
 | 16/12/2026 | **Logos des technologies** ajoutés aux sections « Technologies » (Applications mobiles : Flutter, Kotlin + Java/OpenJDK, Swift, icône neutre pour FlutterFlow ; Web & métier : React + Next.js, Node.js + TypeScript, PostgreSQL, icône neutre pour API). Logos Simple Icons (CC0), intégrés en SVG dans les pastilles d'icône existantes, décoratifs (aria-hidden). En pré-production | Décision TawfiqDev | Lili |
 | 16/12/2026 | **Logos des technologies validés** | Décision TawfiqDev | Lili |
+| 16/12/2026 | **Publication en production** de tout le contenu validé de la pré-production (voir mise en production, section 11) | Décision TawfiqDev | Dragon, Law |
