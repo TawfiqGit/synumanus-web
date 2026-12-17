@@ -699,5 +699,105 @@
     "sector_key": null,
     "resource_key": null,
     "direct_key": null
+  },
+  "services/audit-conseil-technique/index.html": {
+    "source": "audit-conseil-technique.html",
+    "route": "/services/audit-conseil-technique/",
+    "title": "Audit technique d’application mobile Android et iOS — Synumanus",
+    "description": "Code, architecture, performances, sécurité et publication : un audit de votre application Android ou iOS, avec un plan d’action priorisé et des conseils honnêtes.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "audit-conseil-technique",
+    "og_title": "Un regard d’expert sur votre application mobile, avant de décider",
+    "og_description": "Code, architecture, performances, sécurité et publication : un audit de votre application Android ou iOS, avec un plan d’action priorisé et des conseils honnêtes.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/creation-sites-internet/index.html": {
+    "source": "creation-sites-internet.html",
+    "route": "/services/creation-sites-internet/",
+    "title": "Création de sites internet professionnels — Synumanus",
+    "description": "Site vitrine, référencement SEO ou boutique en ligne : des sites internet professionnels, clairs, rapides et pensés pour l’accessibilité, faciles à faire vivre.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "creation-sites-internet",
+    "og_title": "Un site internet qui sert votre activité",
+    "og_description": "Site vitrine, référencement SEO ou boutique en ligne : des sites internet professionnels, clairs, rapides et pensés pour l’accessibilité, faciles à faire vivre.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/applications-web-metier/index.html": {
+    "source": "applications-web-metier.html",
+    "route": "/services/applications-web-metier/",
+    "title": "Application web métier sur mesure — Synumanus",
+    "description": "Suivi de dossiers, planning, gestion des demandes, espace client : des applications web métier sur mesure, pour le bureau comme pour le terrain.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "applications-web-metier-service",
+    "og_title": "L’outil qui colle à votre façon de travailler",
+    "og_description": "Suivi de dossiers, planning, gestion des demandes, espace client : des applications web métier sur mesure, pour le bureau comme pour le terrain.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/api-integrations/index.html": {
+    "source": "api-integrations.html",
+    "route": "/services/api-integrations/",
+    "title": "API et intégration de logiciels — Synumanus",
+    "description": "Facturation, CRM, agenda, paiement, ERP : nous relions vos logiciels et vos applications par API, pour que chaque information ne soit saisie qu’une fois.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "api-integrations",
+    "og_title": "Des logiciels qui se parlent, sans ressaisie",
+    "og_description": "Facturation, CRM, agenda, paiement, ERP : nous relions vos logiciels et vos applications par API, pour que chaque information ne soit saisie qu’une fois.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
+  },
+  "services/automatisation-processus/index.html": {
+    "source": "automatisation-processus.html",
+    "route": "/services/automatisation-processus/",
+    "title": "Automatisation des processus pour TPE et PME — Synumanus",
+    "description": "Relances, notifications, synchronisations, génération de documents : nous automatisons les tâches répétitives entre vos outils, sans IA quand elle n’est pas utile.",
+    "styles": [
+      "v2/illus.css"
+    ],
+    "service_key": "automatisation-processus",
+    "og_title": "Vos tâches répétitives, automatisées et sous contrôle",
+    "og_description": "Relances, notifications, synchronisations, génération de documents : nous automatisons les tâches répétitives entre vos outils, sans IA quand elle n’est pas utile.",
+    "scripts": [
+      "v2/illus.js"
+    ],
+    "sector_key": null,
+    "resource_key": null,
+    "direct_key": null,
+    "structured_data": "",
+    "design": "v2"
   }
 }

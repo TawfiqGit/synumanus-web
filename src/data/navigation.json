@@ -10,14 +10,14 @@
     {
       "key": "developpement-application-mobile",
       "number": "02",
-      "title": "Développement mobile",
+      "title": "Développement sur mesure",
       "href": "/services/developpement-application-mobile/",
       "description": "Concevoir et livrer une application iOS & Android."
     },
     {
       "key": "refonte-application-mobile",
       "number": "03",
-      "title": "Refonte",
+      "title": "Refonte & modernisation",
       "href": "/services/refonte-application-mobile/",
       "description": "Moderniser, refactoriser ou reconstruire l’existant."
     },
@@ -27,6 +27,13 @@
       "title": "Maintenance & évolution",
       "href": "/services/maintenance-evolution/",
       "description": "Corriger, maintenir à niveau et faire évoluer."
+    },
+    {
+      "key": "audit-conseil-technique",
+      "number": "05",
+      "title": "Audit & conseil technique",
+      "href": "/services/audit-conseil-technique/",
+      "description": "Un regard d’expert sur votre application existante."
     }
   ],
   "sectors": [
@@ -87,9 +94,9 @@
     {
       "key": "applications-web-metier",
       "number": "02",
-      "title": "Applications web & métier",
+      "title": "Solutions web & métier",
       "href": "/applications-web-metier/",
-      "description": "Outils internes, plateformes, sites et API."
+      "description": "Sites internet, applications métier et API."
     },
     {
       "key": "automatisation-ia",
@@ -101,55 +108,55 @@
   ],
   "web_services": [
     {
-      "key": "site-vitrine",
+      "key": "creation-sites-internet",
       "number": "01",
-      "title": "Site vitrine",
-      "href": "/services/site-vitrine/",
-      "description": "Un site professionnel clair, rapide et accessible."
+      "title": "Création de sites internet",
+      "href": "/services/creation-sites-internet/",
+      "description": "Site vitrine, référencement ou boutique en ligne."
     },
     {
-      "key": "seo",
+      "key": "applications-web-metier-service",
       "number": "02",
-      "title": "SEO",
-      "href": "/services/referencement-seo/",
-      "description": "Être trouvé sur Google par les bons clients."
+      "title": "Applications web métier",
+      "href": "/services/applications-web-metier/",
+      "description": "L’outil sur mesure qui remplace vos tableurs."
     },
     {
-      "key": "e-commerce",
+      "key": "api-integrations",
       "number": "03",
-      "title": "E-commerce",
-      "href": "/services/e-commerce/",
-      "description": "Une boutique en ligne simple à gérer."
+      "title": "API & intégrations",
+      "href": "/services/api-integrations/",
+      "description": "Relier vos logiciels, sans ressaisie."
     }
   ],
   "ai_services": [
     {
-      "key": "geo",
+      "key": "automatisation-processus",
       "number": "01",
-      "title": "GEO",
-      "href": "/services/geo-referencement-ia/",
-      "description": "Être cité par les moteurs de réponse IA."
+      "title": "Automatisation des processus",
+      "href": "/services/automatisation-processus/",
+      "description": "Relances, documents et synchronisations automatiques."
     },
     {
       "key": "agent-ia",
       "number": "02",
-      "title": "Agent IA",
+      "title": "Agents & assistants IA",
       "href": "/services/agent-ia/",
       "description": "Un assistant connecté à vos outils, sous contrôle."
     },
     {
       "key": "conseil-transformation",
       "number": "03",
-      "title": "Conseil & Transformation",
+      "title": "Conseil & intégration IA",
       "href": "/services/conseil-transformation/",
-      "description": "Feuille de route numérique et IA, adaptée à votre taille."
+      "description": "Choisir et intégrer l’IA là où elle est utile."
     }
   ],
   "media": [
     {
       "key": "actus",
       "number": "01",
-      "title": "Actus",
+      "title": "Actualités",
       "href": "/actus/",
       "description": "Veille mobile, produit, IA et architecture."
     },
@@ -165,16 +172,62 @@
     {
       "key": "qui-sommes-nous",
       "number": "01",
-      "title": "Qui sommes-nous",
+      "title": "Qui sommes-nous ?",
       "href": "/a-propos/",
       "description": "L’agence, son fondateur et sa façon de travailler."
     },
     {
-      "key": "notre-methode",
+      "key": "notre-histoire",
       "number": "02",
+      "title": "Notre histoire",
+      "href": "/a-propos/#histoire",
+      "description": "De la première idée à l’entreprise d’aujourd’hui."
+    },
+    {
+      "key": "notre-methode",
+      "number": "03",
       "title": "Notre méthode",
       "href": "/notre-methode/",
       "description": "Une méthode agile, exigeante sur chaque demande."
+    },
+    {
+      "key": "nos-engagements",
+      "number": "04",
+      "title": "Nos engagements",
+      "href": "/a-propos/#engagements",
+      "description": "Délais, budget, qualité : ce que nous mesurons."
+    }
+  ],
+  "web_more": [
+    {
+      "key": "site-vitrine",
+      "number": "04",
+      "title": "Site vitrine",
+      "href": "/services/site-vitrine/",
+      "description": "Un site professionnel clair, rapide et accessible."
+    },
+    {
+      "key": "seo",
+      "number": "05",
+      "title": "SEO",
+      "href": "/services/referencement-seo/",
+      "description": "Être trouvé sur Google par les bons clients."
+    },
+    {
+      "key": "e-commerce",
+      "number": "06",
+      "title": "E-commerce",
+      "href": "/services/e-commerce/",
+      "description": "Une boutique en ligne simple à gérer."
+    }
+  ],
+  "ai_more": [
+    {
+      "key": "geo",
+      "number": "04",
+      "title": "GEO",
+      "href": "/services/geo-referencement-ia/",
+      "description": "Être cité par les moteurs de réponse IA."
     }
   ]
 }

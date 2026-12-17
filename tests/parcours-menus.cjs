@@ -4,10 +4,10 @@
 const { chromium } = require('playwright');
 const B = process.argv[2];
 const MENUS = {
-  solutions: ['/applications-mobiles/','/applications-web-metier/','/automatisation-ia/','/services/cadrage-prototypage/','/services/developpement-application-mobile/','/services/refonte-application-mobile/','/services/maintenance-evolution/','/services/site-vitrine/','/services/referencement-seo/','/services/e-commerce/','/services/geo-referencement-ia/','/services/agent-ia/','/services/conseil-transformation/'],
+  solutions: ['/applications-mobiles/','/applications-web-metier/','/automatisation-ia/', '/services/cadrage-prototypage/','/services/developpement-application-mobile/','/services/refonte-application-mobile/','/services/maintenance-evolution/','/services/audit-conseil-technique/', '/services/creation-sites-internet/','/services/applications-web-metier/','/services/api-integrations/', '/services/automatisation-processus/','/services/agent-ia/','/services/conseil-transformation/'],
   media: ['/actus/','/videos/'],
   resource: ['/ressources/','/ressources/generateur-cahier-des-charges/','/ressources/glossaire/'],
-  about: ['/a-propos/','/notre-methode/'],
+  about: ['/a-propos/', '/a-propos/#histoire', '/notre-methode/', '/a-propos/#engagements'],
 };
 const SEL = {
   ordinateur: { solutions: ['[data-service-hub-trigger]', '#solutions-menu'], media: ['[data-media-hub-trigger]', '#media-menu'], resource: ['[data-resource-hub-trigger]', '#resources-menu'], about: ['[data-about-hub-trigger]', '#about-menu'] },
@@ -15,7 +15,7 @@ const SEL = {
 };
 const visibleLinks = (p, box) => p.evaluate((box) => [...document.querySelectorAll(box + ' a')].filter(a => {
   const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(a).visibility !== 'hidden' && r.left >= 0 && r.right <= innerWidth;
-}).map(a => new URL(a.href).pathname), box);
+}).map(a => { const x = new URL(a.href); return x.pathname + x.hash; }), box);
 (async () => {
   const b = await chromium.launch(); let ko = 0, checks = 0;
   const targets = [...MENUS.solutions.map(h => ['solutions', h]), ...MENUS.media.map(h => ['media', h]), ...MENUS.resource.map(h => ['resource', h]), ...MENUS.about.map(h => ['about', h]), ['realisations', '/realisations/'], ['accueil', '/']];
@@ -27,13 +27,13 @@ const visibleLinks = (p, box) => p.evaluate((box) => [...document.querySelectorA
     await p.goto(B + '/', { waitUntil: 'domcontentloaded' });
     const openMobile = async () => { if (mode === 'mobile' && (await p.getAttribute('.menu-toggle', 'aria-expanded')) !== 'true') await p.click('.menu-toggle'); };
     for (const [group, target] of targets) {
-      const from = new URL(p.url()).pathname;
+      const from = new URL(p.url()).pathname + new URL(p.url()).hash;
       // 1. Aller à la page cible en cliquant dans le menu.
       if (group === 'accueil') await p.click('.brand');
       else if (group === 'agence' || group === 'realisations') { await openMobile(); await p.click(mode === 'mobile' ? '.nav-mobile a[href="' + target + '"]' : '.nav-desktop a[href="' + target + '"]'); }
       else { await openMobile(); const [trig, box] = SEL[mode][group]; await p.click(trig); await p.click(`${box} a[href="${target}"]`); }
       await p.waitForLoadState('domcontentloaded');
-      const arrived = new URL(p.url()).pathname;
+      const arrived = new URL(p.url()).pathname + new URL(p.url()).hash;
       // 2. Sur la page d'arrivée : ouvrir chaque menu et compter les options visibles.
       const res = {};
       for (const g of ['solutions', 'media', 'resource', 'about']) {
@@ -48,7 +48,7 @@ const visibleLinks = (p, box) => p.evaluate((box) => [...document.querySelectorA
       const top = await p.evaluate((m) => [...document.querySelectorAll(m === 'mobile' ? '.nav-mobile > .mobile-service-hub > .mobile-trigger, .nav-mobile > .mobile-link' : '.nav-desktop .nav-list > li > .nav-link')].map(e => e.textContent.trim()).join(' · '), mode);
       const ok = arrived === target && !res.solutions.length && !res.media.length && !res.resource.length && !res.about.length && top === 'Solutions · Réalisations · Média · Ressources · À propos';
       if (!ok) ko++;
-      console.log(`${ok ? 'OK' : 'KO'} ${mode} ${vp.width}px  ${from.padEnd(44)} → ${arrived.padEnd(44)} Solutions ${MENUS.solutions.length - res.solutions.length}/${MENUS.solutions.length} · Média ${2 - res.media.length}/2 · Ressources ${3 - res.resource.length}/3 · À propos ${3 - res.about.length}/3${top !== 'Solutions · Réalisations · Média · Ressources · À propos' ? ' · en-tête : ' + top : ''}`);
+      console.log(`${ok ? 'OK' : 'KO'} ${mode} ${vp.width}px  ${from.padEnd(44)} → ${arrived.padEnd(44)} Solutions ${MENUS.solutions.length - res.solutions.length}/${MENUS.solutions.length} · Média ${2 - res.media.length}/2 · Ressources ${3 - res.resource.length}/3 · À propos ${MENUS.about.length - res.about.length}/${MENUS.about.length}${top !== 'Solutions · Réalisations · Média · Ressources · À propos' ? ' · en-tête : ' + top : ''}`);
     }
   }
   await b.close();

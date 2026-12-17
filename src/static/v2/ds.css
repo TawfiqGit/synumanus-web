@@ -243,13 +243,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav-link:hover, .nav-hub.open .nav-link { color: var(--c-text-strong); background: var(--c-bg-raised); }
 .nav-hub.open .nav-trigger svg { transform: rotate(180deg); }
 .nav-link[aria-current="page"], .nav-hub.is-current > .nav-link { color: var(--c-text-strong); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--c-accent-strong); text-decoration-thickness: 2px; }
-/* Menu à 4 colonnes : positionné par rapport à l'en-tête (et non au bouton « Solutions »),
+/* Menu à 3 colonnes : positionné par rapport à l'en-tête (et non au bouton « Solutions »),
    pour rester entièrement visible sur les écrans d'ordinateur étroits (960–1366 px). */
 .nav-hub { position: static; }
 .nav-menu {
   position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, -4px);
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
-  width: min(1120px, calc(100vw - 24px)); padding: 12px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  width: min(1040px, calc(100vw - 24px)); padding: 12px;
   background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r-card);
   box-shadow: var(--shadow-menu);
   opacity: 0; visibility: hidden; transition: opacity .15s var(--ease), transform .15s var(--ease), visibility .15s;
@@ -261,6 +261,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .menu-col { display: grid; align-content: start; gap: 2px; padding: 8px; }
 .menu-col + .menu-col { border-left: 1px solid var(--c-border); }
 .menu-label { font-family: var(--font-mono); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-2); padding: 4px 10px 8px; }
+a.menu-label { text-decoration: none; border-radius: var(--r-chip); }
+a.menu-label:hover, a.menu-label.is-current { color: var(--c-text-strong); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--c-accent-strong); }
 .menu-link { display: grid; gap: 2px; padding: 10px; border-radius: var(--r-btn); text-decoration: none; min-height: 44px; }
 .menu-link:hover, .menu-link.is-current { background: var(--c-bg-alt); }
 .menu-link-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-control); font-weight: 500; color: var(--c-text-strong); }

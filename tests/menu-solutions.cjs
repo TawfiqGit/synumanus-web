@@ -1,17 +1,17 @@
 // Recette du menu « Solutions » (Law, 26/11/2026).
 // Usage : node tests/menu-solutions.cjs https://preprod.synumanus.fr
 // Vérifie, sur chaque page (sitemap + pages hors sitemap), sur ordinateur et sur mobile :
-//   - les 4 colonnes et les 13 options du menu sont visibles ;
+//   - les 3 colonnes (titres = pages piliers) et les 14 liens du menu sont visibles ;
 //   - seule la page en cours est signalée (aria-current) ;
 //   - l'en-tête affiche Solutions · Réalisations · Média · Ressources · À propos (sans « Méthode ») ;
-//   - Média (Actus, Vidéos), Ressources (Boîte à outils, Générateur, Glossaire) et À propos (Qui sommes-nous, Notre méthode) s'ouvrent avec leurs 2 options ;
+//   - Média (Actualités, Vidéos), Ressources (Boîte à outils, Générateur, Glossaire) et À propos (Qui sommes-nous ?, Notre histoire, Notre méthode, Nos engagements) s'ouvrent avec toutes leurs options ;
 // puis que le menu ouvert reste entièrement dans l'écran de 960 à 1920 px de large.
 const { chromium } = require('playwright');
 const B = process.argv[2];
 const EXPECTED = ['/applications-mobiles/','/applications-web-metier/','/automatisation-ia/',
- '/services/cadrage-prototypage/','/services/developpement-application-mobile/','/services/refonte-application-mobile/','/services/maintenance-evolution/',
- '/services/site-vitrine/','/services/referencement-seo/','/services/e-commerce/',
- '/services/geo-referencement-ia/','/services/agent-ia/','/services/conseil-transformation/'];
+ '/services/cadrage-prototypage/','/services/developpement-application-mobile/','/services/refonte-application-mobile/','/services/maintenance-evolution/','/services/audit-conseil-technique/',
+ '/services/creation-sites-internet/','/services/applications-web-metier/','/services/api-integrations/',
+ '/services/automatisation-processus/','/services/agent-ia/','/services/conseil-transformation/'];
 (async () => {
   const b = await chromium.launch();
   const sm = await (await fetch(B + '/sitemap.xml')).text();
@@ -39,17 +39,17 @@ const EXPECTED = ['/applications-mobiles/','/applications-web-metier/','/automat
       const top = await p.evaluate((mode) => [...document.querySelectorAll(mode === 'ordinateur'
         ? '.nav-desktop .nav-list > li > .nav-link' : '.nav-mobile > .mobile-service-hub > .mobile-trigger, .nav-mobile > .mobile-link')].map(e => e.textContent.trim()), mode);
       const subs = {};
-      for (const [name, key, want] of [['Média', 'media', ['/actus/', '/videos/']], ['Ressources', 'resource', ['/ressources/', '/ressources/generateur-cahier-des-charges/', '/ressources/glossaire/']], ['À propos', 'about', ['/a-propos/', '/notre-methode/']]]) {
+      for (const [name, key, want] of [['Média', 'media', ['/actus/', '/videos/']], ['Ressources', 'resource', ['/ressources/', '/ressources/generateur-cahier-des-charges/', '/ressources/glossaire/']], ['À propos', 'about', ['/a-propos/', '/a-propos/#histoire', '/notre-methode/', '/a-propos/#engagements']]]) {
         const trigger = mode === 'ordinateur' ? `[data-${key}-hub-trigger]` : `[data-mobile-${key}-hub-trigger]`;
         const box = mode === 'ordinateur' ? ({ media: '#media-menu', resource: '#resources-menu', about: '#about-menu' }[key]) : ({ media: '#mobile-media-menu', resource: '#mobile-resources-menu', about: '#mobile-about-menu' }[key]);
         await p.click(trigger); await p.waitForTimeout(200);
-        const got = await p.evaluate((box) => [...document.querySelectorAll(box + ' a')].filter(a => { const s = a.getBoundingClientRect(); return s.width > 0 && s.height > 0 && getComputedStyle(a).visibility !== 'hidden'; }).map(a => new URL(a.href).pathname), box);
+        const got = await p.evaluate((box) => [...document.querySelectorAll(box + ' a')].filter(a => { const s = a.getBoundingClientRect(); return s.width > 0 && s.height > 0 && getComputedStyle(a).visibility !== 'hidden'; }).map(a => { const x = new URL(a.href); return x.pathname + x.hash; }), box);
         subs[name] = want.every(h => got.includes(h)) && got.length === want.length;
       }
       const headerOk = top.join(' · ') === 'Solutions · Réalisations · Média · Ressources · À propos' && subs['Média'] && subs['Ressources'] && subs['À propos'];
       const missing = EXPECTED.filter(h => !r.hrefs.includes(h));
       const badCurrent = EXPECTED.includes(u) ? !(r.current.length === 1 && r.current[0] === u) : r.current.length !== 0;
-      const ok = !missing.length && r.hrefs.length === 13 && !badCurrent && r.labels.length === 4 && headerOk;
+      const ok = !missing.length && r.hrefs.length === 14 && !badCurrent && r.labels.length === 3 && headerOk;
       if (!ok) ko++;
       console.log(`${ok ? 'OK' : 'KO'} ${mode.padEnd(10)} ${u.padEnd(46)} liens visibles=${r.hrefs.length} colonnes=${r.labels.length} page en cours=${r.current.join(',') || '—'} en-tête=${headerOk ? 'OK' : top.join('·') + ' ' + JSON.stringify(subs)}${missing.length ? ' MANQUE ' + missing.join(',') : ''}`);
     }
