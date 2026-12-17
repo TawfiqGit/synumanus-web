@@ -15,7 +15,7 @@ Ce projet implémente l’architecture URL finale validée, avec des pages gén�
 │   ├── industrie/
 │   ├── finance-assurance/
 │   └── sante/
-├── conseil-ia-generative/
+├── services/conseil-transformation/
 ├── a-propos/
 │   └── agence/
 ├── ressources/
@@ -97,6 +97,9 @@ Dans ce mode :
 - `POST /api/project.php` fonctionne sans transport mail ;
 - `GET` est également accepté sur ces deux endpoints uniquement pour les tests locaux ;
 - les données reçues sont écrites dans `var/local-requests.log`, hors du dossier public.
+- **le vrai calendrier systeme.io est désactivé** (condition de recette C1) : `local_router.php` sert `/config.js` avec `systemeIoCalendarUrl` vide, et l'étape « Choisir un créneau » affiche le calendrier simulé (« Simuler la réservation »). Le fichier publié `dist/config.js` n'est pas modifié. Si le remplacement échoue, `config.js` n'est pas servi (erreur 500) plutôt que d'exposer le vrai calendrier. Vérification : `curl -sI http://127.0.0.1:8081/config.js` renvoie l'en-tête `X-Synumanus-Test-Config: calendrier-simule`.
+
+Pour une recette, utilisez une base isolée afin de ne pas toucher `var/` : `SYNUMANUS_PROJECT_DB=/tmp/synumanus-recette.sqlite SYNUMANUS_LOCAL_LOG=/tmp/synumanus-recette.log python3 local_server.py`.
 
 Les endpoints acceptent localement :
 - JSON (`application/json`) ;
@@ -339,3 +342,7 @@ Conserver aussi les paramètres newsletter et mail existants. La variable DSN s�
 Dans **Sites web → Tableau de bord → Tâches cron**, choisir **PHP**, indiquer le chemin absolu de `scripts/project-reminders.php`, puis régler minute, heure, jour, mois et jour de semaine sur `*` (toutes les minutes). Cette commande ne doit pas utiliser une URL publique. Le script détecte automatiquement le dossier `public_html` voisin. Vérifier le résultat dans la liste des tâches cron ; `errors:0` indique une exécution sans erreur. [Configuration officielle des tâches cron Hostinger](https://www.hostinger.com/support/1583465-how-to-set-up-a-cron-job-at-hostinger/).
 
 La configuration distante des tags/champs a été vérifiée et les champs manquants créés pendant le développement. La connexion MySQL et la tâche cron doivent être validées sur l’hébergement avec ses propres identifiants ; les tests locaux utilisent SQLite et ne prouvent pas que l’accès Hostinger est configuré.
+
+## Versionnement des CSS et JS
+
+`python3 build.py` ajoute à chaque lien CSS/JS local un paramètre `?v=` calculé à partir du contenu du fichier (`version_assets`). Les fichiers peuvent ainsi rester en cache longtemps (Hostinger, `.htaccess`) : toute modification change leur adresse et les visiteurs reçoivent la nouvelle version. Le versionnement est appliqué en dernier, y compris après `--preprod`.
