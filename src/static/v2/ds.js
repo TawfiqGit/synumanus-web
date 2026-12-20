@@ -19,14 +19,29 @@
       menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
       // Le panneau fermé ne doit pas être atteint au clavier ni lu par les lecteurs d'écran.
       if (open) mobileNav.removeAttribute('inert'); else mobileNav.setAttribute('inert', '');
-      // Le panneau démarre sous le header, quelle que soit la position du bandeau d'annonce.
-      if (open) mobileNav.style.top = `${Math.round(menuButton.closest('[data-header]').getBoundingClientRect().bottom)}px`;
+      if (open) placeMobileNav();
     };
+    // Le panneau démarre sous le header, quelle que soit la position du bandeau d'annonce,
+    // et suit le header si la page défile encore (ex. défilement doux vers une section) : le bouton « Fermer » reste visible.
+    const placeMobileNav = () => { mobileNav.style.top = `${Math.round(menuButton.closest('[data-header]').getBoundingClientRect().bottom)}px`; };
+    window.addEventListener('scroll', () => { if (mobileNav.classList.contains('open')) placeMobileNav(); }, { passive: true });
     syncLabel();
     new MutationObserver(syncLabel).observe(menuButton, { attributes: true, attributeFilter: ['aria-expanded'] });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMobileNav(true); });
     window.matchMedia('(min-width: 960px)').addEventListener('change', (event) => { if (event.matches) closeMobileNav(false); });
   }
+
+  // Lien vers une section de la page en cours (ex. À propos › Notre histoire) : aucune page ne se charge,
+  // donc on referme nous-mêmes le menu ouvert pour laisser voir la section atteinte.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.nav-menu a[href*="#"], [data-mobile-nav] a[href*="#"]');
+    if (!link || link.pathname !== location.pathname || !link.hash) return;
+    closeMobileNav(false);
+    document.querySelectorAll('.nav-hub.open').forEach((hub) => {
+      hub.classList.remove('open');
+      hub.querySelector('[aria-expanded]')?.setAttribute('aria-expanded', 'false');
+    });
+  });
 
   // Sous-menu desktop : Échap rend le focus au déclencheur (B3 §0.1).
   document.querySelectorAll('.nav-hub').forEach((hub) => {

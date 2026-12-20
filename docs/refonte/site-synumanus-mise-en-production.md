@@ -131,3 +131,12 @@ La production étant vide aujourd'hui, le retour arrière consiste à remettre `
 | Envoi : 85/85 fichiers, cache `synumanus.fr` purgé | ✅ |
 | Recette production 39/42 (3 écarts attendus : site indexable, vrai calendrier, événement réel) ; menus 264/264 ; axe 0 défaut sur 7 pages (ordinateur et mobile) | ✅ |
 | Dossier obsolète à supprimer depuis hPanel : `notre-vision/` (jamais servi : redirection) | ⏳ TawfiqDev |
+
+## 12. Publication du 20/12/2026
+
+| Étape | État |
+|---|---|
+| Contenu validé par le CEO le 17/12 : menu reconstruit (Solutions en 3 colonnes dont les titres mènent aux piliers ; Média : Actualités, Vidéos ; À propos : Qui sommes-nous ?, Notre histoire, Notre méthode, Nos engagements) ; 5 nouvelles pages (Audit & conseil technique, Création de sites internet, Applications web métier, API & intégrations, Automatisation des processus) ; pilier renommé « Solutions web & métier » | ✅ |
+| Envoi : 90/90 fichiers, cache `synumanus.fr` purgé ; les 5 nouvelles pages répondent 200, `/notre-vision/` toujours en 301 | ✅ |
+| Recette production 44/47 (3 écarts attendus : site indexable, vrai calendrier, événement réel) ; menu Solutions OK sur toutes les pages | ✅ |
+| Parcours des menus en ligne : arrêt sur mobile à « À propos › Notre histoire » depuis la page À propos (le lien vers une section de la même page laissait le menu ouvert). Correctif dans `v2/ds.js` (menu refermé après un lien vers une section de la page ; panneau mobile qui suit l'en-tête pendant le défilement) : vérifié en local (300/300 ouvertures) et en pré-production (recette 47/47, 4/4 liens vers une section) | ⏳ publication à autoriser par TawfiqDev |
