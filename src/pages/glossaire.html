@@ -1,0 +1,84 @@
+<main id="main">
+  <section class="hero hero-sub" aria-labelledby="hero-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><span>Ressources</span></li><li><span aria-current="page">Glossaire</span></li></ol></nav>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Ressources · Glossaire</p>
+          <h1 class="display display-xl" id="hero-title">Les mots du numérique, <em>expliqués simplement</em></h1>
+          <p class="lead">31 termes que vous croiserez dans un projet d’application, de site ou d’automatisation, définis en une ou deux phrases, sans jargon.</p>
+        </div>
+        <div class="hero-art">
+          <figure class="illus illus-hero">{{ILLUS:glossaire}}</figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-paper" aria-label="Définitions">
+    <div class="container legal-layout">
+      <nav class="toc" aria-label="Thèmes du glossaire"><p>Thèmes</p><a href="#projet">Projet et méthode</a><a href="#mobile-web">Applications mobiles et web</a><a href="#ia">IA et automatisation</a><a href="#visibilite">Visibilité en ligne</a><a href="#donnees">Données, sécurité et accessibilité</a></nav>
+      <div class="glossary-groups">
+        <section class="glossary-group" id="projet" aria-labelledby="projet-title">
+          <h2 class="h-card" id="projet-title">Projet et méthode</h2>
+          <dl class="glossary">
+          <div class="glossary-item"><dt>Cadrage</dt><dd>Phase qui précède le développement : on clarifie l’objectif, les utilisateurs, le périmètre de la première version et les risques. Elle évite de développer la mauvaise chose. <a class="link-arrow" href="/services/cadrage-prototypage/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>Cahier des charges</dt><dd>Document qui décrit le besoin : utilisateurs, fonctionnalités attendues, contraintes techniques, délais et budget. Il sert de base commune entre vous et l’équipe qui réalise. <a class="link-arrow" href="/ressources/generateur-cahier-des-charges/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>MVP (produit minimum viable)</dt><dd>Première version réduite à l’essentiel, mise entre les mains de vrais utilisateurs pour vérifier vite que le produit répond au besoin, avant d’investir davantage.</dd></div>
+          <div class="glossary-item"><dt>Prototype</dt><dd>Maquette cliquable ou version simplifiée qui permet de tester un parcours avec des utilisateurs avant de le développer.</dd></div>
+          <div class="glossary-item"><dt>Sprint</dt><dd>Cycle de travail court, souvent de deux semaines, à l’issue duquel une version testable est présentée. Chaque sprint permet d’ajuster les priorités.</dd></div>
+          <div class="glossary-item"><dt>UX et UI</dt><dd>L’UX (expérience utilisateur) concerne la facilité d’usage et la logique des parcours ; l’UI (interface utilisateur) concerne l’apparence : couleurs, typographie, boutons.</dd></div>
+          <div class="glossary-item"><dt>Recette</dt><dd>Phase de vérification avant la mise en ligne : on teste que l’application fait bien ce qui était prévu, et on corrige les anomalies trouvées.</dd></div>
+          <div class="glossary-item"><dt>Mise en production</dt><dd>Moment où une version est publiée pour les utilisateurs réels, sur les stores ou sur le web.</dd></div>
+          <div class="glossary-item"><dt>Maintenance corrective et évolutive</dt><dd>La maintenance corrective répare les anomalies ; la maintenance évolutive ajoute ou adapte des fonctionnalités et suit les mises à jour d’iOS, d’Android et des navigateurs. <a class="link-arrow" href="/services/maintenance-evolution/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          </dl>
+        </section>
+        <section class="glossary-group" id="mobile-web" aria-labelledby="mobile-web-title">
+          <h2 class="h-card" id="mobile-web-title">Applications mobiles et web</h2>
+          <dl class="glossary">
+          <div class="glossary-item"><dt>Application native</dt><dd>Application développée spécifiquement pour un système : Swift pour iOS, Kotlin pour Android. Elle exploite au mieux chaque plateforme.</dd></div>
+          <div class="glossary-item"><dt>Application multiplateforme</dt><dd>Application écrite une seule fois pour fonctionner sur iOS et sur Android, par exemple avec Flutter. Elle réduit le coût et le délai quand l’expérience peut être commune. <a class="link-arrow" href="/applications-mobiles/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>Application web</dt><dd>Application utilisée dans un navigateur, sans installation, sur ordinateur, tablette ou téléphone.</dd></div>
+          <div class="glossary-item"><dt>Application métier</dt><dd>Outil conçu pour les processus propres à une entreprise : planning, interventions, commandes, suivi de dossiers. Il remplace souvent des tableurs et des ressaisies. <a class="link-arrow" href="/applications-web-metier/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>Back-office</dt><dd>Interface d’administration réservée à votre équipe, pour gérer les contenus, les utilisateurs, les commandes ou les paramètres d’une application.</dd></div>
+          <div class="glossary-item"><dt>API</dt><dd>Interface qui permet à deux logiciels d’échanger des données de façon contrôlée, par exemple votre application et votre logiciel de facturation.</dd></div>
+          <div class="glossary-item"><dt>Mode hors ligne</dt><dd>Capacité d’une application à continuer de fonctionner sans réseau, puis à synchroniser les données quand la connexion revient. Utile pour les équipes sur le terrain.</dd></div>
+          <div class="glossary-item"><dt>Stores (App Store, Google Play)</dt><dd>Boutiques officielles où les applications mobiles sont publiées. Chaque publication passe par une vérification d’Apple ou de Google.</dd></div>
+          </dl>
+        </section>
+        <section class="glossary-group" id="ia" aria-labelledby="ia-title">
+          <h2 class="h-card" id="ia-title">IA et automatisation</h2>
+          <dl class="glossary">
+          <div class="glossary-item"><dt>Automatisation</dt><dd>Faire exécuter une tâche répétitive par un logiciel selon des règles définies : relances, exports, synchronisations entre outils. <a class="link-arrow" href="/automatisation-ia/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>IA générative</dt><dd>Intelligence artificielle capable de produire du texte, des images ou du code à partir d’une demande rédigée en langage courant.</dd></div>
+          <div class="glossary-item"><dt>LLM (grand modèle de langage)</dt><dd>Modèle d’IA entraîné sur de très grands volumes de texte, qui comprend et rédige du langage naturel. C’est le moteur des assistants conversationnels.</dd></div>
+          <div class="glossary-item"><dt>Prompt</dt><dd>Consigne rédigée pour une IA. Sa précision (contexte, format attendu, exemples) influence fortement la qualité de la réponse.</dd></div>
+          <div class="glossary-item"><dt>Agent IA</dt><dd>Système qui s’appuie sur un modèle d’IA pour enchaîner des actions dans un cadre défini : chercher une information, préparer un document, mettre à jour un outil. Les décisions sensibles restent validées par une personne. <a class="link-arrow" href="/services/agent-ia/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>RAG (génération augmentée par récupération)</dt><dd>Technique qui permet à une IA de répondre en s’appuyant sur vos propres documents, plutôt que sur ses seules connaissances générales.</dd></div>
+          </dl>
+        </section>
+        <section class="glossary-group" id="visibilite" aria-labelledby="visibilite-title">
+          <h2 class="h-card" id="visibilite-title">Visibilité en ligne</h2>
+          <dl class="glossary">
+          <div class="glossary-item"><dt>Site vitrine</dt><dd>Site qui présente une activité, ses services et ses coordonnées, pour être trouvé et contacté. <a class="link-arrow" href="/services/site-vitrine/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>SEO (référencement naturel)</dt><dd>Ensemble des actions qui aident un site à apparaître dans les résultats non payants des moteurs de recherche : technique, contenus utiles, liens. <a class="link-arrow" href="/services/referencement-seo/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          <div class="glossary-item"><dt>Référencement local</dt><dd>Partie du SEO qui vise les recherches liées à un lieu (« près de chez moi », une ville), notamment grâce à la fiche d’établissement Google.</dd></div>
+          <div class="glossary-item"><dt>GEO (référencement pour les IA)</dt><dd>Optimisation des contenus pour être compris et cité par les moteurs de réponse fondés sur l’IA, comme ChatGPT, Perplexity ou les aperçus IA de Google. <a class="link-arrow" href="/services/geo-referencement-ia/">En savoir plus{{ARROW_SVG}}</a></dd></div>
+          </dl>
+        </section>
+        <section class="glossary-group" id="donnees" aria-labelledby="donnees-title">
+          <h2 class="h-card" id="donnees-title">Données, sécurité et accessibilité</h2>
+          <dl class="glossary">
+          <div class="glossary-item"><dt>RGPD</dt><dd>Règlement général sur la protection des données : il encadre la collecte et l’usage des données personnelles dans l’Union européenne (information, consentement, durée de conservation, droits des personnes).</dd></div>
+          <div class="glossary-item"><dt>Hébergement des données</dt><dd>Lieu et serveurs où sont stockées les données d’une application. Un hébergement en Europe facilite le respect du RGPD.</dd></div>
+          <div class="glossary-item"><dt>Sauvegarde</dt><dd>Copie régulière des données, conservée séparément, pour pouvoir les restaurer en cas d’incident.</dd></div>
+          <div class="glossary-item"><dt>Accessibilité numérique</dt><dd>Conception qui rend un site ou une application utilisable par tous, y compris les personnes en situation de handicap. En France, le référentiel de référence est le RGAA.</dd></div>
+          </dl>
+        </section>
+        <p class="note">Un terme manque ? Posez-nous la question lors d’un <a href="/demarrer-un-projet/">premier échange de 30 minutes</a>.</p>
+      </div>
+    </div>
+  </section>
+
+{{CTA_BAND}}
+</main>
