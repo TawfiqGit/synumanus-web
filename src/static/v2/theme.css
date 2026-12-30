@@ -188,13 +188,9 @@ body.v2::after {
 
 .display-xxl { font-size: clamp(2.6rem, 1.3rem + 3.9vw, 4.6rem); line-height: .98; letter-spacing: -0.045em; font-weight: 600; max-width: 14ch; margin-bottom: var(--s-4); }
 
-.hero-flow-frame { border: 1px dashed var(--c-border-strong); padding: 12px 12px 0; background: linear-gradient(var(--c-card), var(--c-card)) padding-box; }
 
-.hero-flow-frame .hero-flow { min-height: 360px; max-height: 440px; aspect-ratio: 16 / 11; margin-bottom: 60px; }
-@media (max-width: 959px) { .hero-flow-frame .hero-flow { min-height: 0; aspect-ratio: 4 / 3; } }
 /* Pages intérieures : titre XL (un cran sous l'accueil) */
 .display-xl { font-size: clamp(2.4rem, 1.3rem + 3.2vw, 4rem); line-height: 1; letter-spacing: -0.04em; font-weight: 600; max-width: 16ch; }
-.hero-sub .hero-flow-frame .hero-flow { max-height: 400px; }
 .section-dark + .site-footer .footer-top { border-top: 1px dashed var(--c-dark-border); padding-top: var(--s-6); }
 .final-cta .lead { color: var(--c-dark-text-2); }
 .bento-2 > * { grid-column: span 3; }

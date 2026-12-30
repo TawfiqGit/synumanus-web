@@ -1,10 +1,6 @@
 /* Accueil v0.8 — hero XXL, parcours, bento, méthode au défilement, guide de choix, calculateur */
 
 /* Hero */
-.hero-home { padding-block: var(--s-7) var(--s-6); }
-.hero-grid-home { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; }
-.hero-grid-home .lead { margin-top: 0; font-size: 1.1875rem; }
-@media (max-width: 959px) { .hero-grid-home { grid-template-columns: 1fr; } }
 
 /* Bento : carte mise en avant avec un visuel en couches (profondeur légère) */
 .bento-feature { background: radial-gradient(120% 90% at 100% 0%, rgba(125, 211, 252, .16), transparent 55%), var(--c-dark-2) !important; }
@@ -53,15 +49,6 @@
 .calc-note { min-height: 1.4em; font-size: var(--fs-control); font-weight: 600; color: var(--c-accent-text); }
 .calc-note:empty { min-height: 0; }
 
-/* Accueil : illustration seule, sans cadre ni bouton (décision TawfiqDev du 25/11).
-   Les bords sont fondus dans le fond papier ; l'animation s'arrête seule après 5 s. */
-.hero-art { position: relative; align-self: stretch; display: grid; align-items: center; }
-.hero-flow-free { margin-bottom: 0; min-height: 420px; max-height: 560px; aspect-ratio: 1 / 1; }
-.hero-flow-free .hero-flow-canvas {
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-}
-@media (max-width: 959px) { .hero-flow-free { min-height: 0; max-height: 300px; aspect-ratio: 16 / 10; margin-block: -8px; } }
 
 /* Ce qui nous distingue (4 piliers) — 1 colonne en mobile, 2 × 2 dès 640 px,
    4 piliers sur une ligne dès 1 100 px (révision Lili validée le 02/12/2026). */
@@ -102,3 +89,128 @@
 /* Défilement des chiffres (08/12/2026) : largeur stable pendant l'animation, couleur du chiffre conservée. */
 .guarantees-stats strong { font-variant-numeric: tabular-nums; }
 .guarantees-stats strong span { color: inherit; }
+
+/* ==========================================================================
+   Accueil inspiré du modèle fourni par TawfiqDev (30/12/2026) — design Synumanus conservé.
+   1. Haut de page : images en fondu sur toute la largeur, textes inchangés par-dessus.
+   ========================================================================== */
+.hero-photo { padding: 0 0 var(--s-6); overflow: visible; background: var(--c-bg); }
+.hero-photo::before, .hero-photo::after { content: none; }
+.hero-stage { position: relative; isolation: isolate; overflow: hidden; background: #061630; }
+.hero-slides { position: absolute; inset: 0; z-index: -1; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease); }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Voile sombre : le texte blanc reste lisible quelle que soit la photo (≥ 4,5:1 sur la zone de texte). */
+.hero-slides::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 12, 28, .9) 0%, rgba(4, 12, 28, .74) 42%, rgba(4, 12, 28, .28) 78%, rgba(4, 12, 28, .2) 100%),
+    linear-gradient(0deg, rgba(4, 12, 28, .55) 0%, transparent 40%);
+}
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.motion-ok .hero-slide.is-active img { animation: heroZoom 9s linear both; }
+.hero-photo-inner { position: relative; padding-block: var(--s-8) calc(var(--s-9) + 40px); }
+.hero-photo .hero-copy { max-width: 760px; }
+.hero-photo .eyebrow, .hero-photo .proof-row li { color: rgba(255, 255, 255, .86); }
+.hero-photo .display { color: #fff; }
+.hero-photo .display em { color: var(--c-dark-accent); }
+.hero-photo .lead { color: rgba(255, 255, 255, .86); max-width: 640px; font-size: 1.1875rem; }
+.hero-photo .btn-primary { background: var(--c-dark-accent); color: #111113; }
+.hero-photo .btn-primary:hover { background: #a5e3fd; }
+.hero-photo .btn-ghost { background: rgba(255, 255, 255, .06); color: #fff; border-color: rgba(255, 255, 255, .45); box-shadow: none; }
+.hero-photo .btn-ghost:hover { background: rgba(255, 255, 255, .14); border-color: #fff; }
+.hero-photo :where(a, button):focus-visible { outline-color: var(--c-dark-accent); }
+.hero-slides-toggle {
+  position: absolute; right: var(--gutter, 20px); top: var(--s-4); display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%; background: rgba(4, 12, 28, .45); color: #fff; cursor: pointer;
+}
+.hero-slides-toggle[hidden] { display: none; }
+.hero-slides-toggle:hover { background: rgba(4, 12, 28, .7); border-color: #fff; }
+.hero-slides-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero-slides-toggle .i-play { display: none; fill: currentColor; }
+.hero-slides-toggle[aria-pressed="true"] .i-play { display: block; }
+.hero-slides-toggle[aria-pressed="true"] .i-pause { display: none; }
+
+/* 2. « Tickets » : les 3 parcours chevauchent le bas de l'image. */
+.tickets { position: relative; z-index: 2; margin-top: calc(-1 * (var(--s-9) - 8px)); gap: var(--s-4); }
+.ticket {
+  grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; align-items: start; gap: 16px 12px;
+  min-height: 0; padding: 28px 26px 22px; background: #fff; border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-sheet);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.ticket:hover { background: #fff; transform: translateY(-6px); box-shadow: 0 2.8px 2.2px rgba(0, 0, 0, .02), 0 12px 18px rgba(0, 0, 0, .04), 0 32px 60px -16px rgba(0, 56, 128, .28); }
+.ticket:focus-visible { outline: 2px solid var(--c-accent-text); outline-offset: 3px; }
+.ticket-icon { grid-row: 1; grid-column: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; }
+.ticket-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ticket-icon-sky { background: #e0f2fe; color: var(--c-accent-text); }
+.ticket-icon-navy { background: var(--c-accent-text); color: var(--c-accent); }
+.ticket-icon-slate { background: #f1f5f9; color: var(--c-accent-strong); }
+.ticket .path-index { grid-row: 1; grid-column: 2; justify-self: end; }
+.ticket .path-text { grid-row: 2; grid-column: 1 / -1; }
+.ticket .path-text strong { font-size: 1.1875rem; }
+.ticket .path-text small { margin-top: 6px; }
+.ticket-cta { grid-row: 3; grid-column: 1 / -1; display: inline-flex; color: var(--c-accent-text); }
+.ticket:hover .icon-arrow { transform: translateX(6px); }
+@media (max-width: 959px) {
+  .hero-photo-inner { padding-block: var(--s-6) calc(var(--s-8) + 64px); }
+  .tickets { margin-top: calc(-1 * var(--s-8)); }
+}
+
+/* 3. La méthode : parcours horizontal, icônes en cercle reliées par une ligne qui se trace. */
+.section-head-center { display: grid; justify-items: center; text-align: center; max-width: 760px; margin-inline: auto; }
+.section-head-center .lead { margin-inline: auto; }
+.journey { position: relative; list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+.journey::before, .journey::after { content: ""; position: absolute; top: 44px; left: 12.5%; right: 12.5%; height: 2px; }
+.journey::before { background: var(--c-dark-border); }
+.journey::after { background: var(--gradient-signal); transform-origin: left center; }
+.motion-ok .journey::after { transform: scaleX(0); transition: transform 1.8s var(--ease) .2s; }
+.motion-ok .journey.is-in::after { transform: scaleX(1); }
+.journey-step { position: relative; display: grid; justify-items: center; align-content: start; gap: 12px; text-align: center; }
+.journey-step h3 { margin: 8px 0 0; }
+.journey-step p { margin: 0; max-width: 30ch; }
+.journey-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 8px var(--c-dark), 0 14px 30px -12px rgba(0, 0, 0, .6); }
+.journey-icon svg { display: block; width: 32px; height: 32px; fill: none; stroke: var(--c-accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.journey-num {
+  position: absolute; top: -4px; right: -8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--c-dark-accent); color: #111113; font-family: var(--font-mono); font-size: 13px; font-weight: 600; box-shadow: 0 0 0 3px var(--c-dark);
+}
+@keyframes dotPop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+.motion-ok .journey:not(.is-in) .journey-dot { opacity: 0; }
+.motion-ok .journey.is-in .journey-dot { animation: dotPop .6s var(--ease) both; }
+.motion-ok .journey.is-in .journey-step:nth-child(2) .journey-dot { animation-delay: .45s; }
+.motion-ok .journey.is-in .journey-step:nth-child(3) .journey-dot { animation-delay: .9s; }
+.motion-ok .journey.is-in .journey-step:nth-child(4) .journey-dot { animation-delay: 1.35s; }
+.journey-foot { display: grid; justify-items: center; gap: 8px; margin-top: var(--s-6); text-align: center; }
+.journey-foot p { margin: 0; }
+@media (max-width: 959px) {
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+  .journey::before, .journey::after { display: none; }
+}
+@media (max-width: 599px) { .journey { grid-template-columns: 1fr; } }
+
+/* 4. Nos garanties : photo assombrie et anneaux de progression. */
+.section-photo { position: relative; isolation: isolate; overflow: hidden; }
+.section-photo-bg { position: absolute; inset: 0; z-index: -1; }
+.section-photo-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.section-photo-bg::after { content: ""; position: absolute; inset: 0; background: rgba(4, 12, 28, .8); }
+.guarantees-rings { gap: var(--s-4); }
+.guarantees-rings li { justify-items: center; text-align: center; padding: 0; }
+.guarantees-rings li + li { border: 0; }
+.section-photo .guarantees-stats strong { color: #fff; }
+.section-photo .guarantees-stats li > .guarantees-label { color: var(--c-dark-accent); }
+.section-photo .guarantees-stats li > span { color: var(--c-dark-text-2); max-width: 34ch; }
+.ring { width: 128px; height: 128px; margin-bottom: 8px; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 7; }
+.ring-bar { fill: none; stroke: var(--c-dark-accent); stroke-width: 7; stroke-linecap: round; }
+.ring-bar-1 { stroke: #e0f2fe; }
+.motion-ok .guarantees-rings .ring-bar { transition: stroke-dasharray 1.6s var(--ease); }
+.motion-ok .guarantees-rings:not(.is-in) .ring-bar { stroke-dasharray: 0 100; }
+.motion-ok .guarantees-rings li:nth-child(2) .ring-bar { transition-delay: .25s; }
+.motion-ok .guarantees-rings li:nth-child(3) .ring-bar { transition-delay: .5s; }
+.section-photo .guarantees-list li { border-top-color: rgba(255, 255, 255, .7); }
+.section-photo .guarantees-list p { color: var(--c-dark-text-2); }
+.motion-ok .tickets .ticket { animation: heroRise .6s var(--ease) both; animation-delay: .35s; }
+.motion-ok .tickets .ticket:nth-child(2) { animation-delay: .45s; }
+.motion-ok .tickets .ticket:nth-child(3) { animation-delay: .55s; }
+@media (prefers-reduced-motion: reduce) { .tickets .ticket, .hero-slide img { animation: none !important; } }

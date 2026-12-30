@@ -631,38 +631,8 @@ body.menu-open .whatsapp-float { display: none; }
    .hero-copy > *, .hero .display em { animation: none !important; }
 }
 
-/* ==========================================================================
-   Illustration du hero (accueil) — B4 v0.6 (demande TawfiqDev du 20/11)
-   Rubans fluides translucides sur dégradé maillé ; réagit à la souris et au doigt.
-   Animation continue → bouton pause obligatoire (WCAG 2.2.2).
-   ========================================================================== */
-.hero-flow {
-  position: relative; width: 100%; aspect-ratio: 1 / 1; min-height: 460px; max-height: 580px; margin-bottom: 56px;
-  touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; isolation: isolate;
-  /* Sans JavaScript : dégradé maillé statique */
-  background:
-    radial-gradient(55% 50% at 72% 28%, rgba(125, 211, 252, .45), transparent 70%),
-    radial-gradient(50% 45% at 28% 78%, rgba(56, 189, 248, .18), transparent 70%),
-    radial-gradient(35% 35% at 55% 50%, rgba(186, 230, 253, .35), transparent 70%);
-}
-.hero-flow.is-ready { background: none; }
-.hero-flow-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
-.flow-foot { position: absolute; z-index: 2; left: 0; right: 0; bottom: -56px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.flow-hint { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--c-text-2); margin: 0; }
-.hero-flow:not(.is-ready) .flow-hint { display: none; }
-.flow-foot .replay { margin-top: 0; }
-.flow-toggle .icon-play { display: none; }
-.flow-toggle.is-paused .icon-play { display: block; }
-.flow-toggle.is-paused .icon-pause { display: none; }
-.hint-touch { display: none; }
-@media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
-@media (max-width: 959px) { .hero-flow { min-height: 0; max-height: none; } }
-@media (prefers-reduced-motion: reduce) { .flow-hint { visibility: hidden; } }
 
 .office-facts { list-style: none; }
-.hero-sub .hero-flow { max-height: 520px; }
 
 /* Notre méthode (06/12/2026) : tableau des rôles, défilable sur petit écran. */
 .method-table-wrap { overflow-x: auto; border: 1px solid var(--c-border); border-radius: var(--r-card); background: var(--c-card); }
@@ -722,3 +692,18 @@ body.menu-open .whatsapp-float { display: none; }
 .bento.bento-top .card { justify-content: flex-start; }
 /* Logos des technologies (sections « Technologies » des pages solutions) : pastilles d'icône existantes. */
 .tech-logos { display: flex; gap: 8px; }
+
+/* ==========================================================================
+   Animations au défilement (tout le site, 30/12/2026) — activées par ds.js, jamais si l'utilisateur réduit les animations.
+   ========================================================================== */
+.motion-ok .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.motion-ok .rv.is-in { opacity: 1; transform: none; }
+.motion-ok .rv-1 { transition-delay: .09s; }
+.motion-ok .rv-2 { transition-delay: .18s; }
+.motion-ok .rv-3 { transition-delay: .27s; }
+.motion-ok .rv-4 { transition-delay: .36s; }
+.motion-ok .rv-5 { transition-delay: .45s; }
+/* Cartes cliquables : légère élévation au survol. */
+.motion-ok .card-link { transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease); }
+.motion-ok .card-link:hover { transform: translateY(-4px); box-shadow: var(--shadow-sheet); }
+@media print { .motion-ok .rv { opacity: 1; transform: none; } }

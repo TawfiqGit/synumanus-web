@@ -148,3 +148,29 @@
     observer.observe(stats);
   }
 })();
+
+/* ---------- Haut de page : images en fondu (6 s chacune), bouton pause obligatoire (WCAG 2.2.2) ----------
+   Sans JavaScript ou si le visiteur réduit les animations : la première image reste fixe. */
+(() => {
+  const box = document.querySelector('[data-hero-slides]');
+  const toggle = document.querySelector('[data-hero-slides-toggle]');
+  if (!box || !toggle) return;
+  const slides = [...box.querySelectorAll('.hero-slide')];
+  if (slides.length < 2 || !document.documentElement.classList.contains('motion-ok')) return;
+  let index = 0, timer = null;
+  const show = (next) => {
+    slides[index].classList.remove('is-active');
+    index = next % slides.length;
+    slides[index].classList.add('is-active');
+  };
+  const play = () => { timer = window.setInterval(() => show(index + 1), 6000); toggle.setAttribute('aria-pressed', 'false'); toggle.querySelector('.sr-only').textContent = 'Mettre en pause le défilement des images'; };
+  const pause = () => { window.clearInterval(timer); timer = null; toggle.setAttribute('aria-pressed', 'true'); toggle.querySelector('.sr-only').textContent = 'Reprendre le défilement des images'; };
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => (timer ? pause() : play()));
+  // Onglet masqué : on arrête le minuteur, on reprend au retour (sauf pause choisie par le visiteur).
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && timer) { window.clearInterval(timer); timer = 'hidden'; }
+    else if (!document.hidden && timer === 'hidden') play();
+  });
+  play();
+})();

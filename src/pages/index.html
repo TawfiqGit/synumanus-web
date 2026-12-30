@@ -1,32 +1,31 @@
 <main id="main">
   <!-- 1. Hero : accroche XXL, bénéfice, action + 3 parcours personnalisés -->
-  <section class="hero hero-home" aria-labelledby="hero-title">
-    <div class="container">
-      <div class="hero-grid hero-grid-home">
-        <div class="hero-copy">
-          <p class="eyebrow">Applications mobiles et métier · Neuilly-sur-Seine</p>
-          <h1 class="display display-xxl" id="hero-title">Votre application métier, <em>testable toutes les deux semaines</em></h1>
-          <p class="lead">Planning, interventions, commandes, relances : nous créons l’application mobile ou métier qui fait gagner du temps à votre équipe. L’IA accélère la production ; un développeur mobile senior conçoit, vérifie et décide.</p>
-          <div class="actions">
-            <a class="btn btn-primary btn-lg" href="/demarrer-un-projet/">Échanger sur mon projet{{ARROW_SVG}}</a>
-            <a class="btn btn-ghost btn-lg" href="#realisations">Voir nos réalisations</a>
-          </div>
-          <ul class="proof-row" aria-label="Nos repères">
-            <li>10 ans d’expérience mobile</li>
-            <li>iOS, Android et web</li>
-            <li>Pensée pour l’accessibilité</li>
-          </ul>
+  <section class="hero hero-home hero-photo" aria-labelledby="hero-title">
+    <div class="hero-stage">
+    <div class="hero-slides" data-hero-slides aria-hidden="true"><picture class="hero-slide is-active"><source srcset="/assets/accueil/hero-1.webp" type="image/webp"><img src="/assets/accueil/hero-1.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"></picture><picture class="hero-slide"><source srcset="/assets/accueil/hero-2.webp" type="image/webp"><img src="/assets/accueil/hero-2.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture><picture class="hero-slide"><source srcset="/assets/accueil/hero-3.webp" type="image/webp"><img src="/assets/accueil/hero-3.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture></div>
+    <div class="container hero-photo-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Applications mobiles et métier · Neuilly-sur-Seine</p>
+        <h1 class="display display-xxl" id="hero-title">Votre application métier, <em>testable toutes les deux semaines</em></h1>
+        <p class="lead">Planning, interventions, commandes, relances : nous créons l’application mobile ou métier qui fait gagner du temps à votre équipe. L’IA accélère la production ; un développeur mobile senior conçoit, vérifie et décide.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="/demarrer-un-projet/">Échanger sur mon projet{{ARROW_SVG}}</a>
+          <a class="btn btn-ghost btn-lg" href="#realisations">Voir nos réalisations</a>
         </div>
-        <div class="hero-art">
-          <div class="hero-flow hero-flow-free" data-hero-flow data-flow-autostop="5000">
-            <canvas class="hero-flow-canvas" aria-hidden="true"></canvas>
-          </div>
-        </div>
+        <ul class="proof-row" aria-label="Nos repères">
+          <li>10 ans d’expérience mobile</li>
+          <li>iOS, Android et web</li>
+          <li>Pensée pour l’accessibilité</li>
+        </ul>
       </div>
-      <nav class="paths" aria-label="Choisissez votre parcours">
-        <a class="path" href="/applications-mobiles/"><span class="path-index">01</span><span class="path-text"><strong>Je veux créer une application</strong><small>Mobile ou web, pour vos équipes ou vos clients</small></span>{{ARROW_SVG}}</a>
-        <a class="path" href="/automatisation-ia/"><span class="path-index">02</span><span class="path-text"><strong>Je veux automatiser mon activité</strong><small>Relances, devis, comptes rendus, tri des demandes</small></span>{{ARROW_SVG}}</a>
-        <a class="path" href="/services/refonte-application-mobile/"><span class="path-index">03</span><span class="path-text"><strong>Je veux moderniser mon logiciel</strong><small>Reprendre, refondre ou maintenir l’existant</small></span>{{ARROW_SVG}}</a>
+      <button class="hero-slides-toggle" type="button" data-hero-slides-toggle aria-pressed="false" hidden><span class="sr-only">Mettre en pause le défilement des images</span><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10"/><path class="i-play" d="M7 5l8 5-8 5Z"/></svg></button>
+    </div>
+    </div>
+    <div class="container">
+      <nav class="paths tickets" aria-label="Choisissez votre parcours">
+        <a class="path ticket" href="/applications-mobiles/"><span class="ticket-icon ticket-icon-sky"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="path-index">01</span><span class="path-text"><strong>Je veux créer une application</strong><small>Mobile ou web, pour vos équipes ou vos clients</small></span><span class="ticket-cta">{{ARROW_SVG}}</span></a>
+        <a class="path ticket" href="/automatisation-ia/"><span class="ticket-icon ticket-icon-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z"/></svg></span><span class="path-index">02</span><span class="path-text"><strong>Je veux automatiser mon activité</strong><small>Relances, devis, comptes rendus, tri des demandes</small></span><span class="ticket-cta">{{ARROW_SVG}}</span></a>
+        <a class="path ticket" href="/services/refonte-application-mobile/"><span class="ticket-icon ticket-icon-slate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg></span><span class="path-index">03</span><span class="path-text"><strong>Je veux moderniser mon logiciel</strong><small>Reprendre, refondre ou maintenir l’existant</small></span><span class="ticket-cta">{{ARROW_SVG}}</span></a>
       </nav>
     </div>
   </section>
@@ -111,21 +110,19 @@
 
   <!-- 4. Méthode : récit au défilement (anthracite) -->
   <section class="section section-dark" id="methode" aria-labelledby="methode-title">
-    <div class="container scrolly" data-scrolly>
-      <div class="scrolly-aside">
+    <div class="container">
+      <div class="section-head section-head-center">
         <p class="eyebrow">La méthode</p>
         <h2 class="h-section" id="methode-title">Quatre étapes, <em>aucune zone grise</em></h2>
         <p class="lead">Chaque étape réduit l’incertitude avant la suivante. Vous voyez l’application avancer toutes les deux semaines.</p>
-        <div class="scrolly-progress" aria-hidden="true"><span data-scrolly-bar></span></div>
-        <p class="note">Durée type d’une première version : 2 à 4 mois selon le périmètre (estimation confirmée après cadrage).</p>
-        <p class="mt-3"><a class="link-arrow" href="/notre-methode/">Comment l’IA travaille chez nous{{ARROW_SVG}}</a></p>
       </div>
-      <ol class="scrolly-steps">
-        <li class="scrolly-step" data-step-index="1"><span class="scrolly-num">01</span><h3 class="h-feature">Échange gratuit</h3><p>30 minutes pour comprendre votre activité, votre problème et ce que vous attendez.</p><span class="tag">30 min · offert</span></li>
-        <li class="scrolly-step" data-step-index="2"><span class="scrolly-num">02</span><h3 class="h-feature">Cadrage</h3><p>Priorités, parcours, maquettes et périmètre de la première version. Le devis arrive après, pas avant.</p><span class="tag">1 à 3 semaines</span></li>
-        <li class="scrolly-step" data-step-index="3"><span class="scrolly-num">03</span><h3 class="h-feature">Développement par étapes</h3><p>Une version testable toutes les deux semaines. Vous validez, on ajuste.</p><span class="tag">Sprints de 2 semaines</span></li>
-        <li class="scrolly-step" data-step-index="4"><span class="scrolly-num">04</span><h3 class="h-feature">Mise en ligne et suivi</h3><p>Publication sur les stores ou en ligne, puis maintenance et évolutions selon vos besoins.</p><span class="tag">Accompagnement</span></li>
+      <ol class="journey" data-journey>
+        <li class="journey-step"><span class="journey-dot"><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="journey-num" aria-hidden="true">1</span></span><span class="sr-only">Étape 1 : </span><h3 class="h-feature">Échange gratuit</h3><p>30 minutes pour comprendre votre activité, votre problème et ce que vous attendez.</p><span class="tag">30 min · offert</span></li><li class="journey-step"><span class="journey-dot"><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="journey-num" aria-hidden="true">2</span></span><span class="sr-only">Étape 2 : </span><h3 class="h-feature">Cadrage</h3><p>Priorités, parcours, maquettes et périmètre de la première version. Le devis arrive après, pas avant.</p><span class="tag">1 à 3 semaines</span></li><li class="journey-step"><span class="journey-dot"><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 5l-3 14"/></svg></span><span class="journey-num" aria-hidden="true">3</span></span><span class="sr-only">Étape 3 : </span><h3 class="h-feature">Développement par étapes</h3><p>Une version testable toutes les deux semaines. Vous validez, on ajuste.</p><span class="tag">Sprints de 2 semaines</span></li><li class="journey-step"><span class="journey-dot"><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 2 4.5 5 4.5 8.5l-2 4h-5l-2-4c0-3.5 1.5-6.5 4.5-8.5Z"/><circle cx="12" cy="10" r="1.8"/><path d="M9.5 16.5 8 20.5M14.5 16.5l1.5 4"/></svg></span><span class="journey-num" aria-hidden="true">4</span></span><span class="sr-only">Étape 4 : </span><h3 class="h-feature">Mise en ligne et suivi</h3><p>Publication sur les stores ou en ligne, puis maintenance et évolutions selon vos besoins.</p><span class="tag">Accompagnement</span></li>
       </ol>
+      <div class="journey-foot">
+        <p class="note">Durée type d’une première version : 2 à 4 mois selon le périmètre (estimation confirmée après cadrage).</p>
+        <p><a class="link-arrow" href="/notre-methode/">Comment l’IA travaille chez nous{{ARROW_SVG}}</a></p>
+      </div>
     </div>
   </section>
 
@@ -198,7 +195,8 @@
   <!-- 6. Engagements et repères chiffrés (preuves sociales clients : lot 2) -->
   <!-- 6. Nos garanties (Nami, 02/12/2026 ; mise en page Lili) : 3 chiffres en bande, puis 3 garanties en colonnes.
        Sources des chiffres (non affichées, décision CEO du 02/12) : McKinsey, The State of AI, 2026 ; Federal Reserve Bank of St. Louis, 02/2025 ; objectif Synumanus. -->
-  <section class="section band-paper" aria-labelledby="engagements-title">
+  <section class="section section-dark section-photo" aria-labelledby="engagements-title">
+    <picture class="section-photo-bg" aria-hidden="true"><source srcset="/assets/accueil/garanties.webp" type="image/webp"><img src="/assets/accueil/garanties.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
     <div class="container">
       <div class="section-head section-head-split">
         <div>
@@ -208,10 +206,10 @@
         <p class="lead">Pas de jargon, pas de dépendance : des règles simples, écrites dès le départ.</p>
       </div>
       <div class="guarantees-wrap">
-        <ul class="card guarantees-stats" aria-label="Chiffres clés">
-          <li><span class="guarantees-label">Productivité et marge</span><strong>80 % / 37 %</strong><span>des entreprises constatent un gain de productivité grâce à l’IA ; seules 37 % en voient l’effet sur leur résultat.</span></li>
-          <li><span class="guarantees-label">Temps économisé</span><strong>2,2 h</strong><span>gagnées par semaine, en moyenne, par les utilisateurs de l’IA générative (5,4 % du temps de travail).</span></li>
-          <li><span class="guarantees-label">Notre organisation</span><strong>80 %</strong><span>du temps de notre équipe consacré à la stratégie et à la créativité : c’est notre objectif, car l’IA facilite l’exécution.</span></li>
+        <ul class="guarantees-stats guarantees-rings" aria-label="Chiffres clés">
+          <li><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-bar ring-bar-0" cx="60" cy="60" r="52" pathLength="100" data-ring="80" stroke-dasharray="80 100"/><circle class="ring-track" cx="60" cy="60" r="39"/><circle class="ring-bar ring-bar-1" cx="60" cy="60" r="39" pathLength="100" data-ring="37" stroke-dasharray="37 100"/></svg><span class="guarantees-label">Productivité et marge</span><strong>80 % / 37 %</strong><span>des entreprises constatent un gain de productivité grâce à l’IA ; seules 37 % en voient l’effet sur leur résultat.</span></li>
+          <li><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-bar ring-bar-0" cx="60" cy="60" r="52" pathLength="100" data-ring="5.4" stroke-dasharray="5.4 100"/></svg><span class="guarantees-label">Temps économisé</span><strong>2,2 h</strong><span>gagnées par semaine, en moyenne, par les utilisateurs de l’IA générative (5,4 % du temps de travail).</span></li>
+          <li><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-bar ring-bar-0" cx="60" cy="60" r="52" pathLength="100" data-ring="80" stroke-dasharray="80 100"/></svg><span class="guarantees-label">Notre organisation</span><strong>80 %</strong><span>du temps de notre équipe consacré à la stratégie et à la créativité : c’est notre objectif, car l’IA facilite l’exécution.</span></li>
         </ul>
         <ul class="guarantees-list">
           <li><h3 class="h-card">Votre code vous appartient</h3><p>Code, comptes des stores et données restent à votre nom.</p></li>

@@ -103,3 +103,35 @@
     }
   });
 })();
+
+
+/** Animations au défilement (tout le site) : apparition douce des blocs, parcours de la méthode, anneaux.
+ *  Seulement si le visiteur n'a pas demandé de réduire les animations (html.motion-ok) ; sinon tout reste affiché. */
+(() => {
+  if (!document.documentElement.classList.contains('motion-ok') || !('IntersectionObserver' in window)) return;
+  // 1. Blocs qui apparaissent : têtes de section, cartes, étapes, questions, listes de garanties.
+  const SELECTOR = 'main .section :is(.section-head, .bento > *, .card:not(.bento > *), .journey-step, .faq-item, .guarantees-list > li, .guarantees-rings > li, .steps > li, .check-list > li, .paths > *)';
+  const items = [...document.querySelectorAll(SELECTOR)].filter((el) => !el.closest('.hero, [data-scrolly], .rv'));
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('is-in');
+      reveal.unobserve(el);
+      // Une fois apparu, le bloc redevient normal (le survol des cartes peut de nouveau le soulever).
+      window.setTimeout(() => el.classList.remove('rv', 'is-in'), 900 + (Number(el.dataset.rvI) || 0) * 90);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach((el) => {
+    const siblings = [...el.parentElement.children].filter((c) => items.includes(c));
+    const i = Math.min(siblings.indexOf(el), 5);
+    el.dataset.rvI = String(i);
+    el.classList.add('rv', `rv-${i}`);
+    reveal.observe(el);
+  });
+  // 2. Parcours de la méthode et anneaux des garanties : l'animation démarre quand la zone est visible.
+  const once = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); once.unobserve(entry.target); } });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('[data-journey], .guarantees-rings').forEach((el) => once.observe(el));
+})();
