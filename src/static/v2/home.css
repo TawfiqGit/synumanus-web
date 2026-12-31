@@ -217,3 +217,21 @@
 @media (prefers-reduced-motion: reduce) { .tickets .ticket, .hero-slide img { animation: none !important; } }
 /* Mobile : le texte couvre toute l'image, voile uniforme plus dense pour garder le contraste. */
 @media (max-width: 959px) { .hero-slides::after { background: linear-gradient(180deg, rgba(4, 12, 28, .8), rgba(4, 12, 28, .86)); } }
+
+/* Barre de menu posée sur la photo (accueil, demande TawfiqDev du 31/12) :
+   transparente tant que la page n'a pas défilé, puis elle reprend son fond habituel. */
+.page-home { --home-header-h: 73px; }
+.page-home .site-header { transition: background-color .25s var(--ease), border-color .25s var(--ease); }
+.page-home:not(.menu-open) .site-header:not(.scrolled) { background: transparent; border-bottom-color: rgba(255, 255, 255, .22); }
+.page-home:not(.menu-open) .site-header:not(.scrolled) :is(.brand, .nav-desktop > .nav-list > li > .nav-link) { color: #fff; }
+.page-home:not(.menu-open) .site-header:not(.scrolled) .nav-desktop > .nav-list > li > .nav-link:hover,
+.page-home:not(.menu-open) .site-header:not(.scrolled) .nav-hub.open > .nav-link { color: #fff; background: rgba(255, 255, 255, .14); }
+.page-home:not(.menu-open) .site-header:not(.scrolled) .menu-toggle { border-color: rgba(255, 255, 255, .45); background: transparent; }
+.page-home:not(.menu-open) .site-header:not(.scrolled) .menu-toggle span { background: #fff; }
+.page-home:not(.menu-open) .site-header:not(.scrolled) .header-cta { background: var(--c-dark-accent); color: #111113; border-color: var(--c-dark-accent); }
+.page-home:not(.menu-open) .site-header:not(.scrolled) :where(a, button):focus-visible { outline-color: var(--c-dark-accent); }
+/* La photo remonte sous la barre de menu ; le contenu garde sa place. */
+.page-home .hero-photo { margin-top: calc(-1 * var(--home-header-h)); }
+.page-home .hero-photo-inner { padding-top: calc(var(--s-8) + var(--home-header-h)); }
+.page-home .hero-slides-toggle { top: calc(var(--s-4) + var(--home-header-h)); }
+@media (max-width: 959px) { .page-home .hero-photo-inner { padding-top: calc(var(--s-6) + var(--home-header-h)); } }
