@@ -122,16 +122,19 @@
 .hero-photo .btn-ghost { background: rgba(255, 255, 255, .06); color: #fff; border-color: rgba(255, 255, 255, .45); box-shadow: none; }
 .hero-photo .btn-ghost:hover { background: rgba(255, 255, 255, .14); border-color: #fff; }
 .hero-photo :where(a, button):focus-visible { outline-color: var(--c-dark-accent); }
+/* Bouton pause discret (exigé par WCAG 2.2.2, choix TawfiqDev du 31/12) : en bas à droite de l'image, au-dessus des tickets. */
 .hero-slides-toggle {
-  position: absolute; right: var(--gutter, 20px); top: var(--s-4); display: grid; place-items: center; width: 44px; height: 44px;
-  border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%; background: rgba(4, 12, 28, .45); color: #fff; cursor: pointer;
+  position: absolute; right: var(--gutter, 20px); bottom: var(--s-9); display: grid; place-items: center; width: 32px; height: 32px;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%; background: transparent; color: rgba(255, 255, 255, .75); cursor: pointer;
+  transition: color .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease);
 }
 .hero-slides-toggle[hidden] { display: none; }
-.hero-slides-toggle:hover { background: rgba(4, 12, 28, .7); border-color: #fff; }
-.hero-slides-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero-slides-toggle:hover, .hero-slides-toggle:focus-visible { color: #fff; border-color: rgba(255, 255, 255, .7); background: rgba(4, 12, 28, .4); }
+.hero-slides-toggle svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hero-slides-toggle .i-play { display: none; fill: currentColor; }
 .hero-slides-toggle[aria-pressed="true"] .i-play { display: block; }
 .hero-slides-toggle[aria-pressed="true"] .i-pause { display: none; }
+@media (max-width: 959px) { .hero-slides-toggle { bottom: calc(var(--s-8) + 16px); } }
 
 /* 2. « Tickets » : les 3 parcours chevauchent le bas de l'image. */
 .tickets { position: relative; z-index: 2; margin-top: calc(-1 * (var(--s-9) - 8px)); gap: var(--s-4); }
@@ -233,5 +236,14 @@
 /* La photo remonte sous la barre de menu ; le contenu garde sa place. */
 .page-home .hero-photo { margin-top: calc(-1 * var(--home-header-h)); }
 .page-home .hero-photo-inner { padding-top: calc(var(--s-8) + var(--home-header-h)); }
-.page-home .hero-slides-toggle { top: calc(var(--s-4) + var(--home-header-h)); }
 @media (max-width: 959px) { .page-home .hero-photo-inner { padding-top: calc(var(--s-6) + var(--home-header-h)); } }
+
+/* Survol des 3 tickets (choix « Accent bleu » du 31/12) : barre bleue en haut, icône remplie, flèche qui avance. */
+.ticket { overflow: hidden; }
+.ticket::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--gradient-signal); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.ticket:hover::before, .ticket:focus-visible::before { transform: scaleX(1); }
+.ticket-icon { transition: background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease); }
+.ticket:hover .ticket-icon, .ticket:focus-visible .ticket-icon { background: var(--c-accent-text); color: var(--c-accent); transform: scale(1.06); }
+.ticket .icon-arrow { transition: transform .25s var(--ease); }
+.ticket:focus-visible { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .ticket, .ticket::before, .ticket-icon, .ticket .icon-arrow { transition: none; } .ticket:hover, .ticket:focus-visible { transform: none; } }

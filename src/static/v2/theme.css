@@ -19,17 +19,17 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Papier chaud */
-  --c-bg: #f7f6f2;
-  --c-bg-alt: #efede6;
+  /* Fond clair (repris du modèle vidéo, décision TawfiqDev du 31/12) */
+  --c-bg: #f9f9f7;
+  --c-bg-alt: #f2f2ef;
   --c-bg-raised: #ebe8e0;
   --c-card: #ffffff;
   --c-border: #e3e0d7;
   --c-border-strong: #d2cec3;
-  --c-border-control: #6f6b62;   /* 5,0:1 sur #f7f6f2 ✅ */
+  --c-border-control: #6f6b62;   /* 5,0:1 sur #f9f9f7, 4,7:1 sur #f2f2ef ✅ */
   --c-text: #1c1c1e;             /* 16,1:1 ✅ */
   --c-text-strong: #111113;
-  --c-text-2: #55524b;           /* 7,1:1 ✅ */
+  --c-text-2: #55524b;           /* 7,4:1 sur #f9f9f7, 7,0:1 sur #f2f2ef ✅ */
 
   /* Anthracite (sections sombres) */
   --c-dark: #1e293b;             /* ardoise bleutée — décision TawfiqDev du 23/11 */

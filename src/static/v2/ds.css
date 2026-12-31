@@ -707,3 +707,15 @@ body.menu-open .whatsapp-float { display: none; }
 .motion-ok .card-link { transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease); }
 .motion-ok .card-link:hover { transform: translateY(-4px); box-shadow: var(--shadow-sheet); }
 @media print { .motion-ok .rv { opacity: 1; transform: none; } }
+
+/* Bouton principal (« Échanger sur mon projet ») : reflet lumineux au survol et flèche qui avance (31/12/2026). */
+.btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+.btn-primary:hover::after, .btn-primary:focus-visible::after { transform: translateX(110%); transition: transform .7s var(--ease); }
+.btn-primary .icon-arrow { transition: transform .2s var(--ease); }
+.btn-primary:hover .icon-arrow, .btn-primary:focus-visible .icon-arrow { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .btn-primary::after { display: none; } .btn-primary .icon-arrow { transition: none; } }
