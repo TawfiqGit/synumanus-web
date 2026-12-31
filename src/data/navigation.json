@@ -10,14 +10,14 @@
     {
       "key": "developpement-application-mobile",
       "number": "02",
-      "title": "Développement mobile",
+      "title": "Développement sur mesure",
       "href": "/services/developpement-application-mobile/",
       "description": "Concevoir et livrer une application iOS & Android."
     },
     {
       "key": "refonte-application-mobile",
       "number": "03",
-      "title": "Refonte",
+      "title": "Refonte & modernisation",
       "href": "/services/refonte-application-mobile/",
       "description": "Moderniser, refactoriser ou reconstruire l’existant."
     },
@@ -27,6 +27,13 @@
       "title": "Maintenance & évolution",
       "href": "/services/maintenance-evolution/",
       "description": "Corriger, maintenir à niveau et faire évoluer."
+    },
+    {
+      "key": "audit-conseil-technique",
+      "number": "05",
+      "title": "Audit & conseil technique",
+      "href": "/services/audit-conseil-technique/",
+      "description": "Un regard d’expert sur votre application existante."
     }
   ],
   "sectors": [
@@ -54,6 +61,13 @@
   ],
   "resources": [
     {
+      "key": "boite-a-outils",
+      "number": "00",
+      "title": "Boîte à outils",
+      "href": "/ressources/",
+      "description": "Nos outils gratuits pour préparer votre projet."
+    },
+    {
       "key": "generateur-cahier-des-charges",
       "number": "01",
       "title": "Générateur de cahier des charges",
@@ -61,18 +75,159 @@
       "description": "Transformer une idée en premier brief structuré."
     },
     {
-      "key": "radars-tech",
+      "key": "glossaire",
       "number": "02",
-      "title": "Radars Tech",
-      "href": "/ressources/radars-tech/",
-      "description": "Suivre les technologies que Synumanus adopte ou évalue."
+      "title": "Glossaire",
+      "href": "/ressources/glossaire/",
+      "description": "Les mots du numérique, expliqués simplement."
+    }
+  ],
+  "pillars": [
+    {
+      "key": "applications-mobiles",
+      "number": "01",
+      "title": "Applications mobiles",
+      "href": "/applications-mobiles/",
+      "description": "iOS et Android, du cadrage à la maintenance.",
+      "badge": "Expertise phare"
     },
     {
-      "key": "actus",
+      "key": "applications-web-metier",
+      "number": "02",
+      "title": "Solutions web & métier",
+      "href": "/applications-web-metier/",
+      "description": "Sites internet, applications métier et API."
+    },
+    {
+      "key": "automatisation-ia",
       "number": "03",
-      "title": "Actus & veille",
+      "title": "Automatisation & IA",
+      "href": "/automatisation-ia/",
+      "description": "Supprimer les ressaisies, assister vos équipes."
+    }
+  ],
+  "web_services": [
+    {
+      "key": "creation-sites-internet",
+      "number": "01",
+      "title": "Création de sites internet",
+      "href": "/services/creation-sites-internet/",
+      "description": "Site vitrine, référencement ou boutique en ligne."
+    },
+    {
+      "key": "applications-web-metier-service",
+      "number": "02",
+      "title": "Applications web métier",
+      "href": "/services/applications-web-metier/",
+      "description": "L’outil sur mesure qui remplace vos tableurs."
+    },
+    {
+      "key": "api-integrations",
+      "number": "03",
+      "title": "API & intégrations",
+      "href": "/services/api-integrations/",
+      "description": "Relier vos logiciels, sans ressaisie."
+    }
+  ],
+  "ai_services": [
+    {
+      "key": "automatisation-processus",
+      "number": "01",
+      "title": "Automatisation des processus",
+      "href": "/services/automatisation-processus/",
+      "description": "Relances, documents et synchronisations automatiques."
+    },
+    {
+      "key": "agent-ia",
+      "number": "02",
+      "title": "Agents & assistants IA",
+      "href": "/services/agent-ia/",
+      "description": "Un assistant connecté à vos outils, sous contrôle."
+    },
+    {
+      "key": "conseil-transformation",
+      "number": "03",
+      "title": "Conseil & intégration IA",
+      "href": "/services/conseil-transformation/",
+      "description": "Choisir et intégrer l’IA là où elle est utile."
+    }
+  ],
+  "media": [
+    {
+      "key": "actus",
+      "number": "01",
+      "title": "Actualités",
       "href": "/actus/",
-      "description": "Mobile, produit, IA générative et architecture."
+      "description": "Veille mobile, produit, IA et architecture."
+    },
+    {
+      "key": "videos",
+      "number": "02",
+      "title": "Vidéos",
+      "href": "/videos/",
+      "description": "Nos conseils et démonstrations en vidéo."
+    }
+  ],
+  "about": [
+    {
+      "key": "qui-sommes-nous",
+      "number": "01",
+      "title": "Qui sommes-nous ?",
+      "href": "/a-propos/",
+      "description": "L’agence, son fondateur et sa façon de travailler."
+    },
+    {
+      "key": "notre-histoire",
+      "number": "02",
+      "title": "Notre histoire",
+      "href": "/a-propos/#histoire",
+      "description": "De la première idée à l’entreprise d’aujourd’hui."
+    },
+    {
+      "key": "notre-methode",
+      "number": "03",
+      "title": "Notre méthode",
+      "href": "/notre-methode/",
+      "description": "Une méthode agile, exigeante sur chaque demande."
+    },
+    {
+      "key": "nos-engagements",
+      "number": "04",
+      "title": "Nos engagements",
+      "href": "/a-propos/#engagements",
+      "description": "Délais, budget, qualité : ce que nous mesurons."
+    }
+  ],
+  "web_more": [
+    {
+      "key": "site-vitrine",
+      "number": "04",
+      "title": "Site vitrine",
+      "href": "/services/site-vitrine/",
+      "description": "Un site professionnel clair, rapide et accessible."
+    },
+    {
+      "key": "seo",
+      "number": "05",
+      "title": "SEO",
+      "href": "/services/referencement-seo/",
+      "description": "Être trouvé sur Google par les bons clients."
+    },
+    {
+      "key": "e-commerce",
+      "number": "06",
+      "title": "E-commerce",
+      "href": "/services/e-commerce/",
+      "description": "Une boutique en ligne simple à gérer."
+    }
+  ],
+  "ai_more": [
+    {
+      "key": "geo",
+      "number": "04",
+      "title": "GEO",
+      "href": "/services/geo-referencement-ia/",
+      "description": "Être cité par les moteurs de réponse IA."
     }
   ]
 }

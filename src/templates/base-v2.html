@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <meta name="robots" content="{{ROBOTS}}" />
+  <meta property="og:title" content="{{OG_TITLE}}" />
+  <meta property="og:description" content="{{OG_DESCRIPTION}}" />
+  <meta property="og:type" content="{{OG_TYPE}}" />{{ARTICLE_META}}
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <title>{{TITLE}}</title>
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:image" content="https://www.synumanus.fr/assets/logo-synumanus-512.png" />
+  <script>
+    /* Animation du hero : activée avant le premier rendu, jamais si « réduire les animations ». */
+    if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
+  </script>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/v2/site.css" />
+{{EXTRA_STYLES}}
+{{STRUCTURED_DATA}}
+</head>
+<body id="top" class="v2 {{BODY_CLASS}}">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+{{HEADER}}
+{{CONTENT}}
+{{FOOTER}}
+{{WHATSAPP}}
+  <script src="/config.js"></script>
+  <script src="/v2/consent.js" defer></script>
+  <script src="/script.js" defer></script>
+  <script src="/v2/ds.js" defer></script>
+{{EXTRA_SCRIPTS}}
+</body>
+</html>

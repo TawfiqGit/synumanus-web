@@ -1,15 +1,16 @@
 /**
  * setupProjectForm(): void
  * Gère le parcours complet « Démarrer un projet » :
- * 1–4. qualification + coordonnées,
- * 5. calendrier de réservation systeme.io.
+ * 1–3. projet et besoin, budget et calendrier, coordonnées,
+ * 4. calendrier de réservation systeme.io (lot 2, 23/11/2026 : 4 étapes au lieu de 5).
  */
 const setupProjectForm = () => {
   const form = document.querySelector('[data-project-form]');
   if (!form) return;
 
-  const TOTAL_FLOW_STEPS = 5;
-  const BOOKING_STEP = 5;
+  // Étapes de saisie + étape de réservation : calculé depuis le HTML (4 aujourd'hui).
+  const TOTAL_FLOW_STEPS = form.querySelectorAll('[data-step]').length + 1;
+  const BOOKING_STEP = TOTAL_FLOW_STEPS;
   const STORAGE_KEY = 'synumanusProjectSubmitted';
   const randomToken = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, '0')).join('');
   const tabId = randomToken();
@@ -68,6 +69,7 @@ const setupProjectForm = () => {
   const bookingStage = document.querySelector('[data-booking-stage]');
   const calendarFrame = document.querySelector('[data-systemeio-calendar-frame]');
   const calendarLocalMock = document.querySelector('[data-calendar-local-mock]');
+  const calendarRedirecting = document.querySelector('[data-calendar-redirecting]');
   const localBookingConfirm = document.querySelector('[data-local-booking-confirm]');
   const progressWrap = document.querySelector('.form-progress-wrap');
   const stepLabel = document.querySelector('[data-step-label]');
@@ -110,11 +112,51 @@ const setupProjectForm = () => {
   const params = new URLSearchParams(window.location.search);
   const bookingConfirmed = params.get('booking') === 'confirmed';
 
-  /** setError(message?: string): void */
-  const setError = (message = '') => {
+  // Tunnels de campagne : liste fermée (aucune redirection vers une adresse reçue dans l'URL).
+  const CAMPAIGNS = {
+    'diagnostic-automatisation': { thanks: '/campagne/diagnostic-automatisation/merci/', projectType: 'Automatisation ou IA' },
+  };
+  const CAMPAIGN_KEY = 'synumanusCampaign';
+  const configuredThanks = String(window.SYNUMANUS_CONFIG?.systemeIoBookingConfirmationUrl || '');
+  const DEFAULT_THANKS = /^\/[a-z0-9\-\/]*$/i.test(configuredThanks) ? configuredThanks : '/rendez-vous-confirme/';
+
+  /** currentCampaign(): string — campagne de l'URL, sinon celle mémorisée pendant la visite. */
+  const currentCampaign = () => {
+    const fromUrl = params.get('campagne') || '';
+    if (CAMPAIGNS[fromUrl]) {
+      try { sessionStorage.setItem(CAMPAIGN_KEY, fromUrl); } catch (_) { /* stockage désactivé */ }
+      return fromUrl;
+    }
+    try {
+      const stored = sessionStorage.getItem(CAMPAIGN_KEY) || '';
+      return CAMPAIGNS[stored] ? stored : '';
+    } catch (_) { return ''; }
+  };
+
+  /** confirmationUrl(): string — page de remerciement après la réservation. */
+  const confirmationUrl = () => CAMPAIGNS[currentCampaign()]?.thanks || DEFAULT_THANKS;
+
+  /** sourceLabel(): string — origine transmise au serveur (campagne et paramètres UTM). */
+  const sourceLabel = () => {
+    const parts = [];
+    const campaign = currentCampaign();
+    if (campaign) parts.push(`campagne=${campaign}`);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach((key) => {
+      const value = (params.get(key) || '').replace(/[^a-z0-9 _.\-]/gi, '').slice(0, 40);
+      if (value) parts.push(`${key}=${value}`);
+    });
+    return parts.join('; ');
+  };
+
+  /**
+   * setError(message?: string, kind?: 'validation' | 'server'): void
+   * kind = 'server' pour une erreur d'envoi : le bouton WhatsApp réapparaît alors (décision du 17/11).
+   */
+  const setError = (message = '', kind = 'validation') => {
     if (!errorBox) return;
     errorBox.hidden = !message;
     errorBox.textContent = message;
+    errorBox.dataset.kind = message ? kind : '';
   };
 
   /** setProgress(stepNumber: number): void */
@@ -134,46 +176,140 @@ const setupProjectForm = () => {
   const fieldsForStep = (step) => [...step.querySelectorAll('input, textarea, select')]
     .filter((field) => field.type !== 'hidden' && field.name !== 'website');
 
+  /* ---------- Erreurs par champ (B3, B6 AC-11.2 validé le 23/11/2026) ---------- */
+  const FIELD_MESSAGES = {
+    projectType: 'Choisissez la nature de votre projet.',
+    maturity: 'Indiquez où en est votre projet.',
+    businessProblem: 'Décrivez votre besoin en quelques phrases (20 caractères minimum).',
+    budget: 'Choisissez une fourchette, même large : on affinera ensemble.',
+    lastName: 'Indiquez votre nom.',
+    firstName: 'Indiquez votre prénom.',
+    email: 'Indiquez un e-mail valide, par exemple nom@entreprise.fr',
+    phone: 'Indiquez un numéro de téléphone, par exemple 06 12 34 56 78.',
+  };
+
+  /** controlsFor(field): HTMLElement[] — un champ, ou tous les boutons radio du même groupe. */
+  const controlsFor = (field) => (field.type === 'radio'
+    ? [...form.querySelectorAll(`input[type="radio"][name="${CSS.escape(field.name)}"]`)]
+    : [field]);
+
+  /** errorElementFor(field): HTMLElement — message placé sous le champ ou sous le groupe, créé une fois. */
+  const errorElementFor = (field) => {
+    const id = `error-${field.name}`;
+    let el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('p');
+      el.id = id;
+      el.className = 'field-error';
+      el.hidden = true;
+      const anchor = field.closest('fieldset, .field-group') || field;
+      anchor.append(el);
+    }
+    return el;
+  };
+
+  /** describe(control, id, add): void — ajoute ou retire l'id du message dans aria-describedby. */
+  const describe = (control, id, add) => {
+    const ids = new Set((control.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+    if (add) ids.add(id); else ids.delete(id);
+    if (ids.size) control.setAttribute('aria-describedby', [...ids].join(' '));
+    else control.removeAttribute('aria-describedby');
+  };
+
+  /** markField(field, invalid): void — état visuel + aria-invalid + message relié au champ. */
+  const markField = (field, invalid) => {
+    const message = FIELD_MESSAGES[field.name] || 'Ce champ est obligatoire.';
+    const el = errorElementFor(field);
+    controlsFor(field).forEach((control) => {
+      control.classList.toggle('is-invalid', invalid);
+      if (invalid) control.setAttribute('aria-invalid', 'true'); else control.removeAttribute('aria-invalid');
+      describe(control, el.id, invalid);
+    });
+    el.textContent = invalid ? message : '';
+    el.hidden = !invalid;
+  };
+
+  // Même règle que le serveur : 20 caractères hors espaces de début et de fin (08/12/2026).
+  const problemField = form.querySelector('#businessProblem');
+  const checkProblemLength = () => {
+    if (!problemField) return;
+    const length = [...problemField.value.trim()].length;
+    problemField.setCustomValidity(length > 0 && length < 20 ? FIELD_MESSAGES.businessProblem : '');
+  };
+  problemField?.addEventListener('input', checkProblemLength);
+
   /** validateStep(step: Element): boolean */
   const validateStep = (step) => {
     setError('');
     let firstInvalid = null;
+    const seenGroups = new Set();
 
+    checkProblemLength();
     fieldsForStep(step).forEach((field) => {
-      field.classList.remove('is-invalid');
-      if (!field.checkValidity()) {
-        if (!firstInvalid) firstInvalid = field;
-        field.classList.add('is-invalid');
+      if (field.type === 'radio') {
+        if (seenGroups.has(field.name)) return;
+        seenGroups.add(field.name);
       }
+      const invalid = !field.checkValidity();
+      markField(field, invalid);
+      if (invalid && !firstInvalid) firstInvalid = field;
     });
 
     if (firstInvalid) {
       setError('Complétez les champs obligatoires avant de continuer.');
-      if (firstInvalid.type !== 'radio' && firstInvalid.type !== 'checkbox') {
-        firstInvalid.focus({ preventScroll: true });
-      }
-      step.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Focus sur le premier champ en erreur (pour un groupe radio : son premier choix).
+      controlsFor(firstInvalid)[0].focus({ preventScroll: true });
+      firstInvalid.closest('fieldset, .field-group')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
     }
     return true;
   };
 
-  /** redirectLowBudgetProject(): boolean */
-  const redirectLowBudgetProject = () => {
-    const projectType = form.querySelector('input[name="projectType"]:checked')?.value;
-    const budget = form.querySelector('input[name="budget"]:checked')?.value;
-    if (!projectType || projectType === 'Cadrage' || budget !== 'Moins de 7 000 € HT') {
-      return false;
-    }
-    window.location.assign('/ressources/generateur-cahier-des-charges/');
-    return true;
+  // Un champ signalé en erreur est revérifié dès qu'il change ; le message disparaît une fois corrigé.
+  form.addEventListener('input', (event) => {
+    const field = event.target;
+    if (!field.name || !FIELD_MESSAGES[field.name]) return;
+    if (field.getAttribute('aria-invalid') === 'true' && field.checkValidity()) markField(field, false);
+  });
+  form.addEventListener('change', (event) => {
+    const field = event.target;
+    if (field.type === 'radio' && field.getAttribute('aria-invalid') === 'true') markField(field, false);
+  });
+
+  /**
+   * prefilledCalendarUrl(url): string — le calendrier systeme.io lit le paramètre « email »
+   * pour pré-remplir son champ : le visiteur ne ressaisit pas l'adresse déjà donnée.
+   */
+  const prefilledCalendarUrl = (url) => {
+    const email = submittedEmail;
+    if (!email) return url;
+    try {
+      const target = new URL(url, window.location.href);
+      target.searchParams.set('email', email);
+      return target.toString();
+    } catch (_) { return url; }
   };
 
-  /** calendarConfirmationUrl(): string */
-  const calendarConfirmationUrl = () => {
-    const configured = String(window.SYNUMANUS_CONFIG?.systemeIoBookingConfirmationUrl || '').trim();
-    return configured || '/';
-  };
+  // Réservation confirmée dans le calendrier systeme.io : il prévient la page parente par
+  // postMessage (« funnel_step_<id>_form_submit_success »). On masque aussitôt l'iframe
+  // pour que l'écran de confirmation systeme.io ne soit jamais visible, puis on envoie
+  // le visiteur sur la page de remerciement du site.
+  let bookingDone = false;
+  let submittedEmail = '';
+  const calendarOrigin = (() => {
+    try { return new URL(String(window.SYNUMANUS_CONFIG?.systemeIoCalendarUrl || '')).origin; } catch (_) { return ''; }
+  })();
+  window.addEventListener('message', (event) => {
+    if (bookingDone || !calendarFrame || !calendarOrigin) return;
+    if (event.origin !== calendarOrigin || event.source !== calendarFrame.contentWindow) return;
+    const type = typeof event.data === 'object' && event.data ? String(event.data.type || '') : '';
+    if (!/^funnel_step_\d+_form_submit_success$/.test(type)) return;
+    bookingDone = true;
+    calendarFrame.hidden = true;
+    if (calendarRedirecting) calendarRedirecting.hidden = false;
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) { /* no-op */ }
+    window.location.assign(confirmationUrl());
+  });
 
   /** mountSystemeIoCalendar(): void */
   const mountSystemeIoCalendar = () => {
@@ -181,7 +317,7 @@ const setupProjectForm = () => {
 
     if (calendarUrl) {
       if (calendarFrame) {
-        calendarFrame.src = calendarUrl;
+        calendarFrame.src = prefilledCalendarUrl(calendarUrl);
         calendarFrame.hidden = false;
       }
       if (calendarLocalMock) calendarLocalMock.hidden = true;
@@ -216,6 +352,7 @@ const setupProjectForm = () => {
 
     steps.forEach((step, index) => step.classList.toggle('is-active', index === currentStep));
     setProgress(currentStep + 1);
+    window.synTrack?.('formulaire_etape', { etape: currentStep + 1 });
 
     if (prevButton) prevButton.disabled = currentStep === 0;
     const isLastFormStep = currentStep === steps.length - 1;
@@ -237,14 +374,14 @@ const setupProjectForm = () => {
   // la page redevient same-origin et peut revenir à l’accueil au niveau top.
   if (bookingConfirmed && window.self !== window.top) {
     try {
-      window.top.location.href = '/';
+      window.top.location.href = confirmationUrl();
       return;
     } catch (_) { /* le rendu local prendra le relais */ }
   }
 
   if (bookingConfirmed) {
     try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) { /* no-op */ }
-    window.location.replace('/');
+    window.location.replace(confirmationUrl());
     return;
   }
 
@@ -252,9 +389,18 @@ const setupProjectForm = () => {
   try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) { /* stockage désactivé */ }
   form.reset();
 
+  // Origine de la demande et besoin pré-coché pour une campagne. Les valeurs par défaut
+  // (attribut value, defaultChecked) survivent aux form.reset() suivants.
+  const sourceField = form.querySelector('[data-project-source]');
+  if (sourceField) sourceField.setAttribute('value', sourceLabel());
+  const campaignType = CAMPAIGNS[currentCampaign()]?.projectType;
+  if (campaignType) {
+    const radio = [...form.querySelectorAll('input[name="projectType"]')].find((input) => input.value === campaignType);
+    if (radio) { radio.defaultChecked = true; radio.checked = true; }
+  }
+
   nextButton?.addEventListener('click', () => {
     if (!validateStep(steps[currentStep])) return;
-    if (redirectLowBudgetProject()) return;
     rememberStep(currentStep);
     currentStep = Math.min(currentStep + 1, steps.length - 1);
     renderFormStep();
@@ -283,7 +429,7 @@ const setupProjectForm = () => {
 
   localBookingConfirm?.addEventListener('click', () => {
     try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) { /* no-op */ }
-    window.location.assign(calendarConfirmationUrl());
+    window.location.assign(confirmationUrl());
   });
 
   form.addEventListener('submit', async (event) => {
@@ -297,11 +443,10 @@ const setupProjectForm = () => {
         return;
       }
     }
-    if (redirectLowBudgetProject()) return;
 
     const endpoint = String(window.SYNUMANUS_CONFIG?.projectEndpoint || '').trim();
     if (!endpoint) {
-      setError('Le formulaire est prêt, mais projectEndpoint doit être configuré dans config.js.');
+      setError('Le formulaire est prêt, mais projectEndpoint doit être configuré dans config.js.', 'server');
       return;
     }
 
@@ -330,17 +475,30 @@ const setupProjectForm = () => {
         body: JSON.stringify(payload)
       });
       const data = await response.json().catch(() => ({}));
+      // Champ refusé par le serveur : retour à l'étape du champ, message sous le champ.
+      const badField = data.field && FIELD_MESSAGES[data.field] ? form.elements[data.field] : null;
+      const badControl = badField && (badField instanceof RadioNodeList ? badField[0] : badField);
+      const badStep = badControl ? steps.findIndex((step) => step.contains(badControl)) : -1;
+      if (!response.ok && badStep >= 0) {
+        returnToStep(badStep);
+        markField(badControl, true);
+        badControl.focus({ preventScroll: true });
+        badControl.closest('fieldset, .field-group')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       if (!response.ok || !data.ok || !/^[a-f0-9]{64}$/.test(data.trackingToken || '')) {
-        throw new Error(data.message || 'L’enregistrement n’a pas pu être confirmé. Veuillez réessayer.');
+        throw new Error(data.message || 'La demande n’a pas pu être envoyée. Réessayez ou contactez Synumanus par email/WhatsApp.');
       }
       trackingToken = data.trackingToken;
+      submittedEmail = String(payload.email || '').trim();
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ token: trackingToken })); } catch (_) { /* no-op */ }
       steps.forEach((_, index) => rememberStep(index));
       form.reset();
+      window.synTrack?.('demande_envoyee', { campagne: currentCampaign() || 'aucune' });
       showBookingStage();
     } catch (error) {
       console.error('Project form submission failed:', error);
-      setError(error.message || 'La demande n’a pas pu être envoyée. Réessayez ou contactez Synumanus par email/WhatsApp.');
+      setError(error.message || 'La demande n’a pas pu être envoyée. Réessayez ou contactez Synumanus par email/WhatsApp.', 'server');
     } finally {
       sending = false;
       if (submitButton) {
@@ -349,6 +507,15 @@ const setupProjectForm = () => {
       }
     }
   });
+
+  // Compteur de caractères du besoin (B3 : 1 800 caractères maximum).
+  const problem = form.querySelector('#businessProblem');
+  const counter = form.querySelector('[data-char-count]');
+  const fmt = new Intl.NumberFormat('fr-FR');
+  const updateCount = () => { if (problem && counter) counter.textContent = `${fmt.format(problem.value.length)} / ${fmt.format(Number(problem.maxLength))} caractères`; };
+  problem?.addEventListener('input', updateCount);
+  form.addEventListener('reset', () => setTimeout(updateCount));
+  updateCount();
 
   renderFormStep();
 };

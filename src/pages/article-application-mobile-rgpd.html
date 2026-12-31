@@ -1,0 +1,100 @@
+<main id="main">
+  <section class="hero hero-sub" aria-labelledby="article-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><span>Média</span></li><li><a href="/actus/">Actus & veille</a></li><li><span aria-current="page">Application mobile et RGPD</span></li></ol></nav>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Applications mobiles · Conformité</p>
+      <h1 class="display display-xl" id="article-title">Application mobile et RGPD : maîtriser les traceurs et les SDK</h1>
+      <p class="lead">Après la sanction de 7 millions d’euros prononcée par la CNIL contre l’application de la Fnac, ce guide explique comment vérifier les SDK, le consentement et les permissions de votre application, et propose un plan d’action sur 30 jours.</p>
+      <p>Publié le <time datetime="2026-12-09">9 décembre 2026</time> · 7 min de lecture</p>
+    </div>
+  </section>
+
+  <section class="section band-paper">
+    <div class="container legal-layout">
+      <nav class="toc" aria-label="Sommaire"><p>Sommaire</p><a href="#que-reproche-la-cnil-a-l-application-de-la-fnac">Que reproche la CNIL à l’application de la Fnac ?</a><a href="#pourquoi-un-sdk-tiers-engage-t-il-votre-responsabilite">Pourquoi un SDK tiers engage-t-il votre responsabilité ?</a><a href="#comment-cartographier-les-sdk-et-services-tiers-de-votre-app">Comment cartographier les SDK et services tiers de votre application ?</a><a href="#comment-recueillir-un-consentement-conforme-au-rgpd-dans-une">Comment recueillir un consentement conforme au RGPD dans une application mobile ?</a><a href="#quelles-permissions-demander-et-a-quel-moment">Quelles permissions demander, et à quel moment ?</a><a href="#que-faire-concretement-dans-les-30-prochains-jours">Que faire concrètement dans les 30 prochains jours ?</a><a href="#conclusion">Conclusion</a><a href="#questions-frequentes">Questions fréquentes</a><a href="#sources">Sources</a></nav>
+      <article class="prose">
+<p>Le 22 octobre 2026, la CNIL a sanctionné de 7 millions d’euros deux sociétés du groupe Fnac pour un traceur présent dans leur application mobile. Le traceur fonctionnait même chez les utilisateurs qui avaient refusé le suivi. Pour une entreprise qui publie une application, la question n’est plus de savoir si le RGPD s’applique, mais de savoir ce que son application transmet réellement. Ce guide explique ce que la CNIL attend d’un éditeur et comment vérifier son application, étape par étape.</p>
+<h2 id="que-reproche-la-cnil-a-l-application-de-la-fnac">Que reproche la CNIL à l’application de la Fnac ?</h2>
+<p>La CNIL reproche un traceur utilisé sans consentement préalable, en violation de l’article 82 de la loi Informatique et Libertés. Selon <a href="https://cnil.fr/fr/sanction-cookies-app-fnac">la décision publiée le 29 octobre 2026</a>, l’application envoyait à un domaine tiers un identifiant attribué par l’enseigne et les produits consultés, pour personnaliser les recommandations et entraîner un algorithme.</p>
+<p>Trois éléments de la décision intéressent toutes les entreprises :</p>
+<ul>
+<li><strong>La personnalisation commerciale n’est pas exemptée.</strong> Les exemptions prévues par la loi se limitent aux opérations strictement nécessaires à la communication ou au service expressément demandé par l’utilisateur.</li>
+<li><strong>Le refus doit être respecté.</strong> La CNIL a tenu compte du fait que le suivi continuait malgré le choix exprimé par les utilisateurs.</li>
+<li><strong>La mise en conformité est encadrée.</strong> Les deux sociétés doivent démontrer sous un mois que leur nouvel outil recueille le consentement, sous astreinte de 10 000 euros par jour de retard.</li>
+</ul>
+<div class="editorial-note"><p><strong>À retenir —</strong> la CNIL ne sanctionne pas un bug, mais un écart entre ce que l’utilisateur a choisi et ce que l’application faisait réellement.</p></div>
+<h2 id="pourquoi-un-sdk-tiers-engage-t-il-votre-responsabilite">Pourquoi un SDK tiers engage-t-il votre responsabilité ?</h2>
+<p>Parce que vous êtes l’éditeur : c’est vous qui décidez de publier l’application et d’y intégrer des services tiers. Les <a href="https://www.cnil.fr/fr/recommandations-applications-mobiles">recommandations de la CNIL sur les applications mobiles</a>, modifiées le 27 mars 2025, rappellent que l’éditeur doit « avoir une vision complète des acteurs » qui interviennent dans le traitement.</p>
+<p>Un SDK est une brique de code fournie par un tiers : mesure d’audience, publicité, notifications, rapports de plantage, paiement. Il s’intègre en quelques lignes et peut lire ou envoyer des données dès l’ouverture de l’application. La CNIL précise que l’éditeur assumera « à minima une co-responsabilité » pour les traceurs déposés par un SDK.</p>
+<p>Le prestataire qui développe l’application pour votre compte est, lui, un sous-traitant. La CNIL demande donc à l’éditeur d’encadrer cette prestation par contrat et de lui donner des instructions claires et documentées.</p>
+<div class="editorial-note"><p><strong>Attention —</strong> la décision Fnac ne mentionne pas de SDK : le traceur passait par des requêtes vers un domaine tiers. Le risque est pourtant le même avec un SDK, puisque dans les deux cas des données quittent l’application sans que l’utilisateur l’ait accepté.</p></div>
+<h2 id="comment-cartographier-les-sdk-et-services-tiers-de-votre-app">Comment cartographier les SDK et services tiers de votre application ?</h2>
+<p>En dressant l’inventaire de tout ce qui communique avec l’extérieur, puis en vérifiant ce que chaque élément transmet et quand. C’est la base de toutes les autres vérifications.</p>
+<ol>
+<li><strong>Listez les SDK et bibliothèques</strong> déclarés dans le projet de l’application, avec leur fournisseur et leur finalité.</li>
+<li><strong>Observez le trafic réseau</strong> de l’application sur un appareil de test, avant toute interaction avec la bannière de consentement. La CNIL recommande de vérifier qu’« aucune requête symptomatique de l’usage de traceurs n’est émise » à ce stade.</li>
+<li><strong>Refaites le test après un refus</strong>, puis après une acceptation, pour vérifier que le choix change réellement le comportement de l’application.</li>
+<li><strong>Classez chaque service</strong> : nécessaire au fonctionnement, soumis au consentement, ou à retirer.</li>
+<li><strong>Documentez le résultat</strong> dans votre registre des traitements et dans votre politique de confidentialité.</li>
+</ol>
+<p>La CNIL cite aussi comme bonne pratique l’analyse statique du code, qui permet de vérifier que les SDK et les permissions présents correspondent bien aux instructions données au développeur.</p>
+<div class="editorial-note"><p><strong>Conseil pratique —</strong> faites cet inventaire à chaque nouvelle version, pas une seule fois. Une mise à jour de SDK peut ajouter une collecte sans que personne ne l’ait demandé.</p></div>
+<h2 id="comment-recueillir-un-consentement-conforme-au-rgpd-dans-une">Comment recueillir un consentement conforme au RGPD dans une application mobile ?</h2>
+<p>En appliquant aux applications les mêmes règles qu’aux cookies d’un site web. La CNIL indique que ses lignes directrices sur les cookies « demeurent applicables » aux applications mobiles.</p>
+<p>Concrètement :</p>
+<ul>
+<li>le consentement est demandé <strong>avant</strong> tout traceur non nécessaire ;</li>
+<li>refuser ou retirer son consentement doit être aussi simple que l’accorder ;</li>
+<li>la politique de confidentialité doit être accessible depuis l’application avant tout traitement, rédigée simplement ;</li>
+<li>la transmission de données à des partenaires commerciaux doit être portée à la connaissance des utilisateurs.</li>
+</ul>
+<p>Un point est souvent mal compris : l’autorisation affichée par iOS ou Android ne suffit pas. Dans sa <a href="https://www.cnil.fr/fr/geolocalisation-applications-mobiles-quelles-regles">fiche du 7 juillet 2026 sur la géolocalisation</a>, la CNIL précise que l’« autorisation technique donnée par le système d’exploitation ne vaut pas, à elle seule, consentement ».</p>
+<h2 id="quelles-permissions-demander-et-a-quel-moment">Quelles permissions demander, et à quel moment ?</h2>
+<p>La moins intrusive possible, au moment où l’utilisateur en a besoin. La CNIL demande d’identifier, au cas par cas, la permission qui limite le plus la collecte.</p>
+<h3>Localisation</h3>
+<p>Préférez la localisation approximative à la position précise, et l’accès pendant l’utilisation plutôt qu’en permanence. Une saisie manuelle du code postal suffit souvent. Quand c’est possible, traitez la position sur le téléphone plutôt que de l’envoyer sur un serveur.</p>
+<h3>Contacts, photos et micro</h3>
+<p>Ne demandez pas l’écriture dans les contacts si la lecture suffit. Pour les photos, distinguez l’accès à l’appareil photo de l’accès à toute la galerie, et supprimez les métadonnées inutiles comme la position ou l’horodatage. Pour le micro, la CNIL recommande de traiter le son localement et de rendre les sauvegardes sur serveur optionnelles.</p>
+<div class="editorial-note"><p><strong>À retenir —</strong> chaque permission demandée doit pouvoir être justifiée en une phrase devant un utilisateur. Si ce n’est pas le cas, elle est probablement de trop.</p></div>
+<h2 id="que-faire-concretement-dans-les-30-prochains-jours">Que faire concrètement dans les 30 prochains jours ?</h2>
+<p>Lancer un audit court, centré sur les écarts entre ce que l’application fait et ce que l’utilisateur a accepté. Pour une PME, il s’organise en quatre temps :</p>
+<ol>
+<li><strong>Semaine 1 : inventaire.</strong> Liste des SDK, des services tiers et des permissions, avec leur finalité.</li>
+<li><strong>Semaine 2 : tests.</strong> Trafic réseau avant consentement, après un refus et après une acceptation, sur Android et sur iOS.</li>
+<li><strong>Semaine 3 : corrections.</strong> Retrait des SDK inutiles, réglage de l’outil de consentement, réduction des permissions.</li>
+<li><strong>Semaine 4 : documentation.</strong> Mise à jour du registre, de la politique de confidentialité et du contrat avec le prestataire, puis mise en place d’une règle simple : aucun nouveau SDK sans validation.</li>
+</ol>
+<p>Si votre application a été développée par un prestataire qui n’est plus disponible, cet audit est aussi l’occasion de faire le point sur sa <a href="/services/maintenance-evolution/">maintenance</a>, voire sur une <a href="/services/refonte-application-mobile/">refonte</a> : les exigences de Google et d’Apple évoluent elles aussi chaque année.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>La sanction de la Fnac rappelle qu’une application peut transmettre des données que son éditeur ignore. La CNIL attend de l’éditeur qu’il sache ce que fait son application, qu’il respecte le choix de l’utilisateur et qu’il limite les permissions au nécessaire.</p>
+<p>Trois critères pour évaluer votre situation :</p>
+<ul>
+<li>vous disposez d’une liste à jour des SDK et services tiers de votre application ;</li>
+<li>aucune donnée de suivi ne part avant le choix de l’utilisateur, ni après un refus ;</li>
+<li>chaque permission demandée est justifiée par une fonctionnalité utilisée.</li>
+</ul>
+<p>Vous souhaitez faire le point sur votre application ? <a href="/demarrer-un-projet/">Échangeons 30 minutes sur votre projet</a> : nous regarderons ensemble ce qu’elle embarque et ce qu’il faut vérifier en priorité.</p>
+<h2 id="questions-frequentes">Questions fréquentes</h2>
+<h3>Une PME est-elle concernée par les recommandations de la CNIL sur les applications mobiles ?</h3>
+<p>Oui. Les recommandations s’adressent à tous les éditeurs d’applications, quelle que soit leur taille, ainsi qu’aux développeurs, aux fournisseurs de SDK, aux systèmes d’exploitation et aux magasins d’applications. La taille de l’entreprise ne change rien à l’existence de ces obligations. Une application destinée à des clients ou au grand public est directement concernée.</p>
+<h3>Un outil de mesure d’audience nécessite-t-il un consentement dans une application ?</h3>
+<p>Cela dépend de son paramétrage et de ses finalités. Les opérations strictement nécessaires au service demandé par l’utilisateur sont exemptées. Une mesure qui sert aussi à la publicité, au profilage ou qui transmet des données à un tiers pour ses propres usages relève en principe du consentement. Le plus sûr est de vérifier la configuration de chaque outil avec votre développeur.</p>
+<h3>L’autorisation de localisation d’iOS ou d’Android suffit-elle ?</h3>
+<p>Non. Selon la CNIL, l’autorisation technique donnée par le système d’exploitation ne vaut pas, à elle seule, consentement. Si la position sert à autre chose que le service demandé, par exemple à de la publicité, un consentement spécifique est nécessaire. Pour un service de navigation qui a besoin de la position pour fonctionner, le consentement n’est pas requis.</p>
+<h3>Qui est responsable si un SDK collecte des données sans consentement ?</h3>
+<p>L’éditeur de l’application reste en première ligne. La CNIL considère qu’il assume au minimum une co-responsabilité pour les traceurs déposés par un SDK qu’il a choisi d’intégrer. Le développeur, s’il travaille pour votre compte, agit comme sous-traitant et doit suivre vos instructions. D’où l’intérêt d’un contrat clair et d’un inventaire à jour.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://cnil.fr/fr/sanction-cookies-app-fnac">CNIL — Sanction de 7 millions d’euros à l’encontre de deux sociétés du groupe Fnac (29 octobre 2026)</a></li>
+<li><a href="https://www.cnil.fr/fr/recommandations-applications-mobiles">CNIL — Recommandations sur les applications mobiles</a></li>
+<li><a href="https://www.cnil.fr/sites/cnil/files/2025-04/recommandation-applications-mobiles-modifiee.pdf">CNIL — Recommandation modifiée, délibération n° 2025-024 du 27 mars 2025 (PDF)</a></li>
+<li><a href="https://www.cnil.fr/fr/geolocalisation-applications-mobiles-quelles-regles">CNIL — Géolocalisation et applications mobiles : quelles règles ? (7 juillet 2026)</a></li>
+</ul>
+<p>Sources consultées le 7 décembre 2026. Cet article est un guide pratique ; il ne constitue pas un avis juridique.</p>
+      </article>
+    </div>
+  </section>
+
+  {{CTA_BAND}}
+
+</main>
